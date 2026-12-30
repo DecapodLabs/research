@@ -6,25 +6,25 @@
       "bytes": 4650
     },
     "AUTHOR_REVIEW_PACKAGE.md": {
-      "sha256": "b1d994dbbd1ad83becd4afc9f3b11d108ea15c09bc37ba0cb71e50f56072e413",
-      "bytes": 4764
+      "sha256": "b05acbeef86b241eadff5806c12e40560d6d1013bf12836c8f5ffb30d749e3af",
+      "bytes": 4762
     },
     "Authority_Is_Not_Intelligence.pdf": {
-      "sha256": "50be3e265dd163f67729325f501a3cd16e326d496f818e3a26ed7788947f534f",
-      "bytes": 199939,
+      "sha256": "7c1f1f1a98bb479bc8864ea92c10ea55389de32065de8d77a48fd6cd6141a2d3",
+      "bytes": 199811,
       "pages": 23
     },
     "Authority_Is_Not_Intelligence.tex": {
-      "sha256": "d8d9dd01bb0cbf263974229099b97b01290c544f845526f7c53783780d2b207c",
-      "bytes": 102748
+      "sha256": "257f61a2d8e8a42df5b358058892e255dad944a0bbb2b742e0ac864e6824391c",
+      "bytes": 102746
     },
     "CITATION.cff": {
-      "sha256": "331ce633205d9d9ee71e7e0ee83d58a2df016edf99955d7dcf032ad725991dee",
-      "bytes": 1189
+      "sha256": "14ac93b34c9f749cd6709a32dcae159970960a334584f0a4b1a4fd20349fdc98",
+      "bytes": 1187
     },
     "REPRODUCIBILITY_MANIFEST.json": {
-      "sha256": "e40b1f14004b67be8d315bdcb8a33a1f0096224e4c4cdc639bb77a3ab72a536a",
-      "bytes": 15728
+      "sha256": "7911ad2419d6fcefb2dad55e2852fd752abcc0243f0f36fd39b359c242513d75",
+      "bytes": 15842
     },
     "citation.bib": {
       "sha256": "8338952052ac6fca884dfb4dbce1a6ef5d9d75afb3c8d7b7bb7d3eea3e1de9c5",
@@ -35,5 +35,5 @@
       "bytes": 14316
     }
   },
-  "sealed_at_utc": "2026-12-30T00:59:05Z"
+  "sealed_at_utc": "2026-12-30T01:31:20Z"
 }

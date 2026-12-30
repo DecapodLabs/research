@@ -3,6 +3,7 @@
 Canonical public research corpus, formal manuscripts, empirical qualification studies, reproducibility manifests, and publication registry of **Decapod Labs**.
 
 - **Website Research Index:** [decapodlabs.ai/research/](https://decapodlabs.ai/research/)
+- **Research Contact:** `ahr@decapodlabs.ai`
 - **Distribution Target:** [alphaXiv](https://www.alphaxiv.org/) (verified direct preprints only; screening is not peer review)
 - **Research Harness Tooling:** Upstream [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) (`orx`, a local-first agent execution harness) is kept deliberately separate from this institutional publication corpus.
 

@@ -6,6 +6,7 @@ authors:
   - family-names: Raber
     given-names: Alex H.
     affiliation: Decapod Labs
+    email: "ahr@decapodlabs.ai"
 repository-code: "https://github.com/DecapodLabs/research"
 url: "https://decapodlabs.ai/research/"
 license: MIT

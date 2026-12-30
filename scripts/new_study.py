@@ -65,6 +65,7 @@ def scaffold_study(
         "  - family-names: Raber\n"
         "    given-names: Alex H.\n"
         "    affiliation: Decapod Labs\n"
+        '    email: "ahr@decapodlabs.ai"\n'
         f"date-released: {date_str}\n"
         f'repository-code: "{source_repo}"\n'
         'url: "https://github.com/DecapodLabs/research"\n'

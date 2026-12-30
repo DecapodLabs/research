@@ -6,13 +6,13 @@
       "bytes": 1876
     },
     "CITATION.cff": {
-      "sha256": "5b272aeb58afacacd462ed1715119671589720b71e414b48aa2187c5c77df42d",
-      "bytes": 429
+      "sha256": "438a418ccd861adfd1d44ba729af4b67bb62450c81f7db4a6e3c1633842a78d8",
+      "bytes": 461
     },
     "PROTOCOL.md": {
       "sha256": "115cd3de9e10aed46b5d599cae6314e156a1856687c0d9bc11c1c4b94cd7e7ae",
       "bytes": 2362
     }
   },
-  "sealed_at_utc": "2026-12-30T00:47:52Z"
+  "sealed_at_utc": "2026-12-30T01:29:22Z"
 }

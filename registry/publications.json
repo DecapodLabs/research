@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "repository": "https://github.com/DecapodLabs/research",
-  "updated_at_utc": "2026-12-30T01:00:00Z",
+  "updated_at_utc": "2026-12-30T01:35:00Z",
   "notes": "Canonical Decapod Labs public research registry. Preprints and technical reports are not peer-reviewed acceptances unless peer_reviewed is explicitly true. No placeholder DOIs or unverified alphaXiv URLs are permitted.",
   "studies": [
     {
@@ -19,7 +19,7 @@
       "abstract": "Contemporary architectures for autonomous artificial intelligence treat reasoning continuity as a property of individual sessions, expanding context windows, or long-lived conversational processes. Under realistic engineering conditions (long horizons, model turnover, harness heterogeneity, and concurrent modification of shared state), session-centered continuity collapses structurally. This paper establishes the architectural foundations of the computational organization of intelligence built on a contrary thesis: the architecture of autonomous intelligence must be designed for continuity of the undertaking, not continuity of intelligence. We demarcate this discipline from agent orchestration, tool connectivity, and authorization infrastructure; formalize the versioned governing state G_t = (I_t, K_t, A_t, T_t, E_t) over turning-over populations P_t = H_t U M_t; prove the orthogonality of Cognitive Coherence to consensus, consistency, alignment, and pointwise correctness; formalize Spatial Intent, Externally Mediated Metacognition, Epistemic Custody, Compositional Correctness, and Candidate-Bound Evidence; pair every formal proposition with an explicit Boundary of Validity and Counterexample; and ground the theory in version-pinned apparatus evidence from Decapod and Memoria.",
       "corpus_path": "studies/DL-RES-001-accountable-agentic-engineering/",
       "source_repository": "https://github.com/DecapodLabs/accountable-agentic-execution",
-      "source_commit_sha": "e92ba74d789fdd19b97e542de9376c68dc347848",
+      "source_commit_sha": "8f9cfc286d768a71c24f4b3960b97fd710f5473c",
       "alphaxiv_url": null,
       "alphaxiv_receipt_id": null,
       "doi": null,
@@ -41,7 +41,7 @@
       ],
       "artifacts": {
         "pdf_path": "studies/DL-RES-001-accountable-agentic-engineering/Accountable_Agentic_Engineering.pdf",
-        "pdf_sha256": "1fd3ec68577b9f068ce39007fa3413d422b0209333994523477b2b8ed66c0b4b",
+        "pdf_sha256": "18dd474cfd56e070254ef2c40a57e02760960db00eb6424d5ce5f055db815bf8",
         "pdf_pages": 30,
         "tex_path": "studies/DL-RES-001-accountable-agentic-engineering/Accountable_Agentic_Engineering.tex",
         "bib_path": "studies/DL-RES-001-accountable-agentic-engineering/aae_references.bib",
@@ -66,7 +66,7 @@
       "abstract": "Contemporary autonomous systems routinely collapse four orthogonal computational concerns into a single model session, orchestration host, or tool-connectivity layer: Intelligence (I), Execution (X), Knowledge (K), and Authority (Phi). This paper establishes a general computer science architectural theory of architectural independence and governance invariance under computational substitution. We formalize a four-plane labeled transition system (I, X, K, Phi) coupled through an asymmetric bidirectional governance feedback loop, separate compatibility, composability, substitutability, and governance invariance using weak simulation and refinement mappings, prove sufficiency and impossibility theorems (Theorems 1 and 2), classify enforcement across five strictly ordered strata (S0 through S4), and construct six explicit counterexamples. Grounded in multi-stratum evidence across the Decapod Labs ecosystem -- strictly separating non-controlled routine heterogeneous engineering (OpenCode, Antigravity, Codex, Pincher v0.3.1) from controlled hash-pinned qualifications (Decapod v0.183.0-v0.201.2, Memoria v0.1.1-v0.3.0, unmodified Omnigent 0.27.0, rootless Podman oci_confined, and hosted GitHub Ruleset 30477505) -- we preserve every negative result, overhead trade-off (4.43x cost, 9.05x tokens, 5.59x wall-clock time on a trivial 20-line fixture), unavailable telemetry field, low-N boundary, and open administrative/multi-UID closure requirement.",
       "corpus_path": "studies/DL-RES-002-authority-is-not-intelligence/",
       "source_repository": "https://github.com/DecapodLabs/decapod",
-      "source_commit_sha": "f9584419c350f98272185d49745f1d8a03e74d85",
+      "source_commit_sha": "7226239a946beace16536c9b7fff1c864a4c3da6",
       "alphaxiv_url": null,
       "alphaxiv_receipt_id": null,
       "doi": null,
@@ -79,7 +79,7 @@
       "archival_predecessors": [],
       "artifacts": {
         "pdf_path": "studies/DL-RES-002-authority-is-not-intelligence/Authority_Is_Not_Intelligence.pdf",
-        "pdf_sha256": "50be3e265dd163f67729325f501a3cd16e326d496f818e3a26ed7788947f534f",
+        "pdf_sha256": "7c1f1f1a98bb479bc8864ea92c10ea55389de32065de8d77a48fd6cd6141a2d3",
         "pdf_pages": 23,
         "tex_path": "studies/DL-RES-002-authority-is-not-intelligence/Authority_Is_Not_Intelligence.tex",
         "bib_path": "studies/DL-RES-002-authority-is-not-intelligence/references.bib",
