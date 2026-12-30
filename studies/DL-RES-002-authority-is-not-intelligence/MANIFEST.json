@@ -2,38 +2,38 @@
   "schema_version": "1.0.0",
   "files": {
     "ABSTRACT.md": {
-      "sha256": "4b642f5f7e390e363a8e61ddb4873259e02baf62ea723e9417ea58cd0d39a24a",
-      "bytes": 4650
+      "sha256": "45bbff23b8a887c162e9ea27485fa27e45e06844461e54e818e344fabdbe70ae",
+      "bytes": 4628
     },
     "AUTHOR_REVIEW_PACKAGE.md": {
-      "sha256": "b05acbeef86b241eadff5806c12e40560d6d1013bf12836c8f5ffb30d749e3af",
-      "bytes": 4762
+      "sha256": "15f45f83fa1ba30c206b21083a090c5ed1b7a4489b007355bc2a182e81b0101c",
+      "bytes": 5172
     },
     "Authority_Is_Not_Intelligence.pdf": {
-      "sha256": "7c1f1f1a98bb479bc8864ea92c10ea55389de32065de8d77a48fd6cd6141a2d3",
-      "bytes": 199811,
-      "pages": 23
+      "sha256": "0b64dfee747ae00c7afcec37b8375d89ba891117fbd66a698905ca6411492166",
+      "bytes": 237879,
+      "pages": 27
     },
     "Authority_Is_Not_Intelligence.tex": {
-      "sha256": "257f61a2d8e8a42df5b358058892e255dad944a0bbb2b742e0ac864e6824391c",
-      "bytes": 102746
+      "sha256": "577e869bc59741d20577e3b7e54713e482d32304544695a60d1a895a12e493a6",
+      "bytes": 124330
     },
     "CITATION.cff": {
       "sha256": "14ac93b34c9f749cd6709a32dcae159970960a334584f0a4b1a4fd20349fdc98",
       "bytes": 1187
     },
     "REPRODUCIBILITY_MANIFEST.json": {
-      "sha256": "7911ad2419d6fcefb2dad55e2852fd752abcc0243f0f36fd39b359c242513d75",
-      "bytes": 15842
+      "sha256": "4f4b873d6c066c7366f248295d1dcdf27977854f7baa5cbec243c55824ceb614",
+      "bytes": 23937
     },
     "citation.bib": {
       "sha256": "8338952052ac6fca884dfb4dbce1a6ef5d9d75afb3c8d7b7bb7d3eea3e1de9c5",
       "bytes": 715
     },
     "references.bib": {
-      "sha256": "2439a745d0ed1f97c519088495c66737c46bcc73aca0714364ce42126217d609",
-      "bytes": 14316
+      "sha256": "211702d1224dc3131ef89cdd38c663784ba34d56684ed0b442236c8498a150e4",
+      "bytes": 16383
     }
   },
-  "sealed_at_utc": "2026-12-30T01:31:20Z"
+  "sealed_at_utc": "2026-12-30T02:41:36Z"
 }
