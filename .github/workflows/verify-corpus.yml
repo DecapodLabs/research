@@ -1,0 +1,23 @@
+name: Verify Research Corpus
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate canonical registry, SHA-256 artifacts, AI disclosures, and selective disclosure
+        run: python3 scripts/validate_corpus.py
+      - name: Run corpus engine positive and negative-control unit tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v

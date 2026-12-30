@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "files": {
+    "ABSTRACT.md": {
+      "sha256": "b7e06d8d01604495ac2a9045229c8e2c2d5778571bfef35b929a0a80cd8c58a7",
+      "bytes": 1876
+    },
+    "CITATION.cff": {
+      "sha256": "5b272aeb58afacacd462ed1715119671589720b71e414b48aa2187c5c77df42d",
+      "bytes": 429
+    },
+    "PROTOCOL.md": {
+      "sha256": "115cd3de9e10aed46b5d599cae6314e156a1856687c0d9bc11c1c4b94cd7e7ae",
+      "bytes": 2362
+    }
+  },
+  "sealed_at_utc": "2026-12-30T00:47:52Z"
+}

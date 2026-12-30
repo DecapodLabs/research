@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Epistemic Custody, Temporal Knowledge, and Collective Cognitive Coherence"
+type: article
+authors:
+  - family-names: Raber
+    given-names: Alex H.
+    affiliation: Decapod Labs
+date-released: 2026-12-29
+version: "0.1.0-formalized"
+repository-code: "https://github.com/DecapodLabs/memoria"
+url: "https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-003-epistemic-custody-temporal-knowledge"
+license: MIT

@@ -1,0 +1,66 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{counterexample}{Counterexample}
+
+\definecolor{linkblue}{HTML}{0B4F6C}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={__TITLE__},
+  pdfauthor={Alex H. Raber (Decapod Labs)}
+}
+
+\title{\bfseries __TITLE__}
+\author{Alex H. Raber \\ Decapod Labs \\ \texttt{alexhraber@gmail.com}}
+\date{__DATE__}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Replace with a concise, falsifiable abstract stating the research problem, formal definitions, core propositions, empirical scope, and explicit boundaries of validity.
+\end{abstract}
+
+\section{Introduction}
+State the architectural or empirical problem directly, without promotional or apologetic framing.
+
+\section{Definitions, Assumptions, and Formal Propositions}
+\begin{definition}[Core Construct]
+Define the governing object precisely.
+\end{definition}
+
+\begin{proposition}[Main Claim]
+State the exact invariant or bound and its proof.
+\end{proposition}
+
+\begin{counterexample}[Boundary of Validity]
+Construct an explicit counterexample showing where the proposition fails when an assumption is violated.
+\end{counterexample}
+
+\section{Empirical Apparatus and Protocol}
+Distinguish experimental apparatus from normative theory; cite pinned commits and machine-readable artifacts.
+
+\section{Results, Negative Results, and Limitations}
+Report observed outcomes, unavailable telemetry, blocked configurations, confounders, and negative results explicitly.
+
+\section{Related Work}
+Engage substantively with verified published literature.
+
+\section{Falsification and Independent Scrutiny}
+Specify how an independent researcher can reproduce or refute each claim.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

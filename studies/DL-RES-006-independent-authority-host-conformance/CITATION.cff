@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Independent Authority, Scoped Custody, and Cross-Host Conformance Protocol (Including OpenComputer Follow-On)"
+type: article
+authors:
+  - family-names: Raber
+    given-names: Alex H.
+    affiliation: Decapod Labs
+date-released: 2026-12-29
+version: "0.1.0-protocol"
+repository-code: "https://github.com/DecapodLabs/decapod"
+url: "https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-006-independent-authority-host-conformance"
+license: MIT

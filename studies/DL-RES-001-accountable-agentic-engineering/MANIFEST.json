@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "files": {
+    "ABSTRACT.md": {
+      "sha256": "3b922c2d21f66c94b604f4f6ee6aaafc7c357eff0058f8623f9898fa11583b2f",
+      "bytes": 3318
+    },
+    "AUTHOR_REVIEW_PACKAGE.md": {
+      "sha256": "e404a6ffb55136fc7a1e934f1bcf4cc931fde84ec185fba104937f9804c5ea93",
+      "bytes": 3581
+    },
+    "Accountable_Agentic_Engineering.pdf": {
+      "sha256": "1fd3ec68577b9f068ce39007fa3413d422b0209333994523477b2b8ed66c0b4b",
+      "bytes": 367272,
+      "pages": 30
+    },
+    "Accountable_Agentic_Engineering.tex": {
+      "sha256": "767e7484267026edf853792749d0ae5fa74bf51c2d1dfdc9407be23fbe5acb1c",
+      "bytes": 8129
+    },
+    "CITATION.cff": {
+      "sha256": "b04370b2ca7b625d0d6ac973ecddc910ef57bb86fe7a08e4481de060ce5a69da",
+      "bytes": 1748
+    },
+    "REPRODUCIBILITY_MANIFEST.json": {
+      "sha256": "7ed7e5d64b4a82e27f94f5dde380afbfe59b96ff686508db925abcdd24b51988",
+      "bytes": 7150
+    },
+    "aae/01-introduction.tex": {
+      "sha256": "4d5e32067c08be19868730beaeafc9a2434e5ba7cce074a4e67b57029281cc6a",
+      "bytes": 14325
+    },
+    "aae/02-externalization.tex": {
+      "sha256": "a2f4fc5313401549d9ab04c30846c697490150e07a7e9f6651684c9d4dc8facb",
+      "bytes": 7229
+    },
+    "aae/03-intelligence-vs-authority.tex": {
+      "sha256": "45072fd75ab7f35d88f455bdf01636651a7e9a21a7b4401370d7566a43c7c192",
+      "bytes": 9036
+    },
+    "aae/04-formal-model.tex": {
+      "sha256": "b6a89c1596ab14447af1f0f3626c2c19285fe2c3ed1811598dfc6b0b20e71e47",
+      "bytes": 14051
+    },
+    "aae/05-cognitive-coherence.tex": {
+      "sha256": "cb36e5fe15236aa9d3c846b90a841abe043f4ae8f1c567e58333c2b793debdf0",
+      "bytes": 9788
+    },
+    "aae/06-spatial-intent.tex": {
+      "sha256": "5b55fdf12a83c12a18aac27179392db1a14aab200e473fea5ca31f70e722c3d4",
+      "bytes": 7940
+    },
+    "aae/07-externally-mediated-metacognition.tex": {
+      "sha256": "9a2c66039fa62d8a7f0aa30b61d9aaef4f59b252f333d46cb12533da510b3717",
+      "bytes": 7968
+    },
+    "aae/08-epistemic-custody.tex": {
+      "sha256": "9da26dc61d4285336fa6275835bc974c579452d7a7f59b7cddc4a535dbc6b347",
+      "bytes": 11443
+    },
+    "aae/09-compositional-correctness.tex": {
+      "sha256": "5c51540532f0692c40b2555bdd6d61d61c104a0e51d51536be0a54af0f879ded",
+      "bytes": 7870
+    },
+    "aae/10-candidate-bound-evidence.tex": {
+      "sha256": "2ef35dd0f004a6ac4919cbbf7cc66ed66c36e4d7a1b72facaf63bca1e462fdb6",
+      "bytes": 7828
+    },
+    "aae/11-empirical-instantiation.tex": {
+      "sha256": "2f575e82b651c1d3c79e570e3500cabc345522fa1234427eaed220f90ff3a847",
+      "bytes": 20046
+    },
+    "aae/12-related-work.tex": {
+      "sha256": "fbb79e76e0cdf3f3dc20f9b059db28708bcedd08dedab611614050c280e11160",
+      "bytes": 9248
+    },
+    "aae/13-negative-results-and-falsification.tex": {
+      "sha256": "a621836472e5f6e409737015b8a593af2687f2be1d3262cf53166fb33e3157a6",
+      "bytes": 8531
+    },
+    "aae/14-implications-and-conclusion.tex": {
+      "sha256": "e3fd7bbf40516ab51bd9d467dfb949b5c287ee249be23f168e480321bbd03924",
+      "bytes": 6047
+    },
+    "aae_references.bib": {
+      "sha256": "c84ae0be23c3b0f2ec629f3118e791fbe9f728d9d0a826d7e561481f7f76a9d1",
+      "bytes": 12944
+    },
+    "archive/v1/ARCHIVE_MANIFEST.json": {
+      "sha256": "c2d370e6dcb317906110b2308316b88da6af7bfca6b114bc02394af51be05d2b",
+      "bytes": 6850
+    },
+    "archive/v1/Accountable_Agentic_Execution.pdf": {
+      "sha256": "d7ef845109e2093b113f0a6ba77b544ff7f12c1cc32e452d8091a40ce354c68d",
+      "bytes": 222301,
+      "pages": 26
+    },
+    "archive/v1/README.md": {
+      "sha256": "67a0d3d8f4227b0ea2015e99fb3fb075506e843d05a6cfa56b9231284481f64e",
+      "bytes": 2424
+    },
+    "citation.bib": {
+      "sha256": "dcb12490035ade63abeec9582d2f7236861cf41715ba000f749868f0e327d6b6",
+      "bytes": 638
+    },
+    "og-accountable-agentic-engineering.png": {
+      "sha256": "1c43654d05f95380018676fa67099176a32a5da2aa0e20011f3649755f24c7b1",
+      "bytes": 57048
+    }
+  },
+  "sealed_at_utc": "2026-12-30T00:49:35Z"
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you cite the Decapod Labs public research corpus or registry, please cite it as below. For individual manuscripts, prefer the study-specific CITATION.cff under studies/<study-id>/."
+type: dataset
+title: "Decapod Labs Research Corpus"
+authors:
+  - family-names: Raber
+    given-names: Alex H.
+    affiliation: Decapod Labs
+repository-code: "https://github.com/DecapodLabs/research"
+url: "https://decapodlabs.ai/research/"
+license: MIT
+keywords:
+  - accountable agentic engineering
+  - cognitive coherence
+  - autonomous software engineering
+  - epistemic custody
+  - compositional correctness
+  - formal governance

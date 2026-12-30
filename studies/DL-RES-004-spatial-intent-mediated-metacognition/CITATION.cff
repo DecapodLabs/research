@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Spatial Intent, Externally Mediated Metacognition, and Autonomous Engineering Judgment"
+type: article
+authors:
+  - family-names: Raber
+    given-names: Alex H.
+    affiliation: Decapod Labs
+date-released: 2026-12-29
+version: "0.1.0-formalized"
+repository-code: "https://github.com/DecapodLabs/decapod"
+url: "https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-004-spatial-intent-mediated-metacognition"
+license: MIT

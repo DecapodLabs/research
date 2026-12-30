@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Compositional Correctness and Evidence-Bound Software Delivery"
+type: article
+authors:
+  - family-names: Raber
+    given-names: Alex H.
+    affiliation: Decapod Labs
+date-released: 2026-12-29
+version: "0.1.0-formalized"
+repository-code: "https://github.com/DecapodLabs/decapod"
+url: "https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-005-compositional-correctness-delivery"
+license: MIT
