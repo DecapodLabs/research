@@ -569,6 +569,23 @@
     "guide": "https://github.com/DecapodLabs/research/blob/58cee336d65b66c55dccf2539a4fc6166d035efb/studies/DL-RES-002-authority-is-not-intelligence/reproduction/omnigent-v0.199.0/README.md",
     "manifest_sha256": "b3d7a2b14ea35da13157cf27db890c6863776e9ee1ab20240ebcdcfcb79f6532",
     "checksums_sha256": "a5b49614163c1f9766bdad749f27f96cdb195592835146e58688379d43d1a04f",
-    "archive_policy": "The original archive index is pinned in manifest.json. Opaque session suffixes are omitted here. Repeated probe labels are numbered in original manifest order. Private transcripts remain digest-only."
+    "archive_policy": "The original archive index is pinned in manifest.json. Opaque session suffixes are omitted here. Repeated probe labels are numbered in original manifest order. Private transcripts remain digest-only.",
+    "companion_documents": [
+      {
+        "url": "https://raw.githubusercontent.com/DecapodLabs/decapod/25359ac60abc098d44448b404342f704c0a1f45f/docs/conformance/observed-omnigent-host-qualification-v0.199.md",
+        "bytes": 20388,
+        "sha256": "aba7ec0f312fd2957d61eb6a7e64ef90e169c9a457101fb203fa38a325b2dda0"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/DecapodLabs/decapod/25359ac60abc098d44448b404342f704c0a1f45f/docs/book/src/workflows/clean-clone-continuity.md",
+        "bytes": 17474,
+        "sha256": "da10bce022d3b6272fc0820f97af6c3731a57f8bb70c3857b34bd602f7213ba7"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/DecapodLabs/memoria/3d395119a70fbc6f83109d0556bbc32a04fdd3c3/docs/benchmarks/issue-212-omnigent-qualification.md",
+        "bytes": 13489,
+        "sha256": "26b2d08fce1820665a9784842ba583de3f6391bf5c86c46448f58eea82b5fc96"
+      }
+    ]
   }
 }

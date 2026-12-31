@@ -26,8 +26,8 @@ TRANSCRIPTS = {
     "reader3_fresh_omnigent_codex_correction": "runs/memoria/reader3_omnigent_codex.jsonl",
 }
 LOCAL = re.compile(
-    r"(?i)file:/{1,3}|(?:^|[\s`(\"'=<>])(?:~[/\\]|[a-z]:[/\\](?:users|documents and settings|temp)[/\\]|"
-    r"/(?:users|home|root|private/tmp|private/var|var/folders)/)|"
+    r"(?i)file:/{1,3}|(?:^|[\s`({\"'=<>])(?:~[/\\]|[a-z]:[/\\](?:users|documents and settings|temp)[/\\]|"
+    r"/(?:users|home|root|tmp|private/tmp|private/var|var/folders)/)|"
     r"(?:\]\(|href=['\"]?|src=['\"]?)/tmp/", re.M)
 LINK = re.compile(r"\]\(<?([^\s)>]+)")
 HEX = re.compile(r"[0-9a-f]{64}")
@@ -72,6 +72,9 @@ def local(root, path):
 
 def audit_document(root, path):
     text = path.read_text(encoding="utf-8")
+    # One historical loss disclosure in the frozen paper is a pattern, not a target.
+    if path.relative_to(root).as_posix() == "studies/DL-RES-002-authority-is-not-intelligence/Authority_Is_Not_Intelligence.tex":
+        text = text.replace(r"Dec 23 ephemeral \code{/tmp/qual-*}", "", 1)
     check(not LOCAL.search(unquote(text)), f"{path}: workstation reference")
     if path.suffix == ".json" and path != root / "registry" / "schema.json":
         digests(json.loads(text), str(path))
@@ -147,6 +150,23 @@ def provenance(manifest, originals, bundle):
           and measured == bindings | summaries, "Transcript binding or documented absence required")
 
 
+def companions(spec, readme):
+    expected = {
+        ("decapod", "docs/conformance/observed-omnigent-host-qualification-v0.199.md"),
+        ("decapod", "docs/book/src/workflows/clean-clone-continuity.md"),
+        ("memoria", "docs/benchmarks/issue-212-omnigent-qualification.md"),
+    }
+    for item in spec["companion_documents"]:
+        match = re.fullmatch(re.escape(RAW) + r"/([a-z-]+)/([a-f0-9]{40})/(.+)", item["url"])
+        check(match, "Companion document needs a pinned URL")
+        repo, commit, path = match.groups()
+        check((repo, path) in expected, "Duplicate or unexpected companion document")
+        expected.remove((repo, path))
+        page = f"https://github.com/DecapodLabs/{repo}/blob/{commit}/{path}"
+        check(f"]({page})" in readme, f"README missing {page}")
+    check(not expected, "Missing companion document")
+
+
 def inspect(root):
     audit_corpus(root)
     first = next((root / "studies").glob("DL-RES-001-*"))
@@ -160,8 +180,11 @@ def inspect(root):
         path = local(study, study / article[kind + "_path"])
         record(path.read_bytes(), {k: article[kind + "_" + k] for k in ("bytes", "sha256")}, path)
     spec = data["public_reproduction"]
+    companions(spec, (root / "README.md").read_text(encoding="utf-8"))
     bundle = study / "reproduction" / VERSION
     check(spec["path"] == bundle.relative_to(study).as_posix(), "Bundle path mismatch")
+    guide = f"https://github.com/DecapodLabs/research/blob/{spec['commit']}/{bundle.relative_to(root)}/README.md"
+    check(spec["guide"] == guide, "Bundle guide URL mismatch")
     for file, key in [("manifest.json", "manifest_sha256"), ("SHA256SUMS", "checksums_sha256")]:
         check(sha((bundle / file).read_bytes()) == spec[key], f"Unsealed {file}")
     provenance(load(bundle / "manifest.json"), data["recovered_operator_retained_local_archive_receipts"], bundle)
@@ -202,12 +225,18 @@ def download(bundle, study, archive):
         url = f"{RAW}/accountable-agentic-execution/{archive['source_commit_sha']}/{row['original_path']}"
         cited[url] = row
     check(len(cited) == 28, "Missing or duplicate citation")
+    spec = study["public_reproduction"]
+    annotated = {row["url"]: row for row in spec["companion_documents"]}
+    check(not cited.keys() & annotated.keys(), "Historical and annotated editions must be distinct")
+    cited.update(annotated)
     with tempfile.TemporaryDirectory() as tmp:
         fresh = Path(tmp)
         def retrieve(url):
             contents = fetch(url)
             if url in cited:
                 record(contents, cited[url], url)
+                if url in annotated:
+                    check(f"]({spec['guide']})".encode() in contents, f"Missing replay link in {url}")
             else:
                 name = url[len(prefix)+1:]
                 check((bundle / name).read_bytes() == contents, f"Public bytes differ: {name}")
