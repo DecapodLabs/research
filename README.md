@@ -11,6 +11,8 @@ Canonical public research corpus, formal manuscripts, empirical qualification st
 
 ## Reproduce the Omnigent observations
 
+[Download the signed release’s archive and checksum](https://github.com/DecapodLabs/research/releases/tag/dl-res-002-omnigent-v0.199.0) to run the replay without cloning this repository. The release tag binds the SHA-256 of the compressed packet, `dae5edf75d768953704efdbff6499bfd2666e4c74e29a8d06ca222ddfca807e8`.
+
 Start with the [versioned DL-RES-002 packet](https://github.com/DecapodLabs/research/blob/58cee336d65b66c55dccf2539a4fc6166d035efb/studies/DL-RES-002-authority-is-not-intelligence/reproduction/omnigent-v0.199.0/README.md) or the [copy in this checkout](studies/DL-RES-002-authority-is-not-intelligence/reproduction/omnigent-v0.199.0/README.md). The packet contains all seven files referenced by the original qualification, with a record of what changed for publication.
 
 Read the [Decapod v0.199 report](https://github.com/DecapodLabs/decapod/blob/25359ac60abc098d44448b404342f704c0a1f45f/docs/conformance/observed-omnigent-host-qualification-v0.199.md) and [Memoria #212 report](https://github.com/DecapodLabs/memoria/blob/3d395119a70fbc6f83109d0556bbc32a04fdd3c3/docs/benchmarks/issue-212-omnigent-qualification.md) alongside the [clean-clone walkthrough](https://github.com/DecapodLabs/decapod/blob/25359ac60abc098d44448b404342f704c0a1f45f/docs/book/src/workflows/clean-clone-continuity.md). These annotated editions point back to the packet. The [study index](studies/DL-RES-002-authority-is-not-intelligence/REPRODUCIBILITY_MANIFEST.json) records their checksums separately from the eight documents captured during the original study.
