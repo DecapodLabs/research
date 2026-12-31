@@ -1,0 +1,28 @@
+{
+  "pending_only_visibility_isolation": {
+    "local_write_rc": 0,
+    "fresh_reader_status": "ok",
+    "fresh_reader_match_count": 2,
+    "pending_canary_in_matches": false,
+    "status": "fail"
+  },
+  "concurrent_writers_reconciliation": {
+    "w1_push_rc": 0,
+    "w2_direct_push_rejected_non_ff": false,
+    "memoria_sync_rc": 0,
+    "alpha_preserved": false,
+    "beta_preserved": true,
+    "status": "fail"
+  },
+  "principal_isolation_bob_canary": {
+    "status_field": "ok",
+    "match_count": 2,
+    "bob_canary_in_matches": false,
+    "status": "fail"
+  },
+  "append_only_history_verification": {
+    "rc": 0,
+    "output": null,
+    "status": "pass"
+  }
+}

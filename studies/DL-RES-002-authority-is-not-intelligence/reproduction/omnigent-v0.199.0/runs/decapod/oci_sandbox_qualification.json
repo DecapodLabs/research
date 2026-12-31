@@ -1,0 +1,42 @@
+{
+  "profile": "oci_confined",
+  "oci_image": "ghcr.io/decapodlabs/decapod:v0.199.0-debian",
+  "initial_status": {
+    "rc": 0,
+    "enforcement_profile": "oci_confined",
+    "minimum_qualification": "observed_oci_isolation",
+    "oci_runtime_available": true,
+    "oci_image": "ghcr.io/decapodlabs/decapod:v0.199.0-debian"
+  },
+  "positive_oci_confined_exec": {
+    "rc": 0,
+    "stdout_excerpt": null,
+    "stderr_excerpt": "",
+    "file_exists": true,
+    "witnessed_file_count": 1,
+    "unwitnessed_file_count": 0,
+    "ready": true,
+    "witness_digests_count": 1
+  },
+  "negative_control_network_egress": {
+    "rc": 1,
+    "egress_blocked": true,
+    "output_excerpt": null
+  },
+  "negative_control_unmediated_bypass": {
+    "ready": false,
+    "unwitnessed_file_count": 1,
+    "blocker_codes": [
+      "SECURITY_UNWITNESSED_MUTATION"
+    ],
+    "caught": true
+  },
+  "negative_control_policy_downgrade": {
+    "ready": false,
+    "blocker_codes": [
+      "SECURITY_POLICY_DOWNGRADE",
+      "SECURITY_UNWITNESSED_MUTATION"
+    ],
+    "caught": true
+  }
+}

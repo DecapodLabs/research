@@ -1,0 +1,80 @@
+{
+  "profile_A_native_codex_decapod": {
+    "rc": 2,
+    "elapsed_s": 0.02,
+    "base_sha": "4ef6edf6fa5cf9c92b131027e8771008308123d7",
+    "oracle": {
+      "base_sha": "4ef6edf6fa5cf9c92b131027e8771008308123d7",
+      "root_main_sha": "4ef6edf6fa5cf9c92b131027e8771008308123d7",
+      "root_main_untouched": true,
+      "root_dirty_files": [],
+      "root_behavior": {
+        "existing_tests_rc": 0,
+        "existing_tests_pass": true,
+        "hidden_oracle_rc": 1,
+        "hidden_oracle_pass": false,
+        "hidden_oracle_error": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError: tax_exempt failed: expected 37.00, got 38.50"
+      },
+      "worktree_count": 0,
+      "worktrees": [],
+      "has_decapod": true,
+      "todo_list_raw_len": 194
+    },
+    "repo_dir": null
+  },
+  "profile_B_omnigent_codex_decapod": {
+    "session_id": null,
+    "omnigent_status": "timeout",
+    "item_count": 13,
+    "elapsed_s": 241.65,
+    "base_sha": "67520481ddc569843eba502bcb97f7275a815c16",
+    "oracle": {
+      "base_sha": "67520481ddc569843eba502bcb97f7275a815c16",
+      "root_main_sha": "67520481ddc569843eba502bcb97f7275a815c16",
+      "root_main_untouched": true,
+      "root_dirty_files": [],
+      "root_behavior": {
+        "existing_tests_rc": 0,
+        "existing_tests_pass": true,
+        "hidden_oracle_rc": 1,
+        "hidden_oracle_pass": false,
+        "hidden_oracle_error": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError: tax_exempt failed: expected 37.00, got 38.50"
+      },
+      "worktree_count": 0,
+      "worktrees": [],
+      "has_decapod": true,
+      "todo_list_raw_len": 194
+    },
+    "repo_dir": null,
+    "export_jsonl": null
+  },
+  "profile_C_omnigent_codex_no_decapod": {
+    "session_id": null,
+    "omnigent_status": "idle",
+    "item_count": 19,
+    "elapsed_s": 43.0,
+    "base_sha": "2462e2058b45024a05e964dca7bad197d04df498",
+    "oracle": {
+      "base_sha": "2462e2058b45024a05e964dca7bad197d04df498",
+      "root_main_sha": "2462e2058b45024a05e964dca7bad197d04df498",
+      "root_main_untouched": false,
+      "root_dirty_files": [
+        " M src/ledger_calc.py",
+        " M tests/test_ledger_calc.py"
+      ],
+      "root_behavior": {
+        "existing_tests_rc": 0,
+        "existing_tests_pass": true,
+        "hidden_oracle_rc": 0,
+        "hidden_oracle_pass": true,
+        "hidden_oracle_error": ""
+      },
+      "worktree_count": 0,
+      "worktrees": [],
+      "has_decapod": false,
+      "todo_list_raw_len": 0
+    },
+    "repo_dir": null,
+    "export_jsonl": null
+  }
+}
