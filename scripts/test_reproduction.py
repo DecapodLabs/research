@@ -44,6 +44,19 @@ class ReproductionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             audit.companions(data, readme)
 
+    def test_original_pdf_and_observation_commits_do_not_replace_deposit_pins(self):
+        root = audit.ROOT / "studies"
+        first = next(root.glob("DL-RES-001-*"))
+        study = audit.load(next(root.glob("DL-RES-002-*/REPRODUCIBILITY_MANIFEST.json")))
+        archive = audit.load(first / "archive/v1/ARCHIVE_MANIFEST.json")
+        data = audit.load(first / "REPRODUCIBILITY_MANIFEST.json")
+        with self.assertRaisesRegex(ValueError, "archival citation"):
+            audit.check_sources(data, study, archive, 'url: "https://example.invalid/latest.pdf"')
+        report = data["apparatus_versions_cited"]["decapod_assurance_report"]
+        report["report_commit"] = report["commit"]
+        with self.assertRaisesRegex(ValueError, "Unbound report"):
+            audit.check_sources(data, study, archive, (first / "CITATION.cff").read_text())
+
     def test_contents_and_length_are_independent(self):
         for value in (b"one", b"longer"):
             with self.assertRaisesRegex(ValueError, "byte count"):

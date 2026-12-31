@@ -167,11 +167,39 @@ def companions(spec, readme):
     check(not expected, "Missing companion document")
 
 
+def check_sources(first, study, archive, citation):
+    sources = {item["url"]: item for item in first["reproduction_sources"]}
+    reports = {item["url"] for item in study["recovered_public_repository_artifacts"]}
+    a = first["apparatus_versions_cited"]
+    for subject in a.values():
+        if "report_path" in subject or "reports" in subject:
+            repo = subject["repo"].rsplit("/", 1)[-1]
+            paths = subject["reports"] if "reports" in subject else [subject["report_path"]]
+            for path in paths:
+                url = f"{RAW}/{repo}/{subject['report_commit']}/{path}"
+                check(url in reports or url in sources, f"Unbound report: {url}")
+    original = first["artifacts"]["archival_v1_pdf"]
+    expected = first["canonical_corpus_path"] + original["path"]
+    pdf = next((url for url in sources if url.endswith("/" + expected)), None)
+    check(pdf and f'url: "{pdf}"' in citation, "Missing pinned archival citation")
+    check(sources[pdf]["sha256"] == original["sha256"], "Different archival edition")
+    base = archive["source_commit_sha"]
+    check(first["build_toolchain"]["python_verification_root"] ==
+          f"https://github.com/DecapodLabs/accountable-agentic-execution/tree/{base}", "Fixture root")
+    check(f"{RAW}/accountable-agentic-execution/{base}/context-pilot/README.md" in sources,
+          "Missing context pilot")
+    check(len(sources) == 4 and any(url.endswith("/tests/verification_qualification_2703/contracts.v1.json")
+          and item["sha256"] == a["decapod_assurance_report"]["contracts_sha256"]
+          for url, item in sources.items()), "Missing contract inventory")
+
+
 def inspect(root):
     audit_corpus(root)
     first = next((root / "studies").glob("DL-RES-001-*"))
     study = next((root / "studies").glob("DL-RES-002-*"))
-    for row in load(first / "REPRODUCIBILITY_MANIFEST.json")["artifacts"].values():
+    foundation = load(first / "REPRODUCIBILITY_MANIFEST.json")
+    archive = load(first / "archive/v1/ARCHIVE_MANIFEST.json")
+    for row in foundation["artifacts"].values():
         for item in row if isinstance(row, list) else [row]:
             record(local(first, first / item["path"]).read_bytes(), item, item["path"])
     data = load(study / "REPRODUCIBILITY_MANIFEST.json")
@@ -188,7 +216,8 @@ def inspect(root):
     for file, key in [("manifest.json", "manifest_sha256"), ("SHA256SUMS", "checksums_sha256")]:
         check(sha((bundle / file).read_bytes()) == spec[key], f"Unsealed {file}")
     provenance(load(bundle / "manifest.json"), data["recovered_operator_retained_local_archive_receipts"], bundle)
-    return bundle, data, load(first / "archive/v1/ARCHIVE_MANIFEST.json")
+    check_sources(foundation, data, archive, (first / "CITATION.cff").read_text(encoding="utf-8"))
+    return bundle, data, archive, foundation
 
 
 def fetch(url):
@@ -199,7 +228,7 @@ def fetch(url):
                                     "--retry", "2", "--max-time", "45", "--proto", "=https", url])
 
 
-def download(bundle, study, archive):
+def download(bundle, study, archive, foundation):
     prefix = f"{RAW}/research/{study['public_reproduction']['commit']}/{bundle.relative_to(ROOT)}"
     manifest = load(bundle / "manifest.json")
     historical = fetch(manifest["source_manifest"])
@@ -229,6 +258,8 @@ def download(bundle, study, archive):
     annotated = {row["url"]: row for row in spec["companion_documents"]}
     check(not cited.keys() & annotated.keys(), "Historical and annotated editions must be distinct")
     cited.update(annotated)
+    cited.update({item["url"]: item for item in foundation["reproduction_sources"]})
+    check(len(cited) == 35, "Duplicate reproduction source")
     with tempfile.TemporaryDirectory() as tmp:
         fresh = Path(tmp)
         def retrieve(url):
@@ -254,7 +285,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download", action="store_true", help="Also compare anonymous downloads")
     args = parser.parse_args()
-    bundle, study, archive = inspect(ROOT)
+    bundle, study, archive, foundation = inspect(ROOT)
     subprocess.run([sys.executable, "replay.py"], cwd=bundle, check=True)
     if args.download:
-        download(bundle, study, archive)
+        download(bundle, study, archive, foundation)

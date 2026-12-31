@@ -20,14 +20,25 @@
 - **CE-003-C (`memoria#170`):** Under tight budgets (`max_items=3, max_bytes=2800`), `bounded_context_pack` missed a lexically disjoint 64KB cap clue on turn 1 (`5/6`), recovering `6/6` only via explicit `truncated: true` + `next_cursor` (while `full_replay` hit `6/6` with `3` stale claims).
 - **CE-003-D (`memoria#169` / `#212`):** Per-record ACLs inside a shared single-UID local Git clone are explicitly unsupported; confidentiality requires separate repositories or OS-enforced principals.
 
-## 3. Offline Reproduction Commands
+## 3. Reproduce the qualification tests
+
+Use two clean Memoria checkouts with Git, Rust and Python 3. Run each block at the root of the indicated revision. Cargo needs the locked dependencies before an offline run. The tests exercise recorded controls. They do not rerun the planned held-out study.
+
+For the integration suites, use [the pinned qualification checkout](https://github.com/DecapodLabs/memoria/tree/3d395119a70fbc6f83109d0556bbc32a04fdd3c3). The [Omnigent qualification](https://github.com/DecapodLabs/memoria/blob/3d395119a70fbc6f83109d0556bbc32a04fdd3c3/docs/benchmarks/issue-212-omnigent-qualification.md) distinguishes the historical observations from subsequent corrections.
 
 ```bash
+export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
 cargo test --locked --test qualification_230_outcome_recall -- --nocapture
 cargo test --locked --test qualification_170_bounded_handoff -- --nocapture
 cargo test --locked --test ibc_169
 cargo test --locked --test mcp_qualification_182
-python3 -B tests/qualification138/measure.py ./target/release/memoria --scenarios
+```
+
+For #138, use the [historical benchmark checkout](https://github.com/DecapodLabs/memoria/tree/6a67cc517ab579afc376272cb5cb23f0044bc4f0). Build its own binary. The replay returned 75 paired rows and passed all ten scenarios. A repeat using Memoria 0.6.0 returned just ID 1 where the size-ten fixture expected IDs 1 through 5. Treat the results as revision-specific.
+
+```bash
+cargo build --release --locked
+python3 -B tests/qualification138/measure.py "$PWD/target/release/memoria" --scenarios
 ```
 
 ## 4. Remaining Gate Before Manuscript Drafting

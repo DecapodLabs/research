@@ -11,9 +11,11 @@
   "base_commit_before_reconstruction": "d0ea9e060245ff4752ec494f46e1a06a7c1e90df",
   "build_toolchain": {
     "typesetter": "Tectonic 0.17.0",
-    "build_command": "cd paper && tectonic Accountable_Agentic_Engineering.tex",
+    "build_command": "python3 scripts/build_study.py studies/DL-RES-001-accountable-agentic-engineering --compile",
     "ci_latex_action": "xu-cheng/latex-action@v3 (-pdf -interaction=nonstopmode)",
-    "python_verification": "make check && python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture"
+    "python_verification": "make check && python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture",
+    "build_scope": "Use a disposable copy of the research repository at its root. Compilation regenerates the PDF and reseals its inventory. The archived PDF hashes identify the deposited bytes only.",
+    "python_verification_root": "https://github.com/DecapodLabs/accountable-agentic-execution/tree/d0ea9e060245ff4752ec494f46e1a06a7c1e90df"
   },
   "apparatus_versions_cited": {
     "decapod_assurance_report": {
@@ -21,14 +23,16 @@
       "version": "v0.201.0 + PR #2684",
       "commit": "31895f41cd11ef535c79ed912efe30031001f656",
       "report_path": "docs/conformance/empirical-assurance-report-2704.md",
-      "contracts_sha256": "bbe3e45908a47e188d8906f296499f83c8346015703e4bd133543b8e5bf2bd26"
+      "contracts_sha256": "bbe3e45908a47e188d8906f296499f83c8346015703e4bd133543b8e5bf2bd26",
+      "report_commit": "9485e27bdf8db19ed313d89710a37ccfa4d5ab45"
     },
     "decapod_read_only_observation": {
       "repo": "https://github.com/DecapodLabs/decapod",
       "version": "v0.183.0 + PR #2345 (#2239)",
-      "commit": "0889e9e3e",
+      "commit": "0889e9e3e73c712bb1389f8bf4cb4ce5dcf98100",
       "binary_sha256": "a4f44db83771dcc46c51da0a1a977e23d27ccce06c7a1a1e05fdc73b0a6d0e01",
-      "report_path": "docs/conformance/observed-read-only-evidence-qualification-v0.183.md"
+      "report_path": "docs/conformance/observed-read-only-evidence-qualification-v0.183.md",
+      "report_commit": "e58e5f386641ca70ee6c7c0339f5dfd75494333f"
     },
     "memoria_epistemic_custody_benchmarks": {
       "repo": "https://github.com/DecapodLabs/memoria",
@@ -38,7 +42,8 @@
         "docs/benchmarks/issue-138-168-172-qualification.md",
         "docs/benchmarks/issue-230-outcome-recall-experiment.md"
       ],
-      "issue_230_corpus_sha256": "85fe8106f92c4e3fe83a7df0fdb29a639ab2349d9fc42d668da75b8ef616c676"
+      "issue_230_corpus_sha256": "85fe8106f92c4e3fe83a7df0fdb29a639ab2349d9fc42d668da75b8ef616c676",
+      "report_commit": "b267cd0474a9f1a01d2ee767c5436cc1955d94b9"
     },
     "study_f_pre_freeze_pilots": {
       "decapod_versions": [
@@ -55,7 +60,8 @@
     "matched_context_pilot": {
       "path": "context-pilot/",
       "runtime": "Ollama 0.40.3 (qwen3-coder:30b, seed 26, temperature 0)",
-      "status": "exploratory_diagnostic"
+      "status": "exploratory_diagnostic",
+      "source_root": "https://github.com/DecapodLabs/accountable-agentic-execution/tree/d0ea9e060245ff4752ec494f46e1a06a7c1e90df"
     },
     "study_e_longitudinal_snapshot": {
       "repo": "https://github.com/DecapodLabs/decapod",
@@ -97,8 +103,8 @@
     },
     "citation_cff": {
       "path": "CITATION.cff",
-      "sha256": "ec16d204890bf3f4db45f2d96e7ce0e37627843e9b8346f8d5005a714a72e970",
-      "bytes": 1746
+      "sha256": "2a8c5e35d1d22ccbfdf8077beb030c6d83a71d4a60e332110696af0b0f1c246c",
+      "bytes": 1844
     },
     "citation_bib": {
       "path": "citation.bib",
@@ -200,5 +206,27 @@
     "font_warnings": 0,
     "bibliography_entries": 69,
     "confirmatory_controlled_studies_executed": false
-  }
+  },
+  "reproduction_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/DecapodLabs/research/b7473caa8deb4d53bf3d68df423a2e547c4e4619/studies/DL-RES-001-accountable-agentic-engineering/archive/v1/Accountable_Agentic_Execution.pdf",
+      "bytes": 222301,
+      "sha256": "d7ef845109e2093b113f0a6ba77b544ff7f12c1cc32e452d8091a40ce354c68d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DecapodLabs/memoria/b267cd0474a9f1a01d2ee767c5436cc1955d94b9/docs/benchmarks/issue-230-outcome-recall-experiment.md",
+      "bytes": 9634,
+      "sha256": "f64cc3aa4fae7d43d851e5009c69bda7ab2e98e778d4760fe5b890ae625a9457"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DecapodLabs/decapod/d569e11e103bb87dcc293cd98c282b904e23571a/tests/verification_qualification_2703/contracts.v1.json",
+      "bytes": 21833,
+      "sha256": "bbe3e45908a47e188d8906f296499f83c8346015703e4bd133543b8e5bf2bd26"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DecapodLabs/accountable-agentic-execution/d0ea9e060245ff4752ec494f46e1a06a7c1e90df/context-pilot/README.md",
+      "bytes": 2581,
+      "sha256": "22277a72e0d436aa715b6fe5030e0f1599f5b2fc198e26129cc1e414d033e375"
+    }
+  ]
 }
