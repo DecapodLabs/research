@@ -49,7 +49,15 @@ jobs:
           export PATH="$HOME:$PATH"
           decapod --version
           memoria --version
-          cd corpus/studies/DL-RES-002-authority-is-not-intelligence/reproduction/omnigent-v0.199.0
+          packet=dl-res-002-omnigent-v0.199.0
+          for asset in "$packet.tar.gz" "$packet.tar.gz.sha256"; do
+            curl -qfsSL --proto '=https' --retry 3 --max-time 90 "https://github.com/DecapodLabs/research/releases/download/$packet/$asset" -o "$asset"
+          done
+          echo "dae5edf75d768953704efdbff6499bfd2666e4c74e29a8d06ca222ddfca807e8  $packet.tar.gz" | cmp - "$packet.tar.gz.sha256"
+          shasum -a 256 -c "$packet.tar.gz.sha256"
+          tar -xzf "$packet.tar.gz"
+          diff -r "$packet" corpus/studies/DL-RES-002-authority-is-not-intelligence/reproduction/omnigent-v0.199.0
+          cd "$packet"
           echo "a5b49614163c1f9766bdad749f27f96cdb195592835146e58688379d43d1a04f  SHA256SUMS" | sha256sum -c -
           shasum -a 256 -c SHA256SUMS
           python3 replay.py
