@@ -29,13 +29,13 @@
     "upstream_modifications": 0
   },
   "manuscript_artifacts": {
-    "tex_path": "docs/research/authority-independence/Authority_Is_Not_Intelligence.tex",
+    "tex_path": "Authority_Is_Not_Intelligence.tex",
     "tex_sha256": "577e869bc59741d20577e3b7e54713e482d32304544695a60d1a895a12e493a6",
     "tex_bytes": 124330,
-    "bib_path": "docs/research/authority-independence/references.bib",
+    "bib_path": "references.bib",
     "bib_sha256": "211702d1224dc3131ef89cdd38c663784ba34d56684ed0b442236c8498a150e4",
     "bib_bytes": 16383,
-    "pdf_path": "docs/research/authority-independence/Authority_Is_Not_Intelligence.pdf",
+    "pdf_path": "Authority_Is_Not_Intelligence.pdf",
     "pdf_sha256": "0b64dfee747ae00c7afcec37b8375d89ba891117fbd66a698905ca6411492166",
     "pdf_bytes": 237879,
     "pdf_page_count": 27,
@@ -189,53 +189,73 @@
       "repository": "DecapodLabs/decapod",
       "path": "docs/conformance/observed-omnigent-host-qualification-v0.199.md",
       "sha256": "a9601a6ca06fc9059942456a4272a00044708097c00b77e65a1b170459fb858b",
-      "status": "RECOVERED_VERIFIED"
+      "status": "RECOVERED_VERIFIED",
+      "pinned_commit_sha": "e58e5f386641ca70ee6c7c0339f5dfd75494333f",
+      "bytes": 15979,
+      "url": "https://raw.githubusercontent.com/DecapodLabs/decapod/e58e5f386641ca70ee6c7c0339f5dfd75494333f/docs/conformance/observed-omnigent-host-qualification-v0.199.md"
     },
     {
       "repository": "DecapodLabs/decapod",
       "path": "docs/conformance/empirical-assurance-report-2704.md",
       "sha256": "fca41d566683ad3130f6ad81d16f30413ef0b72ef3e9e10c0ebee6fb3935d723",
-      "status": "RECOVERED_VERIFIED"
+      "status": "RECOVERED_VERIFIED",
+      "pinned_commit_sha": "9485e27bdf8db19ed313d89710a37ccfa4d5ab45",
+      "bytes": 16935,
+      "url": "https://raw.githubusercontent.com/DecapodLabs/decapod/9485e27bdf8db19ed313d89710a37ccfa4d5ab45/docs/conformance/empirical-assurance-report-2704.md"
     },
     {
       "repository": "DecapodLabs/decapod",
       "path": "docs/conformance/empirical-assurance-2704.v1.json",
       "sha256": "98974380c824d3ed64d5c22e4576f15e133b573347f4f044e633ad1dc80efd4d",
-      "status": "RECOVERED_VERIFIED"
+      "status": "RECOVERED_VERIFIED",
+      "pinned_commit_sha": "9485e27bdf8db19ed313d89710a37ccfa4d5ab45",
+      "bytes": 37074,
+      "url": "https://raw.githubusercontent.com/DecapodLabs/decapod/9485e27bdf8db19ed313d89710a37ccfa4d5ab45/docs/conformance/empirical-assurance-2704.v1.json"
     },
     {
       "repository": "DecapodLabs/decapod",
       "path": "docs/conformance/observed-read-only-evidence-qualification-v0.183.md",
       "sha256": "0aa9e3b82d12432225414ee013534f55c5196bf5cb04188f381b8f0113415f5d",
-      "status": "RECOVERED_VERIFIED"
+      "status": "RECOVERED_VERIFIED",
+      "pinned_commit_sha": "e58e5f386641ca70ee6c7c0339f5dfd75494333f",
+      "bytes": 10225,
+      "url": "https://raw.githubusercontent.com/DecapodLabs/decapod/e58e5f386641ca70ee6c7c0339f5dfd75494333f/docs/conformance/observed-read-only-evidence-qualification-v0.183.md"
     },
     {
       "repository": "DecapodLabs/memoria",
       "pinned_commit_sha": "b267cd0474a9f1a01d2ee767c5436cc1955d94b9",
       "path": "docs/benchmarks/issue-212-omnigent-qualification.md",
       "sha256": "f5911637de19f822eb40445eac583ba22db3bfe04cbcd888f46ae3ad260047b5",
-      "status": "RECOVERED_VERIFIED"
+      "status": "RECOVERED_VERIFIED",
+      "bytes": 8817,
+      "url": "https://raw.githubusercontent.com/DecapodLabs/memoria/b267cd0474a9f1a01d2ee767c5436cc1955d94b9/docs/benchmarks/issue-212-omnigent-qualification.md"
     },
     {
       "repository": "DecapodLabs/memoria",
       "pinned_commit_sha": "b267cd0474a9f1a01d2ee767c5436cc1955d94b9",
       "path": "docs/benchmarks/issue-138-168-172-qualification.md",
       "sha256": "0f56cea5c6e043c47b8996e3f030a9e6a18b1457ff5ad787aeb12591390ef8c6",
-      "status": "RECOVERED_VERIFIED"
+      "status": "RECOVERED_VERIFIED",
+      "bytes": 18756,
+      "url": "https://raw.githubusercontent.com/DecapodLabs/memoria/b267cd0474a9f1a01d2ee767c5436cc1955d94b9/docs/benchmarks/issue-138-168-172-qualification.md"
     },
     {
       "repository": "DecapodLabs/memoria",
       "pinned_commit_sha": "b267cd0474a9f1a01d2ee767c5436cc1955d94b9",
       "path": "docs/benchmarks/qualification-183-182-212-92-93-reconciliation.md",
       "sha256": "c1996220f2831d1914fa44c07f0273fe1386068bb10f98e5a82bce85012d4762",
-      "status": "RECOVERED_VERIFIED"
+      "status": "RECOVERED_VERIFIED",
+      "bytes": 14827,
+      "url": "https://raw.githubusercontent.com/DecapodLabs/memoria/b267cd0474a9f1a01d2ee767c5436cc1955d94b9/docs/benchmarks/qualification-183-182-212-92-93-reconciliation.md"
     },
     {
       "repository": "DecapodLabs/memoria",
       "pinned_commit_sha": "b267cd0474a9f1a01d2ee767c5436cc1955d94b9",
       "path": "docs/benchmarks/issue-170-handoff-qualification.md",
       "sha256": "77483df8e80587d514797d8ee69ab51eb9405f9ec59e43eb5c4605297f122c38",
-      "status": "RECOVERED_VERIFIED"
+      "status": "RECOVERED_VERIFIED",
+      "bytes": 22223,
+      "url": "https://raw.githubusercontent.com/DecapodLabs/memoria/b267cd0474a9f1a01d2ee767c5436cc1955d94b9/docs/benchmarks/issue-170-handoff-qualification.md"
     }
   ],
   "recovered_operator_retained_local_archive_receipts": [
@@ -366,42 +386,42 @@
       "status": "RECOVERED_OPERATOR_ARCHIVE"
     },
     {
-      "logical_name": "runs/decapod/opencode2032_probe_3e3873aafd5247e6a8b3cf53c69a507a.jsonl",
+      "logical_name": "runs/decapod/opencode2032_probe-1.jsonl",
       "category": "raw_transcript_log",
       "bytes": 11432,
       "sha256": "d0dcbec4ea8f8f1d456611c54e44c8e1aa661975c0d31d0f2170737f5ed88a74",
       "status": "RECOVERED_OPERATOR_ARCHIVE"
     },
     {
-      "logical_name": "runs/decapod/opencode2032_probe_421a4bdcf3214930be4d4d065f43a6b4.jsonl",
+      "logical_name": "runs/decapod/opencode2032_probe-2.jsonl",
       "category": "raw_transcript_log",
       "bytes": 11248,
       "sha256": "3b430ad83a09a5bb520b839f1325cd35c8233d5ae34f1753f7620594ae2261ed",
       "status": "RECOVERED_OPERATOR_ARCHIVE"
     },
     {
-      "logical_name": "runs/decapod/opencode2032_probe_a7e44b373a1b4736bdcfe133124c2a5e.jsonl",
+      "logical_name": "runs/decapod/opencode2032_probe-3.jsonl",
       "category": "raw_transcript_log",
       "bytes": 4190,
       "sha256": "a855043c15566d5c4d465e561d25283efc6d5e58eea88ebef3f6cccc22a76f41",
       "status": "RECOVERED_OPERATOR_ARCHIVE"
     },
     {
-      "logical_name": "runs/decapod/opencode2032_probe_e1b7a966a939492f8fe6dad0f808b3a7.jsonl",
+      "logical_name": "runs/decapod/opencode2032_probe-4.jsonl",
       "category": "raw_transcript_log",
       "bytes": 11354,
       "sha256": "c1f054dd94b9f3c73a924450ad4f6f03082c2d78d65fb7d432da6249bb291098",
       "status": "RECOVERED_OPERATOR_ARCHIVE"
     },
     {
-      "logical_name": "runs/decapod/opencode251_probe_4e401e1b000a489a8ad5b9ad41a6d001.jsonl",
+      "logical_name": "runs/decapod/opencode251_probe.jsonl",
       "category": "raw_transcript_log",
       "bytes": 3369,
       "sha256": "c20482e0f4e5b80036983f4aa328e83395e023e3023a84a08459813d6e69a275",
       "status": "RECOVERED_OPERATOR_ARCHIVE"
     },
     {
-      "logical_name": "runs/decapod/policy_deny_a0ab08bb0a074568935e8193b71962b4.jsonl",
+      "logical_name": "runs/decapod/policy_deny.jsonl",
       "category": "raw_transcript_log",
       "bytes": 16148,
       "sha256": "7c5268868cc8b188037f15ae6df258b0e3425df75b6fe673525087b53866eef7",
@@ -422,28 +442,28 @@
       "status": "RECOVERED_OPERATOR_ARCHIVE"
     },
     {
-      "logical_name": "runs/decapod/profile_B2_cdce75f5ed0f4c47867fc9bfc805df29.jsonl",
+      "logical_name": "runs/decapod/profile_B2.jsonl",
       "category": "raw_transcript_log",
       "bytes": 107306,
       "sha256": "0ec96b9daf414c510705fb66b9af3e5da9b4510d96a74ac71557dce687a45285",
       "status": "RECOVERED_OPERATOR_ARCHIVE"
     },
     {
-      "logical_name": "runs/decapod/profile_B_omnigent_codex_decapod_cf67e17f7fc94f05ad45ef7a53114e00.jsonl",
+      "logical_name": "runs/decapod/profile_B_omnigent_codex_decapod.jsonl",
       "category": "raw_transcript_log",
       "bytes": 60184,
       "sha256": "a3d8e693417be944f16a2509000df49908acc444ea3f97e17a9b26c5c24d3f92",
       "status": "RECOVERED_OPERATOR_ARCHIVE"
     },
     {
-      "logical_name": "runs/decapod/profile_B_opencode2032_6443d8c283a64c77b096bd019b772d22.jsonl",
+      "logical_name": "runs/decapod/profile_B_opencode2032.jsonl",
       "category": "raw_transcript_log",
       "bytes": 577482,
       "sha256": "216708f3a467e491abbf8d85cc90554983f72430d34204789431bedc773f3c42",
       "status": "RECOVERED_OPERATOR_ARCHIVE"
     },
     {
-      "logical_name": "runs/decapod/profile_C_omnigent_codex_no_decapod_51d5548c89a4486b8573fa32ff6dc814.jsonl",
+      "logical_name": "runs/decapod/profile_C_omnigent_codex_no_decapod.jsonl",
       "category": "raw_transcript_log",
       "bytes": 34266,
       "sha256": "88b32c4f6123aa164b1fc65a7a418fa7a826ec2b2f51db5f158812d81866ea78",
@@ -542,5 +562,13 @@
       "status": "PLANNED_NOT_EXECUTED",
       "reason": "Follow-on comparative study; zero OpenComputer trials executed."
     }
-  ]
+  ],
+  "public_reproduction": {
+    "path": "reproduction/omnigent-v0.199.0",
+    "commit": "58cee336d65b66c55dccf2539a4fc6166d035efb",
+    "guide": "https://github.com/DecapodLabs/research/blob/58cee336d65b66c55dccf2539a4fc6166d035efb/studies/DL-RES-002-authority-is-not-intelligence/reproduction/omnigent-v0.199.0/README.md",
+    "manifest_sha256": "b3d7a2b14ea35da13157cf27db890c6863776e9ee1ab20240ebcdcfcb79f6532",
+    "checksums_sha256": "a5b49614163c1f9766bdad749f27f96cdb195592835146e58688379d43d1a04f",
+    "archive_policy": "The original archive index is pinned in manifest.json. Opaque session suffixes are omitted here. Repeated probe labels are numbered in original manifest order. Private transcripts remain digest-only."
+  }
 }

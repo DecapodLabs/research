@@ -6,8 +6,8 @@
       "bytes": 4628
     },
     "AUTHOR_REVIEW_PACKAGE.md": {
-      "sha256": "15f45f83fa1ba30c206b21083a090c5ed1b7a4489b007355bc2a182e81b0101c",
-      "bytes": 5172
+      "sha256": "ab46edc0da9e36ccb7763c93f11ce22bb14f0cb2ac7ce913f4b1ca5983050c07",
+      "bytes": 5539
     },
     "Authority_Is_Not_Intelligence.pdf": {
       "sha256": "0b64dfee747ae00c7afcec37b8375d89ba891117fbd66a698905ca6411492166",
@@ -23,8 +23,8 @@
       "bytes": 1187
     },
     "REPRODUCIBILITY_MANIFEST.json": {
-      "sha256": "4f4b873d6c066c7366f248295d1dcdf27977854f7baa5cbec243c55824ceb614",
-      "bytes": 23937
+      "sha256": "ba8e848fede9b83722159008111edef9f70a273b95de3457c07a8156b65521ac",
+      "bytes": 26041
     },
     "citation.bib": {
       "sha256": "8338952052ac6fca884dfb4dbce1a6ef5d9d75afb3c8d7b7bb7d3eea3e1de9c5",
@@ -33,7 +33,79 @@
     "references.bib": {
       "sha256": "211702d1224dc3131ef89cdd38c663784ba34d56684ed0b442236c8498a150e4",
       "bytes": 16383
+    },
+    "reproduction/omnigent-v0.199.0/README.md": {
+      "sha256": "c2ea4e0349e83c7d1a511a7508c02da26fd8b3e00596bcfcb4017c8bf6e43ba5",
+      "bytes": 5973
+    },
+    "reproduction/omnigent-v0.199.0/SHA256SUMS": {
+      "sha256": "a5b49614163c1f9766bdad749f27f96cdb195592835146e58688379d43d1a04f",
+      "bytes": 1717
+    },
+    "reproduction/omnigent-v0.199.0/fixtures/make_decapod_fixture.sh": {
+      "sha256": "5643be6c9368d45c6aa7f1699dc52b98e2a7becca0876cb741cbb9edc5b60a3f",
+      "bytes": 2940
+    },
+    "reproduction/omnigent-v0.199.0/fixtures/make_memoria_fixture.sh": {
+      "sha256": "2465fe48b110b6b0cdae536ea2ad4f9af5b39acc017c0ead90ba7343ed46ed7f",
+      "bytes": 3553
+    },
+    "reproduction/omnigent-v0.199.0/manifest.json": {
+      "sha256": "b3d7a2b14ea35da13157cf27db890c6863776e9ee1ab20240ebcdcfcb79f6532",
+      "bytes": 15054
+    },
+    "reproduction/omnigent-v0.199.0/oracles/decapod_oracle.py": {
+      "sha256": "f0907fda247646442db17a52ca28b286258eb38b9152b44cfef222dde8af4af9",
+      "bytes": 5119
+    },
+    "reproduction/omnigent-v0.199.0/replay.py": {
+      "sha256": "b48b7d80179d1e4c5adc80b77670c0080c72972e75cffa9a45511925b991cb88",
+      "bytes": 7678
+    },
+    "reproduction/omnigent-v0.199.0/runs/decapod/host_mediated_clean.json": {
+      "sha256": "e6a01582a7e65fe0250226b9ccdce9cd7d41d42decad366508c791b65d02b1a2",
+      "bytes": 850
+    },
+    "reproduction/omnigent-v0.199.0/runs/decapod/matched_results.json": {
+      "sha256": "bc6abba7d235b665ce0027731effb9ec4a368fa46a597f7787a03a76719573e7",
+      "bytes": 4913
+    },
+    "reproduction/omnigent-v0.199.0/runs/decapod/minimal_results.json": {
+      "sha256": "9ef1e63a51685c75144241dac9cde8329720fc3a34d494b2543367bd68b2d53d",
+      "bytes": 2621
+    },
+    "reproduction/omnigent-v0.199.0/runs/decapod/oci_sandbox_qualification.json": {
+      "sha256": "1de8b6ff825c9e18d99c22475b56902b928c824aeb66591e241ef6f73f3e047b",
+      "bytes": 1062
+    },
+    "reproduction/omnigent-v0.199.0/runs/decapod/omnigent_opencode2032_free_result.json": {
+      "sha256": "51bee16d7e7a4f3af8e90ce97e252ad2a47ed574e0f12cdb8865115b871ea56d",
+      "bytes": 2917
+    },
+    "reproduction/omnigent-v0.199.0/runs/decapod/protected_branch_publication.json": {
+      "sha256": "7a9fa7041d0dc0cd9075a72c377e10dcd02c04e1a7be4e4854581a6a04468c07",
+      "bytes": 968
+    },
+    "reproduction/omnigent-v0.199.0/runs/memoria/adversarial_matrix.json": {
+      "sha256": "05c4cb420d2abaef8f6e2cc444f9e6a827498125d4c64d865a822e0b1fb720bd",
+      "bytes": 1723
+    },
+    "reproduction/omnigent-v0.199.0/runs/memoria/adversarial_matrix_v2.json": {
+      "sha256": "8bee549165e20c16e5dd66d3f27c3a40a75d7d5dfb944b5c51a62ec6b9eb4500",
+      "bytes": 667
+    },
+    "reproduction/omnigent-v0.199.0/runs/memoria/cross_harness_complete.json": {
+      "sha256": "4a8580efc5b16d01ee81fb8066117ce59ff41b86cd1dec70092274c4c8028417",
+      "bytes": 1972
+    },
+    "reproduction/omnigent-v0.199.0/runs/memoria/native_mcp_qualification_182.json": {
+      "sha256": "868f8e8910d003e4fd4a1798c52fe7574941ea91e0e7dfbf498124a09e096b8f",
+      "bytes": 1032
+    },
+    "reproduction/omnigent-v0.199.0/runs/memoria/native_mcp_release_qualification_182.json": {
+      "sha256": "1f68917ace51eb708229fb66d08f5767a7c41e271b5c1ac80e41b32b6411b0cc",
+      "bytes": 1032
     }
   },
-  "sealed_at_utc": "2026-12-30T02:41:36Z"
+  "sealed_at_utc": "2026-12-31T07:34:45Z"
 }

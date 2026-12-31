@@ -9,6 +9,12 @@ Canonical public research corpus, formal manuscripts, empirical qualification st
 
 ---
 
+## Reproduce the Omnigent observations
+
+Start with the [versioned DL-RES-002 packet](https://github.com/DecapodLabs/research/blob/58cee336d65b66c55dccf2539a4fc6166d035efb/studies/DL-RES-002-authority-is-not-intelligence/reproduction/omnigent-v0.199.0/README.md) or the [copy in this checkout](studies/DL-RES-002-authority-is-not-intelligence/reproduction/omnigent-v0.199.0/README.md). It includes the seven files cited by the [Decapod report](https://github.com/DecapodLabs/decapod/blob/e58e5f386641ca70ee6c7c0339f5dfd75494333f/docs/conformance/observed-omnigent-host-qualification-v0.199.md), supplemental [Memoria evidence](https://github.com/DecapodLabs/memoria/blob/b267cd0474a9f1a01d2ee767c5436cc1955d94b9/docs/benchmarks/issue-212-omnigent-qualification.md) and the [clean-clone workflow](https://github.com/DecapodLabs/decapod/blob/9f338766162e8b32a304d840263ce012ae9c11c6/docs/book/src/workflows/clean-clone-continuity.md).
+
+Run `python3 scripts/verify_reproduction.py` from the repository root for offline integrity checks and the disposable replay. Add `--download` to verify the immutable public bytes without credentials, including the twenty original files indexed in DL-RES-001. The research corpus preserves the original PDFs and study outcomes. Private logs remain unavailable for public replay. Two archived Memoria MCP receipts report partial results, including a failed ambiguous revision check. Their individual results take precedence over aggregate descriptions.
+
 ## Methodological Standard
 
 Decapod Labs publishes engineering science under five non-negotiable rules:
@@ -53,7 +59,7 @@ python3 scripts/build_study.py studies/DL-RES-007-my-study-slug --compile
 
 # 3. Validate the entire corpus and optionally export decapodlabs.ai site registry JSON
 python3 scripts/validate_corpus.py
-python3 scripts/export_site_registry.py --out /tmp/publications.json
+python3 scripts/export_site_registry.py --out publications.json
 python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
