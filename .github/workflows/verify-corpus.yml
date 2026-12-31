@@ -25,3 +25,33 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Check public references and replay immutable evidence anonymously
         run: python3 scripts/verify_reproduction.py --download
+
+  native-replay:
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 10
+    steps:
+      - name: Replay the published packet on a clean machine without checkout credentials
+        run: |
+          env -i HOME="$(mktemp -d)" PATH=/usr/bin:/bin GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 bash -euo pipefail <<'VERIFY'
+          cd "$HOME"
+          git -c credential.helper= clone --quiet --no-tags https://github.com/DecapodLabs/research.git corpus
+          git -C corpus checkout --quiet --detach 58cee336d65b66c55dccf2539a4fc6166d035efb
+          git -C corpus merge-base --is-ancestor HEAD origin/main
+          get_release() {
+            curl -qfsSL --proto '=https' --retry 3 --max-time 90 "https://github.com/DecapodLabs/$1/releases/download/$2/$3" -o "$3"
+            echo "$4  $3" | sha256sum -c -
+          }
+          get_release decapod v0.207.0 decapod-x86_64-unknown-linux-gnu.tar.xz fd5904397fbbfa99952a8f1908d52e2ff7672805a57bf808f5b10554d4ffb34c
+          get_release memoria v0.6.0 memoria-v0.6.0-x86_64-unknown-linux-gnu.tar.gz 74ffe9e14ce79333dbbab87f46dba8ca0ef17ae753660827017c11bf826b090c
+          tar -xJf decapod-x86_64-unknown-linux-gnu.tar.xz --strip-components=1 decapod-x86_64-unknown-linux-gnu/decapod
+          tar -xzf memoria-v0.6.0-x86_64-unknown-linux-gnu.tar.gz memoria
+          export PATH="$HOME:$PATH"
+          decapod --version
+          memoria --version
+          cd corpus/studies/DL-RES-002-authority-is-not-intelligence/reproduction/omnigent-v0.199.0
+          echo "a5b49614163c1f9766bdad749f27f96cdb195592835146e58688379d43d1a04f  SHA256SUMS" | sha256sum -c -
+          shasum -a 256 -c SHA256SUMS
+          python3 replay.py
+          python3 replay.py --native
+          VERIFY

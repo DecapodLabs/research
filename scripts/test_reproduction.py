@@ -20,12 +20,29 @@ class ReproductionTests(unittest.TestCase):
             base = Path(d)
             f = base / "note.md"
             for ref in ("file:///tmp/local", "/Users/person/x", "C:\\Users\\someone\\output",
-                        "%2Fhome%2Fexample%2Fx", "~/runs/x", "/private/tmp/proof", "missing.md"):
+                        "%2Fhome%2Fexample%2Fx", "~/runs/x", "/private/tmp/proof", "missing.md",
+                        "/tmp/attachments/a.log"):
                 f.write_text("[fixture](" + ref + ")")
                 with self.subTest(ref=ref), self.assertRaises(ValueError):
                     audit.audit_document(base, f)
             f.write_text("[fixture](note.md#fixture)")
             audit.audit_document(base, f)
+            receipt = base / "receipt.json"
+            receipt.write_text('{"evidence":"/tmp/secret.json"}')
+            with self.assertRaisesRegex(ValueError, "workstation"):
+                audit.audit_document(base, receipt)
+
+    def test_companions_require_distinct_reciprocal_links(self):
+        study = next((audit.ROOT / "studies").glob("DL-RES-002-*"))
+        data = audit.load(study / "REPRODUCIBILITY_MANIFEST.json")["public_reproduction"]
+        readme = (audit.ROOT / "README.md").read_text(encoding="utf-8")
+        audit.companions(data, readme)
+        with self.assertRaisesRegex(ValueError, "README missing"):
+            audit.companions(data, "")
+        docs = data["companion_documents"]
+        docs[1] = docs[0]
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            audit.companions(data, readme)
 
     def test_contents_and_length_are_independent(self):
         for value in (b"one", b"longer"):
