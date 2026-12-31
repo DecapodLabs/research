@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "enforcement_profile": "host_mediated",
+  "action_write_rc": 0,
+  "after_mediated_write": {
+    "witnessed_file_count": 1,
+    "unwitnessed_file_count": 0,
+    "ready": true
+  },
+  "after_unmediated_bypass": {
+    "witnessed_file_count": 1,
+    "unwitnessed_file_count": 1,
+    "ready": false,
+    "blockers": [
+      {
+        "code": "SECURITY_UNWITNESSED_MUTATION",
+        "detail": "authored candidate file 'UNMEDIATED.txt' lacks an authoritative reconciled causal execution witness meeting accepted profile 'host_mediated' (minimum qualification 'observed_host_mediated')",
+        "recovery": "Apply 'UNMEDIATED.txt' through `decapod action write --task-id <task-id> --path UNMEDIATED.txt --from-file <file> --purpose \"...\"` (or `action.admit` -> `action.execute_confined` -> `action.reconcile`)."
+      }
+    ]
+  }
+}

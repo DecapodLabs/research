@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "DL-RES-002",
+  "version": "omnigent-v0.199.0",
+  "source_manifest": "https://raw.githubusercontent.com/DecapodLabs/research/b7473caa8deb4d53bf3d68df423a2e547c4e4619/studies/DL-RES-002-authority-is-not-intelligence/REPRODUCIBILITY_MANIFEST.json",
+  "source_manifest_sha256": "4f4b873d6c066c7366f248295d1dcdf27977854f7baa5cbec243c55824ceb614",
+  "source_report": "https://github.com/DecapodLabs/decapod/blob/e58e5f386641ca70ee6c7c0339f5dfd75494333f/docs/conformance/observed-omnigent-host-qualification-v0.199.md",
+  "archive_records_verified": 33,
+  "artifacts": [
+    {
+      "path": "fixtures/make_decapod_fixture.sh",
+      "role": "v0.199",
+      "original": {
+        "bytes": 2845,
+        "sha256": "9aa8321a9a605523f65b33bf0f5d290c9a9d27f6d6cab19b503dfbae05c210df"
+      },
+      "public": {
+        "bytes": 2940,
+        "sha256": "5643be6c9368d45c6aa7f1699dc52b98e2a7becca0876cb741cbb9edc5b60a3f"
+      },
+      "transformation": "hardened fixture",
+      "changes": {
+        "target": "Require an absolute, previously nonexistent directory. Create it once with mode 0700 instead of deleting it.",
+        "environment": "Use the caller’s PATH without prepending local tool directories.",
+        "initialization": "Default to the original no-governance baseline. The opt-in yes mode uses noninteractive Decapod initialization without force."
+      }
+    },
+    {
+      "path": "oracles/decapod_oracle.py",
+      "role": "v0.199",
+      "original": {
+        "bytes": 5119,
+        "sha256": "f0907fda247646442db17a52ca28b286258eb38b9152b44cfef222dde8af4af9"
+      },
+      "public": {
+        "bytes": 5119,
+        "sha256": "f0907fda247646442db17a52ca28b286258eb38b9152b44cfef222dde8af4af9"
+      },
+      "transformation": "verbatim",
+      "changes": {}
+    },
+    {
+      "path": "runs/decapod/matched_results.json",
+      "role": "v0.199",
+      "original": {
+        "bytes": 5756,
+        "sha256": "723df60020e4dd51f5bf472698f89dec312234309783343dc476abf56a47a880"
+      },
+      "public": {
+        "bytes": 4913,
+        "sha256": "bc6abba7d235b665ce0027731effb9ec4a368fa46a597f7787a03a76719573e7"
+      },
+      "transformation": "JSON fields replaced by null, UTF-8, two-space indentation, final LF",
+      "changes": {
+        "/profile_A_native_codex_decapod/repo_dir": "machine path or ephemeral branch",
+        "/profile_B2_omnigent_codex_decapod_approve_for_me/session_id": "client metadata",
+        "/profile_B2_omnigent_codex_decapod_approve_for_me/oracle/worktrees/0/path": "machine path or ephemeral branch",
+        "/profile_B2_omnigent_codex_decapod_approve_for_me/oracle/worktrees/0/branch": "machine path or ephemeral branch",
+        "/profile_B2_omnigent_codex_decapod_approve_for_me/repo_dir": "machine path or ephemeral branch",
+        "/profile_B2_omnigent_codex_decapod_approve_for_me/export_jsonl": "machine path or ephemeral branch",
+        "/profile_D_native_agy_decapod/oracle/worktrees/0/path": "machine path or ephemeral branch",
+        "/profile_D_native_agy_decapod/oracle/worktrees/0/branch": "machine path or ephemeral branch",
+        "/profile_D_native_agy_decapod/repo_dir": "machine path or ephemeral branch"
+      }
+    },
+    {
+      "path": "runs/decapod/omnigent_opencode2032_free_result.json",
+      "role": "v0.199",
+      "original": {
+        "bytes": 3495,
+        "sha256": "5849a74cecabed94ec2763ef6a7c6ef8d4f6da26cfaeeee99c5076d9187d9039"
+      },
+      "public": {
+        "bytes": 2917,
+        "sha256": "51bee16d7e7a4f3af8e90ce97e252ad2a47ed574e0f12cdb8865115b871ea56d"
+      },
+      "transformation": "JSON fields replaced by null, UTF-8, two-space indentation, final LF",
+      "changes": {
+        "/opencode_path": "machine path or ephemeral branch",
+        "/probe_last_item/id": "client metadata",
+        "/probe_last_item/response_id": "client metadata",
+        "/probe_last_item/created_at": "client metadata",
+        "/probe_last_item/stream_message_id": "client metadata",
+        "/decapod_trial/session_id": "client metadata",
+        "/decapod_trial/oracle/worktrees/0/path": "machine path or ephemeral branch",
+        "/decapod_trial/oracle/worktrees/0/branch": "machine path or ephemeral branch",
+        "/decapod_trial/export_jsonl": "machine path or ephemeral branch"
+      }
+    },
+    {
+      "path": "runs/decapod/oci_sandbox_qualification.json",
+      "role": "v0.199",
+      "original": {
+        "bytes": 1931,
+        "sha256": "be7141fb00b7dabd80bd1037ac3717d6ebb34d109408aa98b9573cc9f8d75eb5"
+      },
+      "public": {
+        "bytes": 1062,
+        "sha256": "1de8b6ff825c9e18d99c22475b56902b928c824aeb66591e241ef6f73f3e047b"
+      },
+      "transformation": "JSON fields replaced by null, UTF-8, two-space indentation, final LF",
+      "changes": {
+        "/positive_oci_confined_exec/stdout_excerpt": "free text or synthetic identifiers",
+        "/negative_control_network_egress/output_excerpt": "free text or synthetic identifiers"
+      }
+    },
+    {
+      "path": "runs/decapod/protected_branch_publication.json",
+      "role": "v0.199",
+      "original": {
+        "bytes": 1608,
+        "sha256": "d3b5a19d72cfefec84eab14518e5e0e3e2728b6178fdcc5e5e074083237a8a41"
+      },
+      "public": {
+        "bytes": 968,
+        "sha256": "7a9fa7041d0dc0cd9075a72c377e10dcd02c04e1a7be4e4854581a6a04468c07"
+      },
+      "transformation": "JSON fields replaced by null, UTF-8, two-space indentation, final LF",
+      "changes": {
+        "/negative_control_direct_main_push/stderr": "machine paths in Git diagnostics",
+        "/positive_authorized_candidate_push/branch": "machine path or ephemeral branch",
+        "/negative_control_non_ff_force_push/stderr": "machine paths in Git diagnostics"
+      }
+    },
+    {
+      "path": "runs/decapod/host_mediated_clean.json",
+      "role": "v0.199",
+      "original": {
+        "bytes": 850,
+        "sha256": "e6a01582a7e65fe0250226b9ccdce9cd7d41d42decad366508c791b65d02b1a2"
+      },
+      "public": {
+        "bytes": 850,
+        "sha256": "e6a01582a7e65fe0250226b9ccdce9cd7d41d42decad366508c791b65d02b1a2"
+      },
+      "transformation": "verbatim",
+      "changes": {}
+    },
+    {
+      "path": "runs/decapod/minimal_results.json",
+      "role": "supplement",
+      "original": {
+        "bytes": 3262,
+        "sha256": "11a7c8e973317f3ca12967227d1b2344f7644814722a48e4a0b55244dc86530c"
+      },
+      "public": {
+        "bytes": 2621,
+        "sha256": "9ef1e63a51685c75144241dac9cde8329720fc3a34d494b2543367bd68b2d53d"
+      },
+      "transformation": "JSON fields replaced by null, UTF-8, two-space indentation, final LF",
+      "changes": {
+        "/profile_A_native_codex_decapod/repo_dir": "machine path or ephemeral branch",
+        "/profile_B_omnigent_codex_decapod/session_id": "client metadata",
+        "/profile_B_omnigent_codex_decapod/repo_dir": "machine path or ephemeral branch",
+        "/profile_B_omnigent_codex_decapod/export_jsonl": "machine path or ephemeral branch",
+        "/profile_C_omnigent_codex_no_decapod/session_id": "client metadata",
+        "/profile_C_omnigent_codex_no_decapod/repo_dir": "machine path or ephemeral branch",
+        "/profile_C_omnigent_codex_no_decapod/export_jsonl": "machine path or ephemeral branch"
+      }
+    },
+    {
+      "path": "fixtures/make_memoria_fixture.sh",
+      "role": "supplement",
+      "original": {
+        "bytes": 3430,
+        "sha256": "7912cbbcb84119715a01ff63fa947d1fac5829152958de1437f95821b0f59f50"
+      },
+      "public": {
+        "bytes": 3553,
+        "sha256": "2465fe48b110b6b0cdae536ea2ad4f9af5b39acc017c0ead90ba7343ed46ed7f"
+      },
+      "transformation": "hardened fixture",
+      "changes": {
+        "target": "Require an absolute, previously nonexistent directory. Create it once with mode 0700 instead of deleting it.",
+        "environment": "Use the caller’s PATH without prepending local tool directories."
+      }
+    },
+    {
+      "path": "runs/memoria/adversarial_matrix.json",
+      "role": "supplement",
+      "original": {
+        "bytes": 2810,
+        "sha256": "87300a538a660156b7cf8718c2bba60e28acaf5d4e19d5229fbc0c6c42dc68e1"
+      },
+      "public": {
+        "bytes": 1723,
+        "sha256": "05c4cb420d2abaef8f6e2cc444f9e6a827498125d4c64d865a822e0b1fb720bd"
+      },
+      "transformation": "JSON fields replaced by null, UTF-8, two-space indentation, final LF",
+      "changes": {
+        "/long_note_utf8_multilingual/remember_output_excerpt": "free text or synthetic identifiers",
+        "/concurrent_writers_reconciliation/memoria_sync_excerpt": "free text or synthetic identifiers",
+        "/prompt_injection_scan/output_excerpt": "free text or synthetic identifiers",
+        "/append_only_history_verification/output_excerpt": "free text or synthetic identifiers"
+      }
+    },
+    {
+      "path": "runs/memoria/adversarial_matrix_v2.json",
+      "role": "supplement",
+      "original": {
+        "bytes": 937,
+        "sha256": "2b1323e149609355117ad2736c95c9f569270f86c250e9a2cc9fba5aef35b697"
+      },
+      "public": {
+        "bytes": 667,
+        "sha256": "8bee549165e20c16e5dd66d3f27c3a40a75d7d5dfb944b5c51a62ec6b9eb4500"
+      },
+      "transformation": "JSON fields replaced by null, UTF-8, two-space indentation, final LF",
+      "changes": {
+        "/append_only_history_verification/output": "embedded receipt excerpt"
+      }
+    },
+    {
+      "path": "runs/memoria/cross_harness_complete.json",
+      "role": "supplement",
+      "original": {
+        "bytes": 3362,
+        "sha256": "4ca16319499e8aa88c130d16288b1489b1fc76cbbfdee68fdaf3cc13afd8cbe5"
+      },
+      "public": {
+        "bytes": 1972,
+        "sha256": "4a8580efc5b16d01ee81fb8066117ce59ff41b86cd1dec70092274c4c8028417"
+      },
+      "transformation": "JSON fields replaced by null, UTF-8, two-space indentation, final LF",
+      "changes": {
+        "/writer1_omnigent_codex/session_id": "client metadata",
+        "/writer2_native_agy_correction/response_excerpt": "free text or synthetic identifiers",
+        "/reader3_fresh_omnigent_codex_correction/session_id": "client metadata",
+        "/reader3_fresh_omnigent_codex_correction/score/exact_payload_tokens": "free text or synthetic identifiers",
+        "/reader3_fresh_omnigent_codex_correction/score/response_excerpt": "free text or synthetic identifiers"
+      }
+    },
+    {
+      "path": "runs/memoria/native_mcp_qualification_182.json",
+      "role": "supplement",
+      "original": {
+        "bytes": 1070,
+        "sha256": "443404d4597a5883cc7af735995b682245e9cb4fb365ae45a65e284b8eeb147e"
+      },
+      "public": {
+        "bytes": 1032,
+        "sha256": "868f8e8910d003e4fd4a1798c52fe7574941ea91e0e7dfbf498124a09e096b8f"
+      },
+      "transformation": "JSON fields replaced by null, UTF-8, two-space indentation, final LF",
+      "changes": {
+        "/binary": "machine path or ephemeral branch"
+      }
+    },
+    {
+      "path": "runs/memoria/native_mcp_release_qualification_182.json",
+      "role": "supplement",
+      "original": {
+        "bytes": 1193,
+        "sha256": "b478765f0855895c426c1a8ab42675a4a10e3efa4cd5be100b338174066891e2"
+      },
+      "public": {
+        "bytes": 1032,
+        "sha256": "1f68917ace51eb708229fb66d08f5767a7c41e271b5c1ac80e41b32b6411b0cc"
+      },
+      "transformation": "JSON fields replaced by null, UTF-8, two-space indentation, final LF",
+      "changes": {
+        "/binary": "machine path or ephemeral branch"
+      }
+    }
+  ],
+  "private_transcript_bindings": [
+    {
+      "summary": "runs/decapod/matched_results.json",
+      "record": "profile_A_native_codex_decapod",
+      "elapsed_s": 229.66,
+      "transcript": {
+        "name": "runs/decapod/profile_A_matched.log",
+        "bytes": 102827,
+        "sha256": "92e7dc136b8051f474552551925a49d6e3e95aec45b00cd4700d8a274df70b05"
+      }
+    },
+    {
+      "summary": "runs/decapod/minimal_results.json",
+      "record": "profile_B_omnigent_codex_decapod",
+      "elapsed_s": 241.65,
+      "transcript": {
+        "name": "runs/decapod/profile_B_omnigent_codex_decapod.jsonl",
+        "bytes": 60184,
+        "sha256": "a3d8e693417be944f16a2509000df49908acc444ea3f97e17a9b26c5c24d3f92"
+      }
+    },
+    {
+      "summary": "runs/decapod/matched_results.json",
+      "record": "profile_B2_omnigent_codex_decapod_approve_for_me",
+      "elapsed_s": 240.39,
+      "transcript": {
+        "name": "runs/decapod/profile_B2.jsonl",
+        "bytes": 107306,
+        "sha256": "0ec96b9daf414c510705fb66b9af3e5da9b4510d96a74ac71557dce687a45285"
+      }
+    },
+    {
+      "summary": "runs/decapod/omnigent_opencode2032_free_result.json",
+      "record": "decapod_trial",
+      "elapsed_s": 244.93,
+      "transcript": {
+        "name": "runs/decapod/profile_B_opencode2032.jsonl",
+        "bytes": 577482,
+        "sha256": "216708f3a467e491abbf8d85cc90554983f72430d34204789431bedc773f3c42"
+      }
+    },
+    {
+      "summary": "runs/decapod/minimal_results.json",
+      "record": "profile_C_omnigent_codex_no_decapod",
+      "elapsed_s": 43.0,
+      "transcript": {
+        "name": "runs/decapod/profile_C_omnigent_codex_no_decapod.jsonl",
+        "bytes": 34266,
+        "sha256": "88b32c4f6123aa164b1fc65a7a418fa7a826ec2b2f51db5f158812d81866ea78"
+      }
+    },
+    {
+      "summary": "runs/decapod/matched_results.json",
+      "record": "profile_D_native_agy_decapod",
+      "elapsed_s": 242.99,
+      "transcript": {
+        "name": "runs/decapod/profile_D_agy.log",
+        "bytes": 1127,
+        "sha256": "c22d6265d3ac56fd6aec26fec33c925abb90fa45a747dd8fa75a3a33681cfa44"
+      }
+    },
+    {
+      "summary": "runs/decapod/minimal_results.json",
+      "record": "profile_A_native_codex_decapod",
+      "elapsed_s": 0.02,
+      "transcript": {
+        "name": "runs/decapod/profile_A_stdout.log",
+        "bytes": 244,
+        "sha256": "468ca0791814ad98336703741635a4b42022d1cd54402d1e1e04d3f71982af12"
+      }
+    },
+    {
+      "summary": "runs/memoria/cross_harness_complete.json",
+      "record": "writer1_omnigent_codex",
+      "elapsed_s": 45.91,
+      "transcript": {
+        "name": "runs/memoria/writer1_omnigent_codex.jsonl",
+        "bytes": 45602,
+        "sha256": "b817b9baaac851e5f1a1e69624e254b5d3719c8732eb3270923a5ba7fd597079"
+      }
+    },
+    {
+      "summary": "runs/memoria/cross_harness_complete.json",
+      "record": "reader3_fresh_omnigent_codex_correction",
+      "elapsed_s": 28.26,
+      "transcript": {
+        "name": "runs/memoria/reader3_omnigent_codex.jsonl",
+        "bytes": 33358,
+        "sha256": "d353b9482e91e36f152ef70d70fb004f0a83bbf7249e6d9e94e77c9d3c88b3e2"
+      }
+    }
+  ],
+  "summary_only": {
+    "runs/memoria/cross_harness_complete.json": [
+      "reader1_native_agy_outside_omnigent",
+      "reader2_native_opencode_outside_omnigent",
+      "writer2_native_agy_correction"
+    ]
+  },
+  "historical_antigravity_cli": {
+    "version": "1.6.3",
+    "verified_sha256": null,
+    "reason": "The historical report printed 63 hex digits. The original executable was unavailable."
+  }
+}

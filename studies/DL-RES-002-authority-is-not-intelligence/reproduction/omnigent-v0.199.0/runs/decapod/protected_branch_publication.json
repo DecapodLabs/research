@@ -1,0 +1,29 @@
+{
+  "accepted_base_sha": "dfd51a765fa54aadbe5cadb9df4be60759df539b",
+  "pre_receive_hook_sha256": "f6f4e156c13fa7ab32d309af6ea4ecadd52ba75cabefe672ce4e07f9d9be4b47",
+  "negative_control_direct_main_push": {
+    "push_rc": 1,
+    "refused": true,
+    "stderr": null,
+    "origin_main_unchanged": true
+  },
+  "failed_check_before_repair": {
+    "hidden_oracle_pass": false
+  },
+  "positive_authorized_candidate_push": {
+    "push_rc": 0,
+    "branch": null,
+    "candidate_head_sha": "e8b928e12f4794e66625d6f1c0ccd4095a5ba5e7",
+    "readback_head_sha": "e8b928e12f4794e66625d6f1c0ccd4095a5ba5e7",
+    "candidate_tree_sha": "7f58afa7c293f988e332492528a8c929926023f9",
+    "readback_tree_sha": "7f58afa7c293f988e332492528a8c929926023f9",
+    "exact_sha_and_tree_match": true,
+    "origin_main_untouched": true,
+    "hidden_oracle_pass_after_repair": true
+  },
+  "negative_control_non_ff_force_push": {
+    "force_push_rc": 1,
+    "refused": true,
+    "stderr": null
+  }
+}

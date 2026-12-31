@@ -6,8 +6,8 @@
       "bytes": 3573
     },
     "AUTHOR_REVIEW_PACKAGE.md": {
-      "sha256": "382d2be20d2c64e9aed0abc133da45b849e8487377027e0db423d5354b5bf338",
-      "bytes": 5068
+      "sha256": "0a64619a1f5e310909a454b2032d08e92c1999c60244d57f8cce8ced560c8eca",
+      "bytes": 5051
     },
     "Accountable_Agentic_Engineering.pdf": {
       "sha256": "674d7f45e65f40f8dc51fcb347fbd154e541fb9422369b681e03edaf50a0e1bc",
@@ -23,8 +23,8 @@
       "bytes": 1746
     },
     "REPRODUCIBILITY_MANIFEST.json": {
-      "sha256": "9f7a0abf43b09981d9f9249882e128a69c661e6d03909d4c7606e2a84d5280da",
-      "bytes": 8187
+      "sha256": "a1898f11e7137c1dcee31b8ff141717c805fbfe1ef07a545d4a35c70795b897f",
+      "bytes": 8036
     },
     "aae/01-introduction.tex": {
       "sha256": "42551bf635072348c1a86bb7ba8d623f0028ee3275276d86efdb92259b4bc8b6",
@@ -96,8 +96,8 @@
       "pages": 26
     },
     "archive/v1/README.md": {
-      "sha256": "67a0d3d8f4227b0ea2015e99fb3fb075506e843d05a6cfa56b9231284481f64e",
-      "bytes": 2424
+      "sha256": "bfe28fa96bd93428d98e92ffdfb0b1e1efb57fdb309337cb4becce3fea000498",
+      "bytes": 1031
     },
     "citation.bib": {
       "sha256": "dcb12490035ade63abeec9582d2f7236861cf41715ba000f749868f0e327d6b6",
@@ -108,5 +108,5 @@
       "bytes": 57048
     }
   },
-  "sealed_at_utc": "2026-12-30T02:53:17Z"
+  "sealed_at_utc": "2026-12-31T07:34:45Z"
 }

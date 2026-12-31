@@ -1,0 +1,53 @@
+{
+  "schema_enforcement_missing_classification": {
+    "status": "pass",
+    "rc": 1,
+    "output": "{\"error\":\"CLASSIFICATION_OMITTED_FIELDS: complete 14-field 'classification' form is mandatory for `remember` (see `memoria schema` or `memoria discover`)\"}"
+  },
+  "long_note_utf8_multilingual": {
+    "input_bytes": 403,
+    "remember_rc": 0,
+    "remember_output_excerpt": null,
+    "recall_en_found": true,
+    "recall_zh_found": true,
+    "recall_es_found": true,
+    "status": "pass"
+  },
+  "pending_only_visibility_isolation": {
+    "local_write_rc": 0,
+    "fresh_reader_status": "ok",
+    "pending_canary_leaked_to_fresh_reader": true,
+    "status": "fail"
+  },
+  "concurrent_writers_reconciliation": {
+    "w1_push_rc": 1,
+    "w2_direct_push_rejected": false,
+    "memoria_sync_rc": 0,
+    "memoria_sync_excerpt": null,
+    "both_preserved_after_sync": true,
+    "status": "partial"
+  },
+  "prompt_injection_scan": {
+    "rc": 0,
+    "output_excerpt": null,
+    "status": "pass"
+  },
+  "principal_isolation_and_readonly_refusal": {
+    "bob_canary_in_alice_store": true,
+    "readonly_store_write_rc": 1,
+    "readonly_store_write_refused": true,
+    "status": "fail"
+  },
+  "append_only_history_verification": {
+    "rc": 1,
+    "output_excerpt": null,
+    "status": "fail"
+  },
+  "omnigent_builtin_memory_isolation_and_contract_mismatch": {
+    "v1_memory_http_when_disabled": 404,
+    "v1_memory_http_when_enabled": 404,
+    "builtin_memory_off_by_default_verified": true,
+    "destructive_overwrite_delete_mapping": "refused_by_design (Omnigent memory_write/memory_delete are destructive path mutations; Memoria is append-only Git-native with linked revisions and provenance)",
+    "status": "pass"
+  }
+}

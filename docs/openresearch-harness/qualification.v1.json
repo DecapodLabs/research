@@ -166,7 +166,7 @@
       "status": "verified_today",
       "artifact_refs": [
         "https://github.com/alexhraber/OpenResearch/commit/98dc88ba81467a23c8443ae65d7b98b6768fc9d0",
-        "docs/research/openresearch-harness/qualification-report.md"
+        "docs/openresearch-harness/qualification-report.md"
       ],
       "notes": "Verified 29-crate workspace, local SQLite ledger, stopping rules, literature commands, and exclusion of publish_paper in built-in alphaxiv_mcp proxy."
     },
@@ -175,9 +175,9 @@
       "capability": "Decapod worktree isolation, host_mediated witnesses, Podman oci_confined sandbox, and 12/12 mutation + 8/8 holdout assurance",
       "status": "verified_today",
       "artifact_refs": [
-        "docs/conformance/observed-omnigent-host-qualification-v0.199.md",
-        "docs/conformance/empirical-assurance-report-2704.md",
-        "docs/conformance/empirical-assurance-2704.v1.json"
+        "https://raw.githubusercontent.com/DecapodLabs/decapod/e58e5f386641ca70ee6c7c0339f5dfd75494333f/docs/conformance/observed-omnigent-host-qualification-v0.199.md",
+        "https://raw.githubusercontent.com/DecapodLabs/decapod/9485e27bdf8db19ed313d89710a37ccfa4d5ab45/docs/conformance/empirical-assurance-report-2704.md",
+        "https://raw.githubusercontent.com/DecapodLabs/decapod/9485e27bdf8db19ed313d89710a37ccfa4d5ab45/docs/conformance/empirical-assurance-2704.v1.json"
       ],
       "notes": "Version-scoped empirical observations on Decapod v0.199.0-v0.201.0 and Omnigent 0.27.0."
     },
@@ -186,9 +186,9 @@
       "capability": "Memoria cross-harness recall, >240B UTF-8 overflow parity, 3-way aux sync, and published v0.3.0 native stdio MCP",
       "status": "verified_today",
       "artifact_refs": [
-        "DecapodLabs/memoria:docs/benchmarks/issue-212-omnigent-qualification.md",
-        "DecapodLabs/memoria:docs/benchmarks/qualification-183-182-212-92-93-reconciliation.md",
-        "DecapodLabs/memoria:docs/benchmarks/issue-170-handoff-qualification.md"
+        "https://raw.githubusercontent.com/DecapodLabs/memoria/b267cd0474a9f1a01d2ee767c5436cc1955d94b9/docs/benchmarks/issue-212-omnigent-qualification.md",
+        "https://raw.githubusercontent.com/DecapodLabs/memoria/b267cd0474a9f1a01d2ee767c5436cc1955d94b9/docs/benchmarks/qualification-183-182-212-92-93-reconciliation.md",
+        "https://raw.githubusercontent.com/DecapodLabs/memoria/b267cd0474a9f1a01d2ee767c5436cc1955d94b9/docs/benchmarks/issue-170-handoff-qualification.md"
       ],
       "notes": "Published v0.3.0 binaries verified 18/18; PR #257 verified 12/12 lifecycle and MCP strictness checks."
     },
@@ -197,10 +197,10 @@
       "capability": "Authority Is Not Intelligence (DL-RES-002) architectural theory & empirical manuscript, LaTeX/PDF with 2 TikZ figures, reproducibility manifest, citations, and author review package (#2857)",
       "status": "verified_today",
       "artifact_refs": [
-        "docs/research/authority-independence/Authority_Is_Not_Intelligence.tex",
-        "docs/research/authority-independence/Authority_Is_Not_Intelligence.pdf",
-        "docs/research/authority-independence/REPRODUCIBILITY_MANIFEST.json",
-        "docs/research/authority-independence/AUTHOR_REVIEW_PACKAGE.md"
+        "studies/DL-RES-002-authority-is-not-intelligence/Authority_Is_Not_Intelligence.tex",
+        "studies/DL-RES-002-authority-is-not-intelligence/Authority_Is_Not_Intelligence.pdf",
+        "studies/DL-RES-002-authority-is-not-intelligence/REPRODUCIBILITY_MANIFEST.json",
+        "studies/DL-RES-002-authority-is-not-intelligence/AUTHOR_REVIEW_PACKAGE.md"
       ],
       "notes": "Ready for author review; not yet deposited to DecapodLabs/research or submitted to alphaXiv."
     },
@@ -250,7 +250,7 @@
       "substatus": "pending_author_review_and_deposit",
       "artifact_refs": [
         "https://github.com/DecapodLabs/research",
-        "docs/research/authority-independence/AUTHOR_REVIEW_PACKAGE.md"
+        "studies/DL-RES-002-authority-is-not-intelligence/AUTHOR_REVIEW_PACKAGE.md"
       ],
       "notes": "Requires explicit human author review and approval prior to external distribution."
     }

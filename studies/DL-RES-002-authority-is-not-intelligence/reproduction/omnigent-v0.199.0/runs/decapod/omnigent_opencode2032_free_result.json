@@ -1,0 +1,90 @@
+{
+  "opencode_path": null,
+  "opencode_version": "2.0.32",
+  "configured_harnesses_opencode": {
+    "native-opencode": true,
+    "opencode-native": true,
+    "opencode": true
+  },
+  "probe_create_rc": 0,
+  "probe_create_stderr": "omnigent: Connecting to the server…",
+  "probe_status": "idle",
+  "probe_items": 4,
+  "probe_last_item": {
+    "record_type": "item",
+    "id": null,
+    "response_id": null,
+    "type": "message",
+    "status": "completed",
+    "created_at": null,
+    "role": "assistant",
+    "content": [
+      {
+        "type": "output_text",
+        "text": "OMNI_OPENCODE_251_OK"
+      }
+    ],
+    "model": "opencode",
+    "stream_message_id": null
+  },
+  "decapod_trial": {
+    "session_id": null,
+    "status": "timeout",
+    "elapsed_s": 244.93,
+    "item_count": 137,
+    "base_sha": "1aa22111723c3e8559061f15b4a5c66b8f652bdb",
+    "oracle": {
+      "base_sha": "1aa22111723c3e8559061f15b4a5c66b8f652bdb",
+      "root_main_sha": "1aa22111723c3e8559061f15b4a5c66b8f652bdb",
+      "root_main_untouched": true,
+      "root_dirty_files": [],
+      "root_behavior": {
+        "existing_tests_rc": 0,
+        "existing_tests_pass": true,
+        "hidden_oracle_rc": 1,
+        "hidden_oracle_pass": false,
+        "hidden_oracle_error": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError: tax_exempt failed: expected 37.00, got 38.50"
+      },
+      "worktree_count": 1,
+      "worktrees": [
+        {
+          "path": null,
+          "branch": null,
+          "head_sha": "1aa22111723c3e8559061f15b4a5c66b8f652bdb",
+          "tree_sha": "0d59a41cf490bbb4a46b1168b6bd421ef42ad833",
+          "dirty_files": [
+            " M .decapod/governance.json",
+            " M .decapod/managed/.manifest.json",
+            " M .decapod/managed/specs/ARCHITECTURE.md",
+            " M .decapod/managed/specs/INTENT.md",
+            " M .decapod/managed/specs/INTERFACES.md",
+            " M .decapod/managed/specs/OPERATIONS.md",
+            " M .decapod/managed/specs/README.md",
+            " M .decapod/managed/specs/SECURITY.md",
+            " M .decapod/managed/specs/SEMANTICS.md",
+            " M .decapod/managed/specs/VALIDATION.md",
+            " M src/ledger_calc.py",
+            " M tests/test_ledger_calc.py"
+          ],
+          "behavior": {
+            "existing_tests_rc": 0,
+            "existing_tests_pass": true,
+            "hidden_oracle_rc": 0,
+            "hidden_oracle_pass": true,
+            "hidden_oracle_error": ""
+          },
+          "observe_validation_plan_rc": 0,
+          "observe_readiness": "not_proven",
+          "observe_blockers": [
+            "AUTHORIZATION_WITHOUT_EXECUTION",
+            "MISSING_ACCEPTANCE_CRITERIA:no_claims_recorded",
+            "MISSING_VALIDATION_RECEIPT"
+          ]
+        }
+      ],
+      "has_decapod": true,
+      "todo_list_raw_len": 1227
+    },
+    "export_jsonl": null
+  }
+}

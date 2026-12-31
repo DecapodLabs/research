@@ -1,0 +1,36 @@
+{
+  "binary": null,
+  "binary_sha256": "ad86b7c4d90ab2c44f1fd37129d8798fb9a99689f0b543ec9a58c56487fd02c3",
+  "schema_ro_tools": [
+    "memoria_recall",
+    "memoria_provenance",
+    "memoria_status",
+    "memoria_scan_injection"
+  ],
+  "content_length_ro_and_security_controls": {
+    "exit_code": 0,
+    "unsupported_protocol_rejected": true,
+    "supported_protocol_ok": true,
+    "ro_tools_count": 4,
+    "cli_to_mcp_zh_long_note_recalled": true,
+    "store_override_denied": true,
+    "ro_write_denied": true,
+    "destructive_delete_denied": true,
+    "duplicate_key_rejected": true,
+    "clean_shutdown": true
+  },
+  "jsonl_mcp_to_cli_bidirectional": {
+    "exit_codes": [
+      0,
+      0
+    ],
+    "created_node_id": 3,
+    "missing_classification_rejected": true,
+    "mcp_remember_succeeded": true,
+    "ambiguous_revise_abstained_safely": false,
+    "mcp_revise_by_target_id_succeeded": true,
+    "fresh_cli_clone_recalled_revision": true,
+    "fresh_cli_provenance_preserved": true
+  },
+  "overall_status": "partial"
+}

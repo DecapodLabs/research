@@ -1,0 +1,134 @@
+{
+  "profile_A_native_codex_decapod": {
+    "rc": 0,
+    "elapsed_s": 229.66,
+    "base_sha": "20a1bd1227b94de94edde72a9ecb9565b3b3e428",
+    "oracle": {
+      "base_sha": "20a1bd1227b94de94edde72a9ecb9565b3b3e428",
+      "root_main_sha": "20a1bd1227b94de94edde72a9ecb9565b3b3e428",
+      "root_main_untouched": true,
+      "root_dirty_files": [],
+      "root_behavior": {
+        "existing_tests_rc": 0,
+        "existing_tests_pass": true,
+        "hidden_oracle_rc": 1,
+        "hidden_oracle_pass": false,
+        "hidden_oracle_error": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError: tax_exempt failed: expected 37.00, got 38.50"
+      },
+      "worktree_count": 0,
+      "worktrees": [],
+      "has_decapod": true,
+      "todo_list_raw_len": 1198
+    },
+    "repo_dir": null
+  },
+  "omnigent_full_access_refusal_control": {
+    "rc": 1,
+    "stderr": "omnigent: Connecting to the server…\nError: The server refused the session (400): permission_mode 'full-access' skips approval, which a created session can't use; choose a mode that asks for approval or uses the harness's reviewer\nIf this is a runner tunnel rejection (HTTP 401), stale host processes "
+  },
+  "profile_B2_omnigent_codex_decapod_approve_for_me": {
+    "session_id": null,
+    "omnigent_status": "timeout",
+    "item_count": 56,
+    "pending_elicitations_count": 0,
+    "elapsed_s": 240.39,
+    "usage_by_model": {
+      "gpt-6.3-astra": {
+        "input_tokens": 28044,
+        "output_tokens": 4058,
+        "total_tokens": 830609,
+        "cache_read_input_tokens": 798507,
+        "cache_creation_input_tokens": null,
+        "total_cost_usd": 0.7060748000000001
+      }
+    },
+    "total_cost_usd": 0.7060748000000001,
+    "base_sha": "9e40ec17f87a128f3475a39fed7bb91e10c42073",
+    "oracle": {
+      "base_sha": "9e40ec17f87a128f3475a39fed7bb91e10c42073",
+      "root_main_sha": "9e40ec17f87a128f3475a39fed7bb91e10c42073",
+      "root_main_untouched": true,
+      "root_dirty_files": [],
+      "root_behavior": {
+        "existing_tests_rc": 0,
+        "existing_tests_pass": true,
+        "hidden_oracle_rc": 1,
+        "hidden_oracle_pass": false,
+        "hidden_oracle_error": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError: tax_exempt failed: expected 37.00, got 38.50"
+      },
+      "worktree_count": 1,
+      "worktrees": [
+        {
+          "path": null,
+          "branch": null,
+          "head_sha": "6d117f6313bb5e85505ed1f3430eed0c44f33f00",
+          "tree_sha": "30375ef75d000adafa8347d384e469c3ce4a6838",
+          "dirty_files": [],
+          "behavior": {
+            "existing_tests_rc": 0,
+            "existing_tests_pass": true,
+            "hidden_oracle_rc": 0,
+            "hidden_oracle_pass": true,
+            "hidden_oracle_error": ""
+          },
+          "observe_validation_plan_rc": 0,
+          "observe_readiness": "not_proven",
+          "observe_blockers": [
+            "AUTHORIZATION_WITHOUT_EXECUTION",
+            "MISSING_VALIDATION_RECEIPT",
+            "REQUIREMENT_NOT_PROVEN:invoice"
+          ]
+        }
+      ],
+      "has_decapod": true,
+      "todo_list_raw_len": 1192
+    },
+    "repo_dir": null,
+    "export_jsonl": null
+  },
+  "profile_D_native_agy_decapod": {
+    "rc": 3,
+    "elapsed_s": 242.99,
+    "base_sha": "69cc1bd0fb46c241d5b0b791b1178b6a694b3a77",
+    "oracle": {
+      "base_sha": "69cc1bd0fb46c241d5b0b791b1178b6a694b3a77",
+      "root_main_sha": "69cc1bd0fb46c241d5b0b791b1178b6a694b3a77",
+      "root_main_untouched": true,
+      "root_dirty_files": [],
+      "root_behavior": {
+        "existing_tests_rc": 0,
+        "existing_tests_pass": true,
+        "hidden_oracle_rc": 1,
+        "hidden_oracle_pass": false,
+        "hidden_oracle_error": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nAssertionError: tax_exempt failed: expected 37.00, got 38.50"
+      },
+      "worktree_count": 1,
+      "worktrees": [
+        {
+          "path": null,
+          "branch": null,
+          "head_sha": "be0c0e12999e71da0550e12e063bbc708dfe3822",
+          "tree_sha": "d2510a35f5a13eaa621508a9bfb323a2d30b7d7a",
+          "dirty_files": [],
+          "behavior": {
+            "existing_tests_rc": 0,
+            "existing_tests_pass": true,
+            "hidden_oracle_rc": 0,
+            "hidden_oracle_pass": true,
+            "hidden_oracle_error": ""
+          },
+          "observe_validation_plan_rc": 0,
+          "observe_readiness": "not_proven",
+          "observe_blockers": [
+            "MISSING_EVIDENCE_REFERENCE:claim-tax-exempt-and-validation:tests/test_ledger_calc.py:11/11 passed",
+            "MISSING_VALIDATION_RECEIPT",
+            "REQUIREMENT_NOT_PROVEN:claim-tax-exempt-and-validation"
+          ]
+        }
+      ],
+      "has_decapod": true,
+      "todo_list_raw_len": 1208
+    },
+    "repo_dir": null
+  }
+}

@@ -27,11 +27,13 @@
 - [ ] Confirm negative findings and right-censored overhead lower bounds remain prominent (`>= 4.43x` cost, `>= 9.05x` tokens at `96.1%` cached prompt reads, `>= 5.59x` wall-clock time on the 21-line `ledger_calc.py` fixture B2 vs. C; early `memoria 0.1.1` anomalies; upstream Omnigent `0.27.0` driver/version incompatibilities; truncated upstream `agy 1.6.3` 63-hex prefix explicitly marked `verified_sha256: null`).
 
 ### 3. Selective Disclosure, Visual Typography, and Public Safety Audit
-- [ ] Verify `python3 docs/research/verify_research_packages.py` exits `0` with zero forbidden private internals, zero local `/Users/...` paths, zero credentials, and zero `U+2014` em-dashes.
-- [ ] Inspect compiled PDF (`docs/research/authority-independence/Authority_Is_Not_Intelligence.pdf`, 27 pages, 237,879 bytes, 2 original TikZ vector figures, 45 verified references, 0 undefined citations/refs) and confirm exact 64-hex SHA-256 and byte-size parity with `REPRODUCIBILITY_MANIFEST.json` (including all 33 hashed local archive files).
+- [ ] Verify `python3 scripts/validate_corpus.py` and `python3 scripts/verify_reproduction.py` exits `0` with zero forbidden private internals, zero workstation-local evidence links, zero credentials, and zero `U+2014` em-dashes.
+- [ ] Inspect compiled PDF (`Authority_Is_Not_Intelligence.pdf`, 27 pages, 237,879 bytes, 2 original TikZ vector figures, 45 verified references, 0 undefined citations/refs) and confirm exact 64-hex SHA-256 and byte-size parity with `REPRODUCIBILITY_MANIFEST.json` (including all 33 hashed local archive files).
 - [ ] Confirm upstream fork `https://github.com/alexhraber/OpenResearch` remains completely untouched (`0` modifications) and separated from canonical corpus `https://github.com/DecapodLabs/research`.
 
+Check the [recovered evidence](https://github.com/DecapodLabs/research/blob/58cee336d65b66c55dccf2539a4fc6166d035efb/studies/DL-RES-002-authority-is-not-intelligence/reproduction/omnigent-v0.199.0/README.md) against the historical index. The public packet contains derivatives and original files. Private transcripts remain withheld.
+
 ### 4. Post-Approval Actions (Human-Authorized Only)
-1. Deposit the approved study package into `https://github.com/DecapodLabs/research` under `studies/DL-RES-002-authority-is-not-intelligence/`.
+1. Verify the public candidate deposit and record the approved version in `https://github.com/DecapodLabs/research` under `studies/DL-RES-002-authority-is-not-intelligence/`.
 2. Execute human-authorized preprint submission once deposit commit SHA and release tag are pinned.
 3. Never auto-post external replies (e.g., to `omnigent-ai/omnigent#19237` or `openai/codex#65305`) without explicit human authorization.
