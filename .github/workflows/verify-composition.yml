@@ -1,0 +1,26 @@
+name: Reproduce DL-RES-005 foundations
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/replay_composition.sh'
+      - '.github/workflows/verify-composition.yml'
+      - 'studies/DL-RES-005-*/PROTOCOL.md'
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the pinned projection tests and holdout on disposable sources
+        env:
+          CARGO_PROFILE_TEST_DEBUG: "0"
+          CARGO_PROFILE_DEV_DEBUG: "0"
+          CARGO_PROFILE_TEST_OPT_LEVEL: "0"
+          CARGO_PROFILE_DEV_OPT_LEVEL: "0"
+        run: bash scripts/replay_composition.sh
