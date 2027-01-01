@@ -1,0 +1,68 @@
+{
+  "study_id": "DL-RES-008",
+  "schema_version": "1.0.0",
+  "version": "1.0.0-preprint-candidate",
+  "artifacts": {
+    "canonical_pdf": {
+      "path": "Governance_Is_All_You_Need.pdf",
+      "bytes": 94206,
+      "sha256": "8a0966c05fb40283eb725fd7cb9a195f59080da4ca8353f211ae76ba9f85a2e8",
+      "pages": 11
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "git": "2.56.1",
+    "compiler": "Tectonic 0.17.0",
+    "platform": "Linux x86-64",
+    "SOURCE_DATE_EPOCH": 1798804800
+  },
+  "controls": [
+    {
+      "command": "python3 -I -B reproduction/monitor.py --check",
+      "kind": "exhaustive",
+      "claim": "Theorems 2 and 3, Table 1 and Table 2 baseline methods",
+      "source_sha256": "7d5f89caac742589b82b21548c95da7c892a5bafdf4250e29de663483b34bb77",
+      "result": "reproduction/monitor.json",
+      "result_sha256": "807205e79d1eef88eb8d47906954ef02e0f0ba7b5f4fe88b5b5d9929dc32031f"
+    },
+    {
+      "command": "python3 -I -B reproduction/compression.py --check",
+      "kind": "exhaustive",
+      "claim": "Proposition 4 and Theorem 5, finite optimal scores including Table 2 grouped method",
+      "source_sha256": "96293bb201a1b36e8fd7ff39f5193a91b204b2b9b0f2ec62bbdf2e8de65400df",
+      "result": "reproduction/compression.json",
+      "result_sha256": "9e50e8b9126961edf08576969a888b6a7139ccc3d3a7adaff6a494dbcccfd793"
+    },
+    {
+      "command": "python3 -I -B reproduction/git_trial.py --check",
+      "kind": "offline_git",
+      "claim": "Section 7 and Table 3",
+      "source_sha256": "ec7a647b9cc0b28f6a983d7355468ebc8233a474c80fcdec0ee1747a09af2eff",
+      "result": "reproduction/git_trial.json",
+      "result_sha256": "a4f10f87798e35f87f5303c35e791baf5bf64a7dd9df067c810660409d292fb9"
+    },
+    {
+      "command": "python3 -I -B reproduction/observations.py --check",
+      "kind": "archived_records",
+      "claim": "Table 4 and separate CLI observations only. Handoff narrative comes from the report.",
+      "source_sha256": "c2f650aa3a8771ff40073a23d79fd0d1becab010cd5cdf3afc4a3f18914ec222",
+      "result": "reproduction/observations.json",
+      "result_sha256": "b4cfef4a47314afee72c89340b25d7a6c058f0c7fa44e34f73f8884444c82c59"
+    }
+  ],
+  "previous_work": {
+    "packet": "58cee336d65b66c55dccf2539a4fc6166d035efb",
+    "archived_inputs": {
+      "decapod/matched_results.json": "bc6abba7d235b665ce0027731effb9ec4a368fa46a597f7787a03a76719573e7",
+      "decapod/omnigent_opencode2032_free_result.json": "51bee16d7e7a4f3af8e90ce97e252ad2a47ed574e0f12cdb8865115b871ea56d",
+      "memoria/cross_harness_complete.json": "4a8580efc5b16d01ee81fb8066117ce59ff41b86cd1dec70092274c4c8028417"
+    },
+    "host_report": "25359ac60abc098d44448b404342f704c0a1f45f",
+    "memory_report": "3d395119a70fbc6f83109d0556bbc32a04fdd3c3",
+    "offline_precursor": "40986cc7953ebb24e27ecb86133bb8f318f2555c"
+  },
+  "scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records.",
+  "limits": "The bounds concern fixed-scope logical progress. Uniform pair weights do not estimate deployment frequencies. The offline controls used no live models. Private transcripts and missing worktrees cannot be recovered.",
+  "new_live_model_trials": 0
+}

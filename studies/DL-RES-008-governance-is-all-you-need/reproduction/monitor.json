@@ -1,0 +1,1095 @@
+{
+  "independent_checks": {
+    "accepts": 27,
+    "case_columns": [
+      "old",
+      "new",
+      "exact",
+      "verdict_safe",
+      "count_safe",
+      "count_addition",
+      "reset"
+    ],
+    "cases": 64,
+    "cases_zero_deny_one_allow": [
+      [
+        "",
+        "",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        "A",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        "B",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        "C",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        "AB",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        "AC",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        "BC",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "",
+        "ABC",
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "A",
+        "",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "A",
+        "A",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "A",
+        "B",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "A",
+        "C",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "A",
+        "AB",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "A",
+        "AC",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "A",
+        "BC",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "A",
+        "ABC",
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "B",
+        "",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "B",
+        "A",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "B",
+        "B",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "B",
+        "C",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "B",
+        "AB",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "B",
+        "AC",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "B",
+        "BC",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "B",
+        "ABC",
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "C",
+        "",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "C",
+        "A",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "C",
+        "B",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "C",
+        "C",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "C",
+        "AB",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "C",
+        "AC",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "C",
+        "BC",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "C",
+        "ABC",
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "AB",
+        "",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "AB",
+        "A",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AB",
+        "B",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AB",
+        "C",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AB",
+        "AB",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AB",
+        "AC",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AB",
+        "BC",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AB",
+        "ABC",
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "AC",
+        "",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "AC",
+        "A",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AC",
+        "B",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AC",
+        "C",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AC",
+        "AB",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AC",
+        "AC",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AC",
+        "BC",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "AC",
+        "ABC",
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "BC",
+        "",
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "BC",
+        "A",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "BC",
+        "B",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "BC",
+        "C",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "BC",
+        "AB",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "BC",
+        "AC",
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "BC",
+        "BC",
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        "BC",
+        "ABC",
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "ABC",
+        "",
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        "ABC",
+        "A",
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        "ABC",
+        "B",
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        "ABC",
+        "C",
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        "ABC",
+        "AB",
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        "ABC",
+        "AC",
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        "ABC",
+        "BC",
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        "ABC",
+        "ABC",
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "checks": [
+      "A",
+      "B",
+      "C"
+    ],
+    "denials": 37,
+    "example_pairs_by_suffix_length": {
+      "0": {
+        "first": "",
+        "second": "ABC",
+        "suffix": ""
+      },
+      "1": {
+        "first": "",
+        "second": "AB",
+        "suffix": "C"
+      },
+      "2": {
+        "first": "",
+        "second": "A",
+        "suffix": "BC"
+      }
+    },
+    "first_error_by_method": {
+      "count_addition": {
+        "expected": false,
+        "new": "AB",
+        "old": "A",
+        "returned": true
+      },
+      "count_safe": {
+        "expected": true,
+        "new": "BC",
+        "old": "A",
+        "returned": false
+      },
+      "reset": {
+        "expected": true,
+        "new": "BC",
+        "old": "A",
+        "returned": false
+      },
+      "verdict_safe": {
+        "expected": true,
+        "new": "BC",
+        "old": "A",
+        "returned": false
+      }
+    },
+    "results": {
+      "count_addition": {
+        "accepts": 42,
+        "false_allows": 15,
+        "false_refusals": 0
+      },
+      "count_safe": {
+        "accepts": 15,
+        "false_allows": 0,
+        "false_refusals": 12
+      },
+      "exact": {
+        "accepts": 27,
+        "false_allows": 0,
+        "false_refusals": 0
+      },
+      "reset": {
+        "accepts": 8,
+        "false_allows": 0,
+        "false_refusals": 19
+      },
+      "verdict_safe": {
+        "accepts": 15,
+        "false_allows": 0,
+        "false_refusals": 12
+      }
+    },
+    "shortest_witness_histogram": {
+      "0": 7,
+      "1": 15,
+      "2": 6
+    }
+  },
+  "naturally_labelled_orders": [
+    {
+      "by_width": {
+        "1": {
+          "at_lower": 1,
+          "at_upper": 1,
+          "lower_bound": 2,
+          "maximum": 2,
+          "minimum": 2,
+          "orders": 1,
+          "upper_bound": 2
+        }
+      },
+      "candidate_relations": 1,
+      "checks": 1,
+      "class_count_histogram": {
+        "2": 1
+      },
+      "distinguishing_depth_histogram": {
+        "0": 1
+      },
+      "ideals": 2,
+      "minimized": 2,
+      "mismatches": 0,
+      "partial_orders": 1,
+      "reachable": 2,
+      "receipt_edges": 2
+    },
+    {
+      "by_width": {
+        "1": {
+          "at_lower": 1,
+          "at_upper": 1,
+          "lower_bound": 3,
+          "maximum": 3,
+          "minimum": 3,
+          "orders": 1,
+          "upper_bound": 3
+        },
+        "2": {
+          "at_lower": 1,
+          "at_upper": 1,
+          "lower_bound": 4,
+          "maximum": 4,
+          "minimum": 4,
+          "orders": 1,
+          "upper_bound": 4
+        }
+      },
+      "candidate_relations": 2,
+      "checks": 2,
+      "class_count_histogram": {
+        "3": 1,
+        "4": 1
+      },
+      "distinguishing_depth_histogram": {
+        "1": 2
+      },
+      "ideals": 7,
+      "minimized": 7,
+      "mismatches": 0,
+      "partial_orders": 2,
+      "reachable": 7,
+      "receipt_edges": 14
+    },
+    {
+      "by_width": {
+        "1": {
+          "at_lower": 1,
+          "at_upper": 1,
+          "lower_bound": 4,
+          "maximum": 4,
+          "minimum": 4,
+          "orders": 1,
+          "upper_bound": 4
+        },
+        "2": {
+          "at_lower": 2,
+          "at_upper": 3,
+          "lower_bound": 5,
+          "maximum": 6,
+          "minimum": 5,
+          "orders": 5,
+          "upper_bound": 6
+        },
+        "3": {
+          "at_lower": 1,
+          "at_upper": 1,
+          "lower_bound": 8,
+          "maximum": 8,
+          "minimum": 8,
+          "orders": 1,
+          "upper_bound": 8
+        }
+      },
+      "candidate_relations": 8,
+      "checks": 3,
+      "class_count_histogram": {
+        "4": 1,
+        "5": 2,
+        "6": 3,
+        "8": 1
+      },
+      "distinguishing_depth_histogram": {
+        "2": 7
+      },
+      "ideals": 40,
+      "minimized": 40,
+      "mismatches": 0,
+      "partial_orders": 7,
+      "reachable": 40,
+      "receipt_edges": 120
+    },
+    {
+      "by_width": {
+        "1": {
+          "at_lower": 1,
+          "at_upper": 1,
+          "lower_bound": 5,
+          "maximum": 5,
+          "minimum": 5,
+          "orders": 1,
+          "upper_bound": 5
+        },
+        "2": {
+          "at_lower": 3,
+          "at_upper": 3,
+          "lower_bound": 6,
+          "maximum": 9,
+          "minimum": 6,
+          "orders": 22,
+          "upper_bound": 9
+        },
+        "3": {
+          "at_lower": 2,
+          "at_upper": 6,
+          "lower_bound": 9,
+          "maximum": 12,
+          "minimum": 9,
+          "orders": 16,
+          "upper_bound": 12
+        },
+        "4": {
+          "at_lower": 1,
+          "at_upper": 1,
+          "lower_bound": 16,
+          "maximum": 16,
+          "minimum": 16,
+          "orders": 1,
+          "upper_bound": 16
+        }
+      },
+      "candidate_relations": 64,
+      "checks": 4,
+      "class_count_histogram": {
+        "5": 1,
+        "6": 3,
+        "7": 7,
+        "8": 9,
+        "9": 5,
+        "10": 8,
+        "12": 6,
+        "16": 1
+      },
+      "distinguishing_depth_histogram": {
+        "3": 40
+      },
+      "ideals": 357,
+      "minimized": 357,
+      "mismatches": 0,
+      "partial_orders": 40,
+      "reachable": 357,
+      "receipt_edges": 1428
+    },
+    {
+      "by_width": {
+        "1": {
+          "at_lower": 1,
+          "at_upper": 1,
+          "lower_bound": 6,
+          "maximum": 6,
+          "minimum": 6,
+          "orders": 1,
+          "upper_bound": 6
+        },
+        "2": {
+          "at_lower": 4,
+          "at_upper": 10,
+          "lower_bound": 7,
+          "maximum": 12,
+          "minimum": 7,
+          "orders": 101,
+          "upper_bound": 12
+        },
+        "3": {
+          "at_lower": 3,
+          "at_upper": 15,
+          "lower_bound": 10,
+          "maximum": 18,
+          "minimum": 10,
+          "orders": 212,
+          "upper_bound": 18
+        },
+        "4": {
+          "at_lower": 2,
+          "at_upper": 10,
+          "lower_bound": 17,
+          "maximum": 24,
+          "minimum": 17,
+          "orders": 42,
+          "upper_bound": 24
+        },
+        "5": {
+          "at_lower": 1,
+          "at_upper": 1,
+          "lower_bound": 32,
+          "maximum": 32,
+          "minimum": 32,
+          "orders": 1,
+          "upper_bound": 32
+        }
+      },
+      "candidate_relations": 1024,
+      "checks": 5,
+      "class_count_histogram": {
+        "6": 1,
+        "7": 4,
+        "8": 12,
+        "9": 24,
+        "10": 36,
+        "11": 36,
+        "12": 50,
+        "13": 28,
+        "14": 53,
+        "15": 20,
+        "16": 35,
+        "17": 2,
+        "18": 25,
+        "20": 20,
+        "24": 10,
+        "32": 1
+      },
+      "distinguishing_depth_histogram": {
+        "4": 357
+      },
+      "ideals": 4824,
+      "minimized": 4824,
+      "mismatches": 0,
+      "partial_orders": 357,
+      "reachable": 4824,
+      "receipt_edges": 24120
+    },
+    {
+      "by_width": {
+        "1": {
+          "at_lower": 1,
+          "at_upper": 1,
+          "lower_bound": 7,
+          "maximum": 7,
+          "minimum": 7,
+          "orders": 1,
+          "upper_bound": 7
+        },
+        "2": {
+          "at_lower": 5,
+          "at_upper": 10,
+          "lower_bound": 8,
+          "maximum": 16,
+          "minimum": 8,
+          "orders": 496,
+          "upper_bound": 16
+        },
+        "3": {
+          "at_lower": 4,
+          "at_upper": 15,
+          "lower_bound": 11,
+          "maximum": 27,
+          "minimum": 11,
+          "orders": 2842,
+          "upper_bound": 27
+        },
+        "4": {
+          "at_lower": 3,
+          "at_upper": 45,
+          "lower_bound": 18,
+          "maximum": 36,
+          "minimum": 18,
+          "orders": 1385,
+          "upper_bound": 36
+        },
+        "5": {
+          "at_lower": 2,
+          "at_upper": 15,
+          "lower_bound": 33,
+          "maximum": 48,
+          "minimum": 33,
+          "orders": 99,
+          "upper_bound": 48
+        },
+        "6": {
+          "at_lower": 1,
+          "at_upper": 1,
+          "lower_bound": 64,
+          "maximum": 64,
+          "minimum": 64,
+          "orders": 1,
+          "upper_bound": 64
+        }
+      },
+      "candidate_relations": 32768,
+      "checks": 6,
+      "class_count_histogram": {
+        "7": 1,
+        "8": 5,
+        "9": 18,
+        "10": 46,
+        "11": 94,
+        "12": 153,
+        "13": 203,
+        "14": 287,
+        "15": 289,
+        "16": 398,
+        "17": 328,
+        "18": 466,
+        "19": 222,
+        "20": 419,
+        "21": 236,
+        "22": 366,
+        "23": 70,
+        "24": 349,
+        "25": 60,
+        "26": 196,
+        "27": 45,
+        "28": 213,
+        "30": 120,
+        "32": 95,
+        "33": 2,
+        "34": 12,
+        "36": 75,
+        "40": 40,
+        "48": 15,
+        "64": 1
+      },
+      "distinguishing_depth_histogram": {
+        "5": 4824
+      },
+      "ideals": 96428,
+      "minimized": 96428,
+      "mismatches": 0,
+      "partial_orders": 4824,
+      "reachable": 96428,
+      "receipt_edges": 578568
+    }
+  ],
+  "totals": {
+    "candidate_relations": 33867,
+    "ideals": 101658,
+    "minimized": 101658,
+    "mismatches": 0,
+    "partial_orders": 5231,
+    "reachable": 101658,
+    "receipt_edges": 604252
+  },
+  "twelve_check_formula_only": [
+    {
+      "bits": 4,
+      "chain_lengths": [
+        12
+      ],
+      "states": 13
+    },
+    {
+      "bits": 7,
+      "chain_lengths": [
+        4,
+        4,
+        4
+      ],
+      "states": 125
+    },
+    {
+      "bits": 8,
+      "chain_lengths": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "states": 256
+    },
+    {
+      "bits": 10,
+      "chain_lengths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "states": 729
+    },
+    {
+      "bits": 12,
+      "chain_lengths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "states": 4096
+    }
+  ]
+}

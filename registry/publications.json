@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "repository": "https://github.com/DecapodLabs/research",
-  "updated_at_utc": "2026-12-30T02:55:00Z",
+  "updated_at_utc": "2027-01-01T21:50:15Z",
   "notes": "Canonical Decapod Labs public research registry. Preprints and technical reports are not peer-reviewed acceptances unless peer_reviewed is explicitly true. No placeholder DOIs or unverified alphaXiv URLs are permitted.",
   "studies": [
     {
@@ -239,6 +239,44 @@
         "reproducibility_manifest_path": null,
         "citation_cff_path": "studies/DL-RES-006-independent-authority-host-conformance/CITATION.cff",
         "author_review_path": null
+      }
+    },
+    {
+      "study_id": "DL-RES-008",
+      "slug": "governance-is-all-you-need",
+      "kind": "formal_study",
+      "title": "Governance Is All You Need",
+      "authors": ["Alex H. Raber"],
+      "affiliation": "Decapod Labs",
+      "version": "1.0.0-preprint-candidate",
+      "status": "ready_for_author_review",
+      "peer_reviewed": false,
+      "date": "2027-01-01",
+      "source_repository": "https://github.com/DecapodLabs/research",
+      "alphaxiv_url": null,
+      "doi": null,
+      "license": "MIT",
+      "abstract": "When a coding agent leaves a project, what must survive for its replacement to face the same release decisions? We study a repository that records evidence independently of the agent. A handoff is exact if every subsequent sequence of inputs produces the same decisions as uninterrupted execution. For required checks ordered by prerequisites, we prove that the minimum number of distinguishable progress states equals the number of order ideals. Twelve independent checks require 4,096 states. The same checks in a chain require 13. We give sharp bounds in terms of concurrency and derive the optimal conservative one-bit summary. Exhaustive minimization agrees with the prediction on 5,231 partial orders. In a separate Git experiment, both branches pass all 4,950 invoice cases, yet their clean merge fails 1,230. A commit alone recovers two of four interrupted work states. Adding the tracked patch recovers all four. These results specify what an independent repository must remember to preserve its decisions. They give no guarantee that a replacement will finish the work.",
+      "corpus_path": "studies/DL-RES-008-governance-is-all-you-need/",
+      "source_commit_sha": null,
+      "alphaxiv_receipt_id": null,
+      "companion_to": "DL-RES-002",
+      "archival_predecessors": [],
+      "status_note": "Public preprint candidate. Author review remains open. No journal or conference acceptance is claimed.",
+      "evidence_scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records.",
+      "evidence_tier": "Formal results, exhaustive finite models, controlled Git replay and historical observations",
+      "limitations_summary": "The bounds concern fixed-scope logical progress. Uniform pair weights do not estimate deployment frequencies. The offline controls used no live models. Private transcripts and missing worktrees cannot be recovered.",
+      "bibtex": "@techreport{raber2027governance,\n  author = {Alex H. Raber},\n  title = {Governance Is All You Need},\n  institution = {Decapod Labs},\n  number = {DL-RES-008},\n  year = {2027},\n  note = {Preprint candidate, version 1.0.0},\n  url = {https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-008-governance-is-all-you-need}\n}",
+      "artifacts": {
+        "pdf_path": "studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.pdf",
+        "tex_path": "studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.tex",
+        "bib_path": "studies/DL-RES-008-governance-is-all-you-need/references.bib",
+        "manifest_path": "studies/DL-RES-008-governance-is-all-you-need/MANIFEST.json",
+        "reproducibility_manifest_path": "studies/DL-RES-008-governance-is-all-you-need/REPRODUCIBILITY_MANIFEST.json",
+        "citation_cff_path": "studies/DL-RES-008-governance-is-all-you-need/CITATION.cff",
+        "author_review_path": "studies/DL-RES-008-governance-is-all-you-need/AUTHOR_REVIEW_PACKAGE.md",
+        "pdf_sha256": "8a0966c05fb40283eb725fd7cb9a195f59080da4ca8353f211ae76ba9f85a2e8",
+        "pdf_pages": 11
       }
     }
   ]

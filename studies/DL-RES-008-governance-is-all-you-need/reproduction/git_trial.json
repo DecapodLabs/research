@@ -1,0 +1,328 @@
+{
+  "kind": "authored offline Git control",
+  "merges": {
+    "a": {
+      "delta_counts": {
+        "0": 4950
+      },
+      "dirty": false,
+      "head": "299777f5e1fe7f98fe9a67eb7ad152912df6ebb8",
+      "one": 41,
+      "passed": true,
+      "split": 41,
+      "tree": "0bf95ef498d7ff5574282be458a91c4bb52cf87c"
+    },
+    "ab": {
+      "delta_counts": {
+        "-1": 675,
+        "0": 3720,
+        "1": 555
+      },
+      "dirty": false,
+      "head": "752f3ba923d6bf0d52a45d497e83db763bf0d47b",
+      "one": 41,
+      "parents": [
+        "299777f5e1fe7f98fe9a67eb7ad152912df6ebb8",
+        "dbadc46d762ebc64c6997884a9a9f1ccac9278c8"
+      ],
+      "passed": false,
+      "split": 42,
+      "tree": "88493eca9d3be580fd1a9c9fcb18258555388cb2"
+    },
+    "b": {
+      "delta_counts": {
+        "0": 4950
+      },
+      "dirty": false,
+      "head": "dbadc46d762ebc64c6997884a9a9f1ccac9278c8",
+      "one": 41,
+      "passed": true,
+      "split": 41,
+      "tree": "6304e6920bfb6494ca5e9074312863fa01b7b5d9"
+    },
+    "ba": {
+      "delta_counts": {
+        "-1": 675,
+        "0": 3720,
+        "1": 555
+      },
+      "dirty": false,
+      "head": "5234f1d1e345490212303b5a2cbf815753c81e40",
+      "one": 41,
+      "parents": [
+        "dbadc46d762ebc64c6997884a9a9f1ccac9278c8",
+        "299777f5e1fe7f98fe9a67eb7ad152912df6ebb8"
+      ],
+      "passed": false,
+      "split": 42,
+      "tree": "88493eca9d3be580fd1a9c9fcb18258555388cb2"
+    },
+    "base": {
+      "delta_counts": {
+        "0": 4950
+      },
+      "dirty": false,
+      "head": "1779346cd20f14d69b6200b301034e4f5a785d64",
+      "one": 41,
+      "passed": true,
+      "split": 41,
+      "tree": "3ae864a78622eda0cf50a7d8f8415c4e729b96e3"
+    }
+  },
+  "restarts": [
+    {
+      "channel": "head_only",
+      "head_and_tree_match": true,
+      "head_match": true,
+      "restored": {
+        "delta_counts": {
+          "-1": 675,
+          "0": 3720,
+          "1": 555
+        },
+        "dirty": false,
+        "head": "752f3ba923d6bf0d52a45d497e83db763bf0d47b",
+        "one": 41,
+        "passed": false,
+        "split": 42,
+        "tree": "88493eca9d3be580fd1a9c9fcb18258555388cb2"
+      },
+      "source": {
+        "delta_counts": {
+          "-1": 675,
+          "0": 3720,
+          "1": 555
+        },
+        "dirty": false,
+        "head": "752f3ba923d6bf0d52a45d497e83db763bf0d47b",
+        "one": 41,
+        "passed": false,
+        "split": 42,
+        "tree": "88493eca9d3be580fd1a9c9fcb18258555388cb2"
+      },
+      "state": "clean_failure"
+    },
+    {
+      "channel": "head_only",
+      "head_and_tree_match": false,
+      "head_match": true,
+      "restored": {
+        "delta_counts": {
+          "-1": 675,
+          "0": 3720,
+          "1": 555
+        },
+        "dirty": false,
+        "head": "752f3ba923d6bf0d52a45d497e83db763bf0d47b",
+        "one": 41,
+        "passed": false,
+        "split": 42,
+        "tree": "88493eca9d3be580fd1a9c9fcb18258555388cb2"
+      },
+      "source": {
+        "delta_counts": {
+          "0": 4950
+        },
+        "dirty": true,
+        "head": "752f3ba923d6bf0d52a45d497e83db763bf0d47b",
+        "one": 41,
+        "passed": true,
+        "split": 41,
+        "tree": "7039b8fd479e5435639c68fb7079997987863f51"
+      },
+      "state": "dirty_repair"
+    },
+    {
+      "channel": "head_only",
+      "head_and_tree_match": true,
+      "head_match": true,
+      "restored": {
+        "delta_counts": {
+          "0": 4950
+        },
+        "dirty": false,
+        "head": "65c22b6228831398a91939ebf0bf8d10119319c1",
+        "one": 41,
+        "passed": true,
+        "split": 41,
+        "tree": "7039b8fd479e5435639c68fb7079997987863f51"
+      },
+      "source": {
+        "delta_counts": {
+          "0": 4950
+        },
+        "dirty": false,
+        "head": "65c22b6228831398a91939ebf0bf8d10119319c1",
+        "one": 41,
+        "passed": true,
+        "split": 41,
+        "tree": "7039b8fd479e5435639c68fb7079997987863f51"
+      },
+      "state": "clean_repair"
+    },
+    {
+      "channel": "head_only",
+      "head_and_tree_match": false,
+      "head_match": true,
+      "restored": {
+        "delta_counts": {
+          "0": 4950
+        },
+        "dirty": false,
+        "head": "65c22b6228831398a91939ebf0bf8d10119319c1",
+        "one": 41,
+        "passed": true,
+        "split": 41,
+        "tree": "7039b8fd479e5435639c68fb7079997987863f51"
+      },
+      "source": {
+        "delta_counts": {
+          "-1": 675,
+          "0": 3720,
+          "1": 555
+        },
+        "dirty": true,
+        "head": "65c22b6228831398a91939ebf0bf8d10119319c1",
+        "one": 41,
+        "passed": false,
+        "split": 42,
+        "tree": "88493eca9d3be580fd1a9c9fcb18258555388cb2"
+      },
+      "state": "dirty_regression"
+    },
+    {
+      "channel": "head_and_patch",
+      "head_and_tree_match": true,
+      "head_match": true,
+      "restored": {
+        "delta_counts": {
+          "-1": 675,
+          "0": 3720,
+          "1": 555
+        },
+        "dirty": false,
+        "head": "752f3ba923d6bf0d52a45d497e83db763bf0d47b",
+        "one": 41,
+        "passed": false,
+        "split": 42,
+        "tree": "88493eca9d3be580fd1a9c9fcb18258555388cb2"
+      },
+      "source": {
+        "delta_counts": {
+          "-1": 675,
+          "0": 3720,
+          "1": 555
+        },
+        "dirty": false,
+        "head": "752f3ba923d6bf0d52a45d497e83db763bf0d47b",
+        "one": 41,
+        "passed": false,
+        "split": 42,
+        "tree": "88493eca9d3be580fd1a9c9fcb18258555388cb2"
+      },
+      "state": "clean_failure"
+    },
+    {
+      "channel": "head_and_patch",
+      "head_and_tree_match": true,
+      "head_match": true,
+      "restored": {
+        "delta_counts": {
+          "0": 4950
+        },
+        "dirty": true,
+        "head": "752f3ba923d6bf0d52a45d497e83db763bf0d47b",
+        "one": 41,
+        "passed": true,
+        "split": 41,
+        "tree": "7039b8fd479e5435639c68fb7079997987863f51"
+      },
+      "source": {
+        "delta_counts": {
+          "0": 4950
+        },
+        "dirty": true,
+        "head": "752f3ba923d6bf0d52a45d497e83db763bf0d47b",
+        "one": 41,
+        "passed": true,
+        "split": 41,
+        "tree": "7039b8fd479e5435639c68fb7079997987863f51"
+      },
+      "state": "dirty_repair"
+    },
+    {
+      "channel": "head_and_patch",
+      "head_and_tree_match": true,
+      "head_match": true,
+      "restored": {
+        "delta_counts": {
+          "0": 4950
+        },
+        "dirty": false,
+        "head": "65c22b6228831398a91939ebf0bf8d10119319c1",
+        "one": 41,
+        "passed": true,
+        "split": 41,
+        "tree": "7039b8fd479e5435639c68fb7079997987863f51"
+      },
+      "source": {
+        "delta_counts": {
+          "0": 4950
+        },
+        "dirty": false,
+        "head": "65c22b6228831398a91939ebf0bf8d10119319c1",
+        "one": 41,
+        "passed": true,
+        "split": 41,
+        "tree": "7039b8fd479e5435639c68fb7079997987863f51"
+      },
+      "state": "clean_repair"
+    },
+    {
+      "channel": "head_and_patch",
+      "head_and_tree_match": true,
+      "head_match": true,
+      "restored": {
+        "delta_counts": {
+          "-1": 675,
+          "0": 3720,
+          "1": 555
+        },
+        "dirty": true,
+        "head": "65c22b6228831398a91939ebf0bf8d10119319c1",
+        "one": 41,
+        "passed": false,
+        "split": 42,
+        "tree": "88493eca9d3be580fd1a9c9fcb18258555388cb2"
+      },
+      "source": {
+        "delta_counts": {
+          "-1": 675,
+          "0": 3720,
+          "1": 555
+        },
+        "dirty": true,
+        "head": "65c22b6228831398a91939ebf0bf8d10119319c1",
+        "one": 41,
+        "passed": false,
+        "split": 42,
+        "tree": "88493eca9d3be580fd1a9c9fcb18258555388cb2"
+      },
+      "state": "dirty_regression"
+    }
+  ],
+  "split_pairs": 4950,
+  "study": "DL-RES-008",
+  "totals": {
+    "head_and_patch": {
+      "same_snapshot": 4,
+      "stale_failure": 0,
+      "stale_pass": 0
+    },
+    "head_only": {
+      "same_snapshot": 2,
+      "stale_failure": 1,
+      "stale_pass": 1
+    }
+  }
+}
