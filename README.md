@@ -98,3 +98,31 @@ Omit `--compile` to seal an existing PDF. The command stages the study inventori
 page count and digest, validates the corpus, then replaces the registry atomically.
 Review the diff before publishing. Active study metadata uses
 `ahr@decapodlabs.ai`. Archived sources retain their original attribution.
+
+### Portable reference builds
+
+From a clean clone, run either command at the repository root with a running
+Linux container engine that supports `linux/amd64`. Apple Silicon needs x86-64
+emulation. The host also needs Bash, Git, curl, tar and shasum.
+
+```bash
+bash scripts/rebuild_reference.sh
+# Or use Podman
+CONTAINER_ENGINE=podman bash scripts/rebuild_reference.sh
+```
+
+The script exports only committed inputs from `HEAD`, checks the compiler archive
+and builds a temporary working copy inside the container. It prints three PDF
+hashes and fails on either inconsistent builds or a difference from the
+[reference measurements](https://github.com/DecapodLabs/research/issues/8#issuecomment-8272509023).
+No host checkout or credentials are mounted. The container engine may cache
+image layers. Package mirrors and TeX resources require network access.
+
+The reference uses an Ubuntu 24.04 image pinned by digest, Linux x86-64
+Tectonic 0.17.0 and a fixed epoch. OS packages and TeX resources are fetched
+at build time. The output check detects drift in those dependencies.
+Native macOS builds of DL-RES-001 produced different PDF bytes even under UTC.
+Use the container for comparison to the Linux reference. The native two-build
+check above remains useful for local edits. After an intentional manuscript
+revision, independently rebuild on two fresh runners and review any change
+to `REFERENCE` in `scripts/check_builds.py` alongside the source diff.

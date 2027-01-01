@@ -215,7 +215,20 @@ class TestResearchCorpusEngine(unittest.TestCase):
         from scripts import check_builds
         with patch.object(check_builds, "rebuild", side_effect=[{"pdf": "a"}, {"pdf": "b"}]):
             with self.assertRaisesRegex(ValueError, "Inconsistent rebuilds"):
-                check_builds.main()
+                check_builds.main([])
+
+
+    def test_reference_rejects_consistent_drift(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+        from scripts import check_builds
+        with patch.object(check_builds, "rebuild", return_value=check_builds.REFERENCE.copy()) as build:
+            with redirect_stdout(StringIO()):
+                check_builds.main(["--reference"])
+            build.return_value["template"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "Reference PDF mismatch"):
+                check_builds.main(["--reference"])
 
 
 if __name__ == "__main__":
