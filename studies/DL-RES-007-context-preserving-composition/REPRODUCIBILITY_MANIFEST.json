@@ -12,7 +12,7 @@
     "intermediate_prefix_checks": 600,
     "equivocation_permutations": 6,
     "transitive_scope_fixture": 1,
-    "limitations": "Finite synthetic reference. Oracle shares lifecycle evaluator. No production execution or independent replication."
+    "limitations": "Original v0.1 finite synthetic reference; oracle shares lifecycle evaluator. Retained unchanged."
   },
   "memoria_qualification": {
     "status": "planned_not_executed",
@@ -31,7 +31,8 @@
       60,
       244,
       270,
-      325
+      325,
+      339
     ],
     "production_claims": []
   },
@@ -47,8 +48,14 @@
   "artifacts": {
     "canonical_pdf": {
       "path": "manuscript.pdf",
-      "bytes": 83514,
+      "sha256": "8ab8a7ea4ac0978a21c3ffd0894098f14d1101175d45352651235601daa00600",
+      "bytes": 112991,
+      "pages": 13
+    },
+    "archived_v0_1": {
+      "path": "archive/v0.1/manuscript.pdf",
       "sha256": "cc7bd5329222a319182b4bb0e633b83e836e1f81eec1d8a8817434cb8869fc92",
+      "bytes": 83514,
       "pages": 8
     }
   },
@@ -58,5 +65,49 @@
     "local_builds_compared": 2,
     "local_byte_identity": true,
     "independent_runner_reproduction": "planned_not_executed"
+  },
+  "enhanced_reference": {
+    "status": "executed_synthetic_and_local_git",
+    "command": "python3 reproduction/qualification.py",
+    "source": "reproduction/qualification.py",
+    "observations": "reproduction/qualification-results.json",
+    "exhaustive": {
+      "context_count": 4,
+      "dependency_blocked_prefixes": 20,
+      "equivocation_schedules": 6,
+      "flat_false_positive_pairs": 50,
+      "logical_digest": "545bf0435c05614896e6046a0f4508b50eb06d76e6aac7353d4859842b492cb8",
+      "marginal_false_positive_pairs": 18,
+      "oracle_mismatches": 0,
+      "ordered_scope_pairs": 225,
+      "ordered_scope_triples": 3375,
+      "pairwise_only_false_positive_triples": 132,
+      "prefix_checks": 96,
+      "singleton_signature_count": 15,
+      "transaction_schedules": 24
+    },
+    "git_transport": {
+      "concurrent_pushes": 3,
+      "duplicate_transaction_replay": 1,
+      "fetch_orders": 6,
+      "fresh_readers": 6,
+      "git_version": "git version 2.56.1",
+      "independent_writer_repositories": 3,
+      "logical_digest": "545bf0435c05614896e6046a0f4508b50eb06d76e6aac7353d4859842b492cb8",
+      "pinned_frontier_prefix_checks": 18,
+      "stale_local_CAS_rejections": 1,
+      "unpublished_object_fixture": 1,
+      "verified_final_logical_digests": 1,
+      "writes_to_main": 0
+    },
+    "randomized": {
+      "final_digest_mismatches": 0,
+      "generated_histories": 128,
+      "partial_admissions": 0,
+      "schedules": 2048,
+      "seed": 7007
+    },
+    "scope": "synthetic reference and real local Git transport; not Memoria",
+    "limitations": "Independent enumerated transaction-order oracle shares structural validation; random schedule checks are bounded; Git subprocess fixture uses local filesystem transport and is not Memoria."
   }
 }

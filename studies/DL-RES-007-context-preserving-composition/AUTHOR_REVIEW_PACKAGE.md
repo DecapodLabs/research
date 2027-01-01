@@ -16,6 +16,14 @@
 | Freeze and qualify implementation | Planned, not executed | Exact binary/commit, corpus, seeds, outputs, performance and negative results |
 | Polish and independently review | Pending | Establish defensible novelty; address referee objections; final author approval |
 
+## Revision 0.2 evidence
+
+- Archived the original revision 0.1 package byte-for-byte in `archive/v0.1/` and retained the original model and results at their original paths.
+- Added correlated-context and atomic-envelope specifications, exact finite-set and information bounds, proof-linked combinatorial controls and envelope-erasure witness.
+- Enhanced reference: 225 scope pairs, 3375 scope triples, atomic envelopes with 24 delivery schedules and 96 independently checked prefixes, 2048 seeded schedules, and a local Git transport fixture with three independent writer repositories and six fresh reader frontiers.
+- Production Memoria runtime and comparative prior-work implementation remain unexecuted. The Git fixture is not Memoria and must not be marketed as its qualification.
+- Include annotated RDF and factorized query processing as closest prior art for the correlation and witness semantics. Novelty remains subject to independent scrutiny.
+
 ## Before author sign-off
 
 - Verify propositions and independently challenge the assumed projection and context language.

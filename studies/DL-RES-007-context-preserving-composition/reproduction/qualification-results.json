@@ -1,0 +1,39 @@
+{
+  "exhaustive": {
+    "context_count": 4,
+    "dependency_blocked_prefixes": 20,
+    "equivocation_schedules": 6,
+    "flat_false_positive_pairs": 50,
+    "logical_digest": "545bf0435c05614896e6046a0f4508b50eb06d76e6aac7353d4859842b492cb8",
+    "marginal_false_positive_pairs": 18,
+    "oracle_mismatches": 0,
+    "ordered_scope_pairs": 225,
+    "ordered_scope_triples": 3375,
+    "pairwise_only_false_positive_triples": 132,
+    "prefix_checks": 96,
+    "singleton_signature_count": 15,
+    "transaction_schedules": 24
+  },
+  "git_transport": {
+    "concurrent_pushes": 3,
+    "duplicate_transaction_replay": 1,
+    "fetch_orders": 6,
+    "fresh_readers": 6,
+    "git_version": "git version 2.56.1",
+    "independent_writer_repositories": 3,
+    "logical_digest": "545bf0435c05614896e6046a0f4508b50eb06d76e6aac7353d4859842b492cb8",
+    "pinned_frontier_prefix_checks": 18,
+    "stale_local_CAS_rejections": 1,
+    "unpublished_object_fixture": 1,
+    "verified_final_logical_digests": 1,
+    "writes_to_main": 0
+  },
+  "randomized": {
+    "final_digest_mismatches": 0,
+    "generated_histories": 128,
+    "partial_admissions": 0,
+    "schedules": 2048,
+    "seed": 7007
+  },
+  "scope": "synthetic reference and real local Git transport; not Memoria"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "repository": "https://github.com/DecapodLabs/research",
-  "updated_at_utc": "2027-01-01T20:08:06Z",
+  "updated_at_utc": "2027-01-01T20:21:10Z",
   "notes": "Canonical Decapod Labs public research registry. Preprints and technical reports are not peer-reviewed acceptances unless peer_reviewed is explicitly true. No placeholder DOIs or unverified alphaXiv URLs are permitted.",
   "studies": [
     {
@@ -250,12 +250,12 @@
         "Alex H. Raber"
       ],
       "affiliation": "Decapod Labs",
-      "version": "0.1.0-draft",
+      "version": "0.2.0-draft",
       "status": "draft",
-      "status_note": "Formal working draft, eight-page PDF built twice with byte-identical output locally using Tectonic 0.17.0, and executed finite synthetic reference model. Production refinement, independent prior-art comparison, independent build reproduction and author approval pending.",
+      "status_note": "Formal working draft, 13-page PDF built twice with byte-identical output locally using Tectonic 0.17.0; enhanced synthetic reference and real local Git transport fixture executed. Production refinement, prior-art comparison, independent build reproduction and author approval pending.",
       "peer_reviewed": false,
       "date": "2027-01-01",
-      "abstract": "A replicated knowledge graph can converge, preserve immutable observations and maintain referential integrity while admitting a derivation whose jointly required evidence never held in a common context. We call this failure epistemic interleaving. Motivated by the non-interleaving specification for replicated lists, we formulate context-preserving composition for attributed knowledge contributions rather than ordered text. In a restricted finite-context, positive-conjunctive model, we give a projection indistinguishability result, an exact admissibility criterion, and a convergent event-set reference construction with dependency closure and explicit withdrawals. A synthetic executable model examines all nine pairs of nonempty scopes over two contexts, 120 delivery permutations of five events from three writers, and 600 intermediate prefixes. Flattened conjunction yields two false-positive scope pairs; the scoped reference agrees with an independently enumerated context oracle on the tested cases. We distinguish these bounded observations and elementary formal results from unexecuted production qualification. The proposed implementation target is Memoria, a Git-native knowledge graph; no runtime conformance or performance claim is made. We discuss prior work in semantic-store CRDTs, Git-native RDF management, provenance semirings, invariant confluence, belief revision and monotone computation, and identify the remaining novelty and coordination questions.",
+      "abstract": "A replicated knowledge graph can converge, preserve immutable observations and maintain referential integrity while admitting a derivation whose jointly required evidence never held in a common context. We call this failure epistemic interleaving. Motivated by the non-interleaving specification for replicated lists, we formulate context-preserving composition for attributed knowledge contributions rather than ordered text. In a restricted finite-context, positive-conjunctive model, we give a projection indistinguishability result, an exact admissibility criterion, and a convergent event-set reference construction with dependency closure and explicit withdrawals. A synthetic executable model examines all nine pairs of nonempty scopes over two contexts, 120 delivery permutations of five events from three writers, and 600 intermediate prefixes. Flattened conjunction yields two false-positive scope pairs; the scoped reference agrees with an independently enumerated context oracle on the tested cases. We extend the model to transaction envelopes and correlated contexts. Across 225 ordered scope pairs, a marginal-only projection admits 18 unsupported pairs; across 3,375 ordered triples, pairwise compatibility admits 132 unsupported triples. A three-writer local Git prototype converges across all six writer-ref fetch orders. We establish restricted information bounds and characterize precisely when scope marginalization and pairwise checks are sound. These are reference experiments, distinct from unexecuted production qualification. The proposed implementation target is Memoria, a Git-native knowledge graph; no production runtime conformance or performance claim is made. We discuss prior work in semantic-store CRDTs, Git-native RDF management, provenance semirings, invariant confluence, belief revision and monotone computation, and identify the remaining novelty and coordination questions.",
       "corpus_path": "studies/DL-RES-007-context-preserving-composition/",
       "source_repository": "https://github.com/DecapodLabs/memoria",
       "source_commit_sha": "26c8d8c9412d484f88c287320ef2824a8946fd5d",
@@ -264,14 +264,23 @@
       "doi": null,
       "license": "MIT",
       "companion_to": "DL-RES-003",
-      "evidence_tier": "Restricted formal model and bounded synthetic reference",
-      "evidence_scope": "Nine scope-mask pairs, 120 five-event delivery permutations, 600 intermediate prefix checks, six equivocation permutations, and one transitive-scope negative fixture. No Memoria runtime or external baseline execution.",
-      "limitations_summary": "Finite explicit context universe and positive conjunctive query fragment; reference oracle shares lifecycle materializer. Production refinement and novelty evaluation remain open.",
-      "archival_predecessors": [],
+      "evidence_tier": "Restricted formal model, bounded synthetic reference and local Git transport",
+      "evidence_scope": "Original 120 deliveries and 600 prefixes; 225 scope pairs, 3375 scope triples, 24 transaction schedules, 96 oracle-checked prefixes, 2048 seeded schedules across 128 histories, and six fetch orders of three independent Git writer repositories. No Memoria runtime or external baseline execution.",
+      "limitations_summary": "Finite explicit context universe and positive conjunctive fragment; enhanced oracle shares structural validation, and local Git fixture is not Memoria. Production refinement, performance, independent replication and novelty evaluation remain open.",
+      "archival_predecessors": [
+        {
+          "label": "v0.1.0-draft",
+          "title": "Context-Preserving Composition in Replicated Knowledge Graphs: Epistemic Integrity Beyond Convergence",
+          "date": "2027-01-01",
+          "archive_path": "studies/DL-RES-007-context-preserving-composition/archive/v0.1/",
+          "source_url": "https://github.com/DecapodLabs/research/tree/aeca1d95d6ce3666ff79ca0649d7713f7ad498e3/studies/DL-RES-007-context-preserving-composition/",
+          "pdf_sha256": "cc7bd5329222a319182b4bb0e633b83e836e1f81eec1d8a8817434cb8869fc92"
+        }
+      ],
       "artifacts": {
         "pdf_path": "studies/DL-RES-007-context-preserving-composition/manuscript.pdf",
-        "pdf_sha256": "cc7bd5329222a319182b4bb0e633b83e836e1f81eec1d8a8817434cb8869fc92",
-        "pdf_pages": 8,
+        "pdf_sha256": "8ab8a7ea4ac0978a21c3ffd0894098f14d1101175d45352651235601daa00600",
+        "pdf_pages": 13,
         "tex_path": "studies/DL-RES-007-context-preserving-composition/manuscript.tex",
         "bib_path": "studies/DL-RES-007-context-preserving-composition/references.bib",
         "manifest_path": "studies/DL-RES-007-context-preserving-composition/MANIFEST.json",
