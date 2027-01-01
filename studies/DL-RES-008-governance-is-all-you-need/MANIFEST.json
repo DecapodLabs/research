@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "DL-RES-008",
+  "slug": "governance-is-all-you-need",
+  "kind": "formal_study",
+  "title": "Governance Is All You Need",
+  "authors": [
+    "Alex H. Raber"
+  ],
+  "affiliation": "Decapod Labs",
+  "version": "1.0.0-preprint-candidate",
+  "status": "ready_for_author_review",
+  "peer_reviewed": false,
+  "date": "2027-01-01",
+  "source_repository": "https://github.com/DecapodLabs/research",
+  "alphaxiv_url": null,
+  "doi": null,
+  "files": {
+    "ABSTRACT.md": {
+      "sha256": "512e812f0ef1568a05e23a3a71a527133633bde0e4d6f334a6404a25d5cd665c",
+      "bytes": 1110
+    },
+    "AUTHOR_REVIEW_PACKAGE.md": {
+      "sha256": "53f50454e4598b12494a5ae711421efd1d4bdeb9896840a537fdb010d105c8e8",
+      "bytes": 1511
+    },
+    "CITATION.cff": {
+      "sha256": "0a2ad392906278682f73a3043572e0911107b63951f8e19ae1677b2c11697610",
+      "bytes": 426
+    },
+    "Governance_Is_All_You_Need.pdf": {
+      "sha256": "8a0966c05fb40283eb725fd7cb9a195f59080da4ca8353f211ae76ba9f85a2e8",
+      "bytes": 94206,
+      "pages": 11
+    },
+    "Governance_Is_All_You_Need.tex": {
+      "sha256": "7878faced1b817efa56219420b577af6eee3a29ad16b6cdb3bfda95a0302fcd3",
+      "bytes": 37356
+    },
+    "README.md": {
+      "sha256": "bc5be7c91f4a7d2c0061e0a1378273c04d3d588d9d51c19f9e005690134840ad",
+      "bytes": 3823
+    },
+    "REPRODUCIBILITY_MANIFEST.json": {
+      "sha256": "7cd72ddb47ba001a5bd14d961e1ce7639c5f6324b590de911e9754e66bf90840",
+      "bytes": 3299
+    },
+    "references.bib": {
+      "sha256": "4526335a354668fea8eb70ad76851ad305b47bf0264f40af704cb21ac99a4d84",
+      "bytes": 3863
+    },
+    "reproduction/compression.json": {
+      "sha256": "9e50e8b9126961edf08576969a888b6a7139ccc3d3a7adaff6a494dbcccfd793",
+      "bytes": 7999
+    },
+    "reproduction/compression.py": {
+      "sha256": "96293bb201a1b36e8fd7ff39f5193a91b204b2b9b0f2ec62bbdf2e8de65400df",
+      "bytes": 3155
+    },
+    "reproduction/git_trial.json": {
+      "sha256": "a4f10f87798e35f87f5303c35e791baf5bf64a7dd9df067c810660409d292fb9",
+      "bytes": 8123
+    },
+    "reproduction/git_trial.md": {
+      "sha256": "513ea79e6b76afc5966771997bdb75526070ad3d96094133c89d968df6476ce2",
+      "bytes": 4603
+    },
+    "reproduction/git_trial.py": {
+      "sha256": "ec7a647b9cc0b28f6a983d7355468ebc8233a474c80fcdec0ee1747a09af2eff",
+      "bytes": 9075
+    },
+    "reproduction/monitor.json": {
+      "sha256": "807205e79d1eef88eb8d47906954ef02e0f0ba7b5f4fe88b5b5d9929dc32031f",
+      "bytes": 16546
+    },
+    "reproduction/monitor.md": {
+      "sha256": "28ef00962219d3d43e274e60bc7a9711b8b7ddd0dd87997a7e0b1413bded8231",
+      "bytes": 4500
+    },
+    "reproduction/monitor.py": {
+      "sha256": "7d5f89caac742589b82b21548c95da7c892a5bafdf4250e29de663483b34bb77",
+      "bytes": 9596
+    },
+    "reproduction/observations.json": {
+      "sha256": "b4cfef4a47314afee72c89340b25d7a6c058f0c7fa44e34f73f8884444c82c59",
+      "bytes": 1731
+    },
+    "reproduction/observations.py": {
+      "sha256": "c2f650aa3a8771ff40073a23d79fd0d1becab010cd5cdf3afc4a3f18914ec222",
+      "bytes": 2867
+    }
+  },
+  "license": "MIT",
+  "sealed_at_utc": "2027-01-01T21:50:15Z"
+}

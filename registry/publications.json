@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "repository": "https://github.com/DecapodLabs/research",
-  "updated_at_utc": "2027-01-01T22:39:44Z",
+  "updated_at_utc": "2027-01-01T23:35:19Z",
   "notes": "Canonical Decapod Labs public research registry. Preprints and technical reports are not peer-reviewed acceptances unless peer_reviewed is explicitly true. No placeholder DOIs or unverified alphaXiv URLs are permitted.",
   "studies": [
     {
@@ -9,7 +9,9 @@
       "slug": "accountable-agentic-engineering",
       "kind": "foundational_position",
       "title": "Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "2.0.0-preprint-candidate",
       "status": "ready_for_author_review",
@@ -56,7 +58,9 @@
       "slug": "authority-is-not-intelligence",
       "kind": "empirical_companion",
       "title": "Authority Is Not Intelligence: Architectural Independence in Autonomous Computational Systems",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "1.0.0-preprint-candidate",
       "status": "ready_for_author_review",
@@ -94,7 +98,9 @@
       "slug": "epistemic-custody-temporal-knowledge",
       "kind": "portfolio_dossier",
       "title": "Epistemic Custody, Temporal Knowledge, and Collective Cognitive Coherence",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "0.1.0-formalized",
       "status": "portfolio_formalized",
@@ -132,7 +138,9 @@
       "slug": "spatial-intent-mediated-metacognition",
       "kind": "portfolio_dossier",
       "title": "Spatial Intent, Externally Mediated Metacognition, and Autonomous Engineering Judgment",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "0.1.0-formalized",
       "status": "portfolio_formalized",
@@ -170,7 +178,9 @@
       "slug": "compositional-correctness-delivery",
       "kind": "portfolio_dossier",
       "title": "Compositional Correctness and Evidence-Bound Software Delivery",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "0.1.0-formalized",
       "status": "portfolio_formalized",
@@ -208,7 +218,9 @@
       "slug": "independent-authority-host-conformance",
       "kind": "protocol",
       "title": "Independent Authority, Scoped Custody, and Cross-Host Conformance Protocol (Including OpenComputer Follow-On)",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "0.1.0-protocol",
       "status": "planned_not_executed",
@@ -272,7 +284,7 @@
           "label": "v0.1.0-draft",
           "title": "Context-Preserving Composition in Replicated Knowledge Graphs: Epistemic Integrity Beyond Convergence",
           "date": "2027-01-01",
-          "archive_path": "studies/DL-RES-007-context-preserving-composition/archive/v0.1/",
+          "archive_path": "studies/DL-RES-007-context-preserving-composition/archive/v0.1/manuscript.pdf",
           "source_url": "https://github.com/DecapodLabs/research/tree/aeca1d95d6ce3666ff79ca0649d7713f7ad498e3/studies/DL-RES-007-context-preserving-composition/",
           "pdf_sha256": "cc7bd5329222a319182b4bb0e633b83e836e1f81eec1d8a8817434cb8869fc92"
         },
@@ -280,7 +292,7 @@
           "label": "v0.2.0-draft",
           "title": "Context-Preserving Composition in Replicated Knowledge Graphs: Epistemic Integrity Beyond Convergence",
           "date": "2027-01-01",
-          "archive_path": "studies/DL-RES-007-context-preserving-composition/archive/v0.2/",
+          "archive_path": "studies/DL-RES-007-context-preserving-composition/archive/v0.2/manuscript.pdf",
           "source_url": "https://github.com/DecapodLabs/research/tree/78584fa27be11b710f031c89d919481368b9be51/studies/DL-RES-007-context-preserving-composition/",
           "pdf_sha256": "8ab8a7ea4ac0978a21c3ffd0894098f14d1101175d45352651235601daa00600"
         },
@@ -288,9 +300,17 @@
           "label": "v0.3.0-draft",
           "title": "Context-Preserving Composition in Replicated Knowledge Graphs: Epistemic Integrity Beyond Convergence",
           "date": "2027-01-01",
-          "archive_path": "studies/DL-RES-007-context-preserving-composition/archive/v0.3/",
+          "archive_path": "studies/DL-RES-007-context-preserving-composition/archive/v0.3/manuscript.pdf",
           "source_url": "https://github.com/DecapodLabs/research/tree/29af5fa16a46a03145541e0edbc9617557791fbe/studies/DL-RES-007-context-preserving-composition/",
           "pdf_sha256": "c2703c7b2d0cbc2c79ebfc10cc0b2ad5bd6657088f29ecbd6d025e5f8ef4fe79"
+        },
+        {
+          "label": "v0.4.0-draft",
+          "title": "Context-Preserving Composition in Replicated Knowledge Graphs: Epistemic Integrity Beyond Convergence",
+          "date": "2027-01-01",
+          "archive_path": "studies/DL-RES-007-context-preserving-composition/archive/v0.4/manuscript.pdf",
+          "source_url": "https://github.com/DecapodLabs/research/tree/a465b0c4433bb0d94e7a01f543fa419185708244/studies/DL-RES-007-context-preserving-composition/",
+          "pdf_sha256": "266e8754391b2f18873d65b2a66c5e4e59f371cd8e79fcb40181fc30bbd77aca"
         }
       ],
       "artifacts": {
@@ -304,7 +324,46 @@
         "citation_cff_path": "studies/DL-RES-007-context-preserving-composition/CITATION.cff",
         "author_review_path": "studies/DL-RES-007-context-preserving-composition/AUTHOR_REVIEW_PACKAGE.md"
       }
+    },
+    {
+      "study_id": "DL-RES-008",
+      "slug": "governance-is-all-you-need",
+      "kind": "formal_study",
+      "title": "Governance Is All You Need",
+      "authors": [
+        "Alex H. Raber"
+      ],
+      "affiliation": "Decapod Labs",
+      "version": "1.0.0-preprint-candidate",
+      "status": "ready_for_author_review",
+      "peer_reviewed": false,
+      "date": "2027-01-01",
+      "source_repository": "https://github.com/DecapodLabs/research",
+      "alphaxiv_url": null,
+      "doi": null,
+      "license": "MIT",
+      "abstract": "When a coding agent leaves a project, what must survive for its replacement to face the same release decisions? We study a repository that records evidence independently of the agent. A handoff is exact if every subsequent sequence of inputs produces the same decisions as uninterrupted execution. For required checks ordered by prerequisites, we prove that the minimum number of distinguishable progress states equals the number of order ideals. Twelve independent checks require 4,096 states. The same checks in a chain require 13. We give sharp bounds in terms of concurrency and derive the optimal conservative one-bit summary. Exhaustive minimization agrees with the prediction on 5,231 partial orders. In a separate Git experiment, both branches pass all 4,950 invoice cases, yet their clean merge fails 1,230. A commit alone recovers two of four interrupted work states. Adding the tracked patch recovers all four. These results specify what an independent repository must remember to preserve its decisions. They give no guarantee that a replacement will finish the work.",
+      "corpus_path": "studies/DL-RES-008-governance-is-all-you-need/",
+      "source_commit_sha": null,
+      "alphaxiv_receipt_id": null,
+      "companion_to": "DL-RES-002",
+      "archival_predecessors": [],
+      "status_note": "Public preprint candidate. Author review remains open. No journal or conference acceptance is claimed.",
+      "evidence_scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records.",
+      "evidence_tier": "Formal results, exhaustive finite models, controlled Git replay and historical observations",
+      "limitations_summary": "The bounds concern fixed-scope logical progress. Uniform pair weights do not estimate deployment frequencies. The offline controls used no live models. Private transcripts and missing worktrees cannot be recovered.",
+      "bibtex": "@techreport{raber2027governance,\n  author = {Alex H. Raber},\n  title = {Governance Is All You Need},\n  institution = {Decapod Labs},\n  number = {DL-RES-008},\n  year = {2027},\n  note = {Preprint candidate, version 1.0.0},\n  url = {https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-008-governance-is-all-you-need}\n}",
+      "artifacts": {
+        "pdf_path": "studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.pdf",
+        "tex_path": "studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.tex",
+        "bib_path": "studies/DL-RES-008-governance-is-all-you-need/references.bib",
+        "manifest_path": "studies/DL-RES-008-governance-is-all-you-need/MANIFEST.json",
+        "reproducibility_manifest_path": "studies/DL-RES-008-governance-is-all-you-need/REPRODUCIBILITY_MANIFEST.json",
+        "citation_cff_path": "studies/DL-RES-008-governance-is-all-you-need/CITATION.cff",
+        "author_review_path": "studies/DL-RES-008-governance-is-all-you-need/AUTHOR_REVIEW_PACKAGE.md",
+        "pdf_sha256": "8a0966c05fb40283eb725fd7cb9a195f59080da4ca8353f211ae76ba9f85a2e8",
+        "pdf_pages": 11
+      }
     }
   ]
 }
-

@@ -9,6 +9,12 @@ Canonical public research corpus, formal manuscripts, empirical qualification st
 
 ---
 
+## Governance Is All You Need
+
+[Read the paper](studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.pdf) · [Study and replication instructions](studies/DL-RES-008-governance-is-all-you-need/) · [Machine-readable results](studies/DL-RES-008-governance-is-all-you-need/reproduction/)
+
+Two releases can be blocked today and respond differently to the same approval tomorrow. DL-RES-008 asks what a repository must retain when it replaces the agent. The paper proves a bound on the progress record, checks 5,231 prerequisite orders and replays two clean Git merges and eight interrupted checkouts.
+
 ## Reproduce the Omnigent observations
 
 [Download the signed release’s archive and checksum](https://github.com/DecapodLabs/research/releases/tag/dl-res-002-omnigent-v0.199.0) to run the replay without cloning this repository. The release tag binds the SHA-256 of the compressed packet, `dae5edf75d768953704efdbff6499bfd2666e4c74e29a8d06ca222ddfca807e8`.
@@ -43,7 +49,8 @@ Authoritative machine-readable metadata lives in [`registry/publications.json`](
 | `DL-RES-004` | Portfolio Formalization | *Spatial Intent, Externally Mediated Metacognition, and Autonomous Engineering Judgment* | `portfolio_formalized` | No |
 | `DL-RES-005` | Portfolio Formalization | *Compositional Correctness and Evidence-Bound Software Delivery* | `portfolio_formalized` | No |
 | `DL-RES-006` | Protocol / Planned Study | *Independent Authority, Scoped Custody, and Cross-Host Conformance (incl. OpenComputer Follow-On)* | `planned_not_executed` | No |
-| `DL-RES-007` | Formal Study | *Context-Preserving Composition in Replicated Knowledge Graphs: Epistemic Integrity Beyond Convergence* | `draft` | No |
+| `DL-RES-007` | Formal Study | [*Context-Preserving Composition in Replicated Knowledge Graphs: Epistemic Integrity Beyond Convergence*](studies/DL-RES-007-context-preserving-composition/) | `draft` | No |
+| `DL-RES-008` | Formal study and executable controls | [*Governance Is All You Need*](studies/DL-RES-008-governance-is-all-you-need/) | `ready_for_author_review` | No (Preprint candidate) |
 
 ---
 
@@ -54,13 +61,13 @@ This repository is structured as a zero-dependency templated publication engine 
 ```bash
 # 1. Scaffold a new study package from templates/study-template/
 python3 scripts/new_study.py \
-  --id DL-RES-008 \
+  --id DL-RES-009 \
   --slug my-study-slug \
   --kind empirical_study \
   --title "Your Formal Study Title"
 
 # 2. Compile LaTeX manuscript via Tectonic and seal SHA-256 MANIFEST.json
-python3 scripts/build_study.py studies/DL-RES-008-my-study-slug --compile
+python3 scripts/build_study.py studies/DL-RES-009-my-study-slug --compile
 
 # 3. Validate the entire corpus and optionally export decapodlabs.ai site registry JSON
 python3 scripts/validate_corpus.py
