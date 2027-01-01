@@ -45,7 +45,7 @@
 \newcommand{\track}[1]{\textsf{\fontsize{8.3}{9.1}\selectfont\color{muted}#1}}
 \makeatletter
 \def\ps@paper{\def\@oddhead{\vbox{\hbox to\textwidth{\track{DECAPOD LABS\quad / \quad RESEARCH}\hfil\track{Governance Is All You Need}}\vspace{5pt}{\color{line}\hrule}}}
- \def\@oddfoot{\hbox to\textwidth{\track{DL-RES-008\quad / \quad JANUARY 2027}\hfil\track{REVISED PREPRINT / V2}\hfil\textsf{\small\color{ink}\thepage}}}
+ \def\@oddfoot{\hbox to\textwidth{\track{DL-RES-008\quad / \quad JANUARY 2027}\hfil\track{PREPRINT}\hfil\textsf{\small\color{ink}\thepage}}}
  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \def\ps@opening{\ps@paper\def\@oddhead{}}
 \makeatother
@@ -67,7 +67,7 @@
 \vspace{-2pt}
 \lablink\quad $\cdot$ \quad\href{mailto:ahr@decapodlabs.ai}{\texttt{ahr@decapodlabs.ai}}\par
 \vspace{-2pt}
-{\small January 1, 2027 $\cdot$ Revised edition}\par}
+{\small January 1, 2027}\par}
 \vspace{3pt}
 {\centering\term{\large Abstract}\par}
 \begin{list}{}{\setlength{\leftmargin}{.27in}\setlength{\rightmargin}{.27in}}
@@ -127,7 +127,7 @@ The governor checks this predicate at the point of update. A concurrent change t
 
 \section*{The reference implementation}
 \addcontentsline{toc}{section}{The reference implementation}
-Decapod is available at \href{https://github.com/DecapodLabs/decapod}{github.com/DecapodLabs/decapod}. The release examined for this edition is \href{https://github.com/DecapodLabs/decapod/tree/37922d9efc41cd1f3603e3dbf98f592536296122}{v0.208.0} (source revision \texttt{37922d9e}). Its CLI and structured RPC interfaces are invoked by agents, not tied to a particular model service or harness. The repository is the unit of governance. A built-in Constitution supplies defaults; applicable organization policy and repository overrides resolve the effective rules. The local core does not require a hosted account.
+Decapod is available at \href{https://github.com/DecapodLabs/decapod}{github.com/DecapodLabs/decapod}. The reference release is \href{https://github.com/DecapodLabs/decapod/tree/37922d9efc41cd1f3603e3dbf98f592536296122}{v0.208.0} (source revision \texttt{37922d9e}). Its CLI and structured RPC interfaces are invoked by agents, not tied to a particular model service or harness. The repository is the unit of governance. A built-in Constitution supplies defaults; applicable organization policy and repository overrides resolve the effective rules. The local core does not require a hosted account.
 
 \begin{center}
 \small
@@ -144,7 +144,7 @@ Replace executor & Read committed intent, decisions and receipts in \texttt{.dec
 \bottomrule
 \end{tabularx}
 \end{center}
-{\small\textbf{Implementation map.} These are documented release contracts, not a claim that every deployment or host independently enforces them. The source and continuity fixture are linked in~\cite{decapod,interop,continuity}. The edition's implementation inventory records an executed version/help probe; a new live handoff was not run.}
+{\small\textbf{Implementation map.} These are documented release contracts, not a claim that every deployment or host independently enforces them. The source and continuity fixture are linked in~\cite{decapod,interop,continuity}. The implementation inventory records an executed version/help probe; a new live handoff was not run.}
 
 \lead{Ownership}Repository-native is a statement about identity, policy and authority, not a requirement to put every operational record on the public source branch. An organization may retain project-bound state in a separately authorized store. Source access does not imply access to private state; neither implies custody or acceptance authority. Committed records remain independently inspectable. Uncommitted work, host-local secrets and uncertain effects do not become portable merely by naming the project.
 

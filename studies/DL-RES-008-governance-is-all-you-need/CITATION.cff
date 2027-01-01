@@ -10,4 +10,4 @@ date-released: 2027-01-01
 repository-code: "https://github.com/DecapodLabs/research"
 url: "https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-008-governance-is-all-you-need"
 license: MIT
-version: "2.0.0-preprint-candidate"
+version: "1.0.0-preprint-candidate"

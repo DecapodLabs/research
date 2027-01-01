@@ -1,12 +1,12 @@
 # Governance Is All You Need
 
-**Alex H. Raber · Decapod Labs · 1 January 2027 · DL-RES-008 · Revised edition 2**
+**Alex H. Raber · Decapod Labs · 1 January 2027 · DL-RES-008**
 
 [Read the paper](Governance_Is_All_You_Need.pdf) · [LaTeX source](Governance_Is_All_You_Need.tex) · [Bibliography](references.bib) · [Citation](CITATION.cff) · [Reproduction manifest](REPRODUCIBILITY_MANIFEST.json)
 
 Two releases are blocked. One lacks a review, the other a test. A reviewer approves both. Only the first should proceed. A handoff that preserved the word *blocked* was accurate and still lost information the repository needed.
 
-This edition presents [Decapod](https://github.com/DecapodLabs/decapod), the existing repository-native, agent-agnostic governance kernel, and identifies the information its decision interface must preserve when executors change. It adds a conditional composition theorem for independent repository monitors and a fresh finite-model replay, while retaining the original experiments. See the [implementation and evidence map](IMPLEMENTATION.md) and [original deposited v1](archive/v1/Governance_Is_All_You_Need.pdf).
+This paper presents [Decapod](https://github.com/DecapodLabs/decapod), the existing repository-native, agent-agnostic governance kernel, and identifies the information its decision interface must preserve when executors change. It establishes a conditional composition theorem for independent repository monitors alongside finite-model, Git and historical controls. See the [implementation and evidence map](IMPLEMENTATION.md).
 
 ## Results and their limits
 

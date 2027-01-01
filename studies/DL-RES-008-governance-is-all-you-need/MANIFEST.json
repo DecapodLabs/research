@@ -8,7 +8,7 @@
     "Alex H. Raber"
   ],
   "affiliation": "Decapod Labs",
-  "version": "2.0.0-preprint-candidate",
+  "version": "1.0.0-preprint-candidate",
   "status": "ready_for_author_review",
   "peer_reviewed": false,
   "date": "2027-01-01",
@@ -21,38 +21,33 @@
       "bytes": 1231
     },
     "AUTHOR_REVIEW_PACKAGE.md": {
-      "sha256": "9bba308fa69de3bb498690e08369a46e89ef11c327ea7bf0f8d1e1eb9ec7af1f",
-      "bytes": 2118
+      "sha256": "a0c91ead065ff2d0903538f5413af621f92b462f09b816cb6e0c03d588127d96",
+      "bytes": 2037
     },
     "CITATION.cff": {
-      "sha256": "ec691fdab91bfdc8d57385e968654c36a1b747da4bfc121a6e0f1a0425a67247",
+      "sha256": "0a2ad392906278682f73a3043572e0911107b63951f8e19ae1677b2c11697610",
       "bytes": 426
     },
     "Governance_Is_All_You_Need.pdf": {
-      "sha256": "b41009c069594a49a18915a0a470a4869df04c2005a3f27e6aa2876e557d328b",
-      "bytes": 103105,
+      "sha256": "7e6bfd1ed1e6c7d4667bb64df71b6d1e13ab71e5cf2baa72327f2f77255bae05",
+      "bytes": 102786,
       "pages": 13
     },
     "Governance_Is_All_You_Need.tex": {
-      "sha256": "4aee136346c9d82d87ef6c8abd93180a0afb719584554f4c3fe65d7639a6c4fa",
-      "bytes": 44208
+      "sha256": "f62cea1cd1814833f65809fba2f0672842d92bd8ad87b5cff8ff96c858177c33",
+      "bytes": 44145
     },
     "IMPLEMENTATION.md": {
-      "sha256": "f2987af4533906fe455f314b54862c7e1d2959c4da2ab229d193a66d0618588e",
-      "bytes": 3350
+      "sha256": "be4a05e1d7727eeb5d98fb8bfe8d9c4b976f67a39c0beef5fe3d0a3f39b481fa",
+      "bytes": 3325
     },
     "README.md": {
-      "sha256": "4f9ad1c50b86134bac3fa43427dd6e5bb99d83608a109e5c22ed7ce480c808df",
-      "bytes": 4405
+      "sha256": "8795fd0ed77b3d116bee7b92090d6bb9f26d9b5eb8b07c7030556558ac45f48e",
+      "bytes": 4296
     },
     "REPRODUCIBILITY_MANIFEST.json": {
-      "sha256": "45c980516dc3cb8dfff0475da03530e9a7b9dcb576c67818b88c84e379859a70",
-      "bytes": 3909
-    },
-    "archive/v1/Governance_Is_All_You_Need.pdf": {
-      "sha256": "8a0966c05fb40283eb725fd7cb9a195f59080da4ca8353f211ae76ba9f85a2e8",
-      "bytes": 94206,
-      "pages": 11
+      "sha256": "a260d5730bdde126a4d9f94c6647d8c55a58c042c1271a5da3ba87cc70377cf2",
+      "bytes": 3903
     },
     "references.bib": {
       "sha256": "b92edb9243d1e59f2d178ee4217f43b1ae48d4405a29355490a38c15cc372f62",
@@ -108,5 +103,5 @@
     }
   },
   "license": "MIT",
-  "sealed_at_utc": "2027-01-01T22:37:39Z"
+  "sealed_at_utc": "2027-01-01T22:44:45Z"
 }

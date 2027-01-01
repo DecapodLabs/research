@@ -1,12 +1,12 @@
 {
   "study_id": "DL-RES-008",
   "schema_version": "1.0.0",
-  "version": "2.0.0-preprint-candidate",
+  "version": "1.0.0-preprint-candidate",
   "artifacts": {
     "canonical_pdf": {
       "path": "Governance_Is_All_You_Need.pdf",
-      "bytes": 103105,
-      "sha256": "b41009c069594a49a18915a0a470a4869df04c2005a3f27e6aa2876e557d328b",
+      "bytes": 102786,
+      "sha256": "7e6bfd1ed1e6c7d4667bb64df71b6d1e13ab71e5cf2baa72327f2f77255bae05",
       "pages": 13
     }
   },
@@ -70,7 +70,7 @@
     "memory_report": "3d395119a70fbc6f83109d0556bbc32a04fdd3c3",
     "offline_precursor": "40986cc7953ebb24e27ecb86133bb8f318f2555c"
   },
-  "scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records. Edition 2 adds independent estate composition and a version-pinned implementation map.",
+  "scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records. Includes independent estate composition and a version-pinned implementation map.",
   "limits": "The bounds concern fixed-scope logical progress. Uniform pair weights do not estimate deployment frequencies. The offline controls used no live models. Private transcripts and missing worktrees cannot be recovered. No new live host qualification or measured production estate behavior.",
   "new_live_model_trials": 0
 }

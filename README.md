@@ -13,7 +13,7 @@ Canonical public research corpus, formal manuscripts, empirical qualification st
 
 [Read the paper](studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.pdf) · [Study and replication instructions](studies/DL-RES-008-governance-is-all-you-need/) · [Machine-readable results](studies/DL-RES-008-governance-is-all-you-need/reproduction/)
 
-DL-RES-008 presents Decapod as an existing repository-native, agent-agnostic governance kernel. Revised edition 2 formalizes exact executor substitution and independent estate composition, checks 5,231 prerequisite orders and 3,500 repository estates, and preserves the two Git composition and eight restart controls.
+DL-RES-008 presents Decapod as an existing repository-native, agent-agnostic governance kernel. The paper formalizes exact executor substitution and independent estate composition, checks 5,231 prerequisite orders and 3,500 repository estates, and preserves the two Git composition and eight restart controls.
 
 ## Reproduce the Omnigent observations
 

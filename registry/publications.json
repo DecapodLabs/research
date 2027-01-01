@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "repository": "https://github.com/DecapodLabs/research",
-  "updated_at_utc": "2027-01-01T22:37:39Z",
+  "updated_at_utc": "2027-01-01T22:44:45Z",
   "notes": "Canonical Decapod Labs public research registry. Preprints and technical reports are not peer-reviewed acceptances unless peer_reviewed is explicitly true. No placeholder DOIs or unverified alphaXiv URLs are permitted.",
   "studies": [
     {
@@ -250,7 +250,7 @@
         "Alex H. Raber"
       ],
       "affiliation": "Decapod Labs",
-      "version": "2.0.0-preprint-candidate",
+      "version": "1.0.0-preprint-candidate",
       "status": "ready_for_author_review",
       "peer_reviewed": false,
       "date": "2027-01-01",
@@ -263,21 +263,12 @@
       "source_commit_sha": null,
       "alphaxiv_receipt_id": null,
       "companion_to": "DL-RES-002",
-      "archival_predecessors": [
-        {
-          "label": "Archival v1 (January 2027)",
-          "title": "Governance Is All You Need",
-          "date": "2027-01-01",
-          "archive_path": "studies/DL-RES-008-governance-is-all-you-need/archive/v1/Governance_Is_All_You_Need.pdf",
-          "source_url": "https://github.com/DecapodLabs/research/tree/43fa17e95a68bcdf2532dd75c71347cd2902837a/studies/DL-RES-008-governance-is-all-you-need",
-          "pdf_sha256": "8a0966c05fb40283eb725fd7cb9a195f59080da4ca8353f211ae76ba9f85a2e8"
-        }
-      ],
-      "status_note": "Revised public preprint candidate for author review; original edition archived. No peer review or external acceptance claimed.",
-      "evidence_scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records. Edition 2 adds independent estate composition and a version-pinned implementation map.",
+      "archival_predecessors": [],
+      "status_note": "Preprint candidate for author review. No external submission or peer review claimed.",
+      "evidence_scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records. Includes independent estate composition and a version-pinned implementation map.",
       "evidence_tier": "Formal results, exhaustive finite models, controlled Git replay and historical observations",
       "limitations_summary": "The bounds concern fixed-scope logical progress. Uniform pair weights do not estimate deployment frequencies. The offline controls used no live models. Private transcripts and missing worktrees cannot be recovered. No new live host qualification or measured production estate behavior.",
-      "bibtex": "@techreport{raber2027governance,\n  author = {Alex H. Raber},\n  title = {Governance Is All You Need},\n  institution = {Decapod Labs},\n  number = {DL-RES-008},\n  year = {2027},\n  note = {Preprint candidate, version 2.0.0},\n  url = {https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-008-governance-is-all-you-need}\n}",
+      "bibtex": "@techreport{raber2027governance,\n  author = {Alex H. Raber},\n  title = {Governance Is All You Need},\n  institution = {Decapod Labs},\n  number = {DL-RES-008},\n  year = {2027},\n  note = {Preprint candidate, version 1.0.0},\n  url = {https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-008-governance-is-all-you-need}\n}",
       "artifacts": {
         "pdf_path": "studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.pdf",
         "tex_path": "studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.tex",
@@ -286,7 +277,7 @@
         "reproducibility_manifest_path": "studies/DL-RES-008-governance-is-all-you-need/REPRODUCIBILITY_MANIFEST.json",
         "citation_cff_path": "studies/DL-RES-008-governance-is-all-you-need/CITATION.cff",
         "author_review_path": "studies/DL-RES-008-governance-is-all-you-need/AUTHOR_REVIEW_PACKAGE.md",
-        "pdf_sha256": "b41009c069594a49a18915a0a470a4869df04c2005a3f27e6aa2876e557d328b",
+        "pdf_sha256": "7e6bfd1ed1e6c7d4667bb64df71b6d1e13ab71e5cf2baa72327f2f77255bae05",
         "pdf_pages": 13
       }
     }
