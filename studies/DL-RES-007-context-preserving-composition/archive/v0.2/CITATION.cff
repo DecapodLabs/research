@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "Context-Preserving Composition in Replicated Knowledge Graphs: Epistemic Integrity Beyond Convergence"
+type: article
+authors:
+  - family-names: Raber
+    given-names: Alex H.
+    affiliation: Decapod Labs
+    email: "ahr@decapodlabs.ai"
+date-released: 2027-01-01
+version: 0.2.0-draft
+repository-code: "https://github.com/DecapodLabs/research"
+url: "https://github.com/DecapodLabs/research"
+license: MIT

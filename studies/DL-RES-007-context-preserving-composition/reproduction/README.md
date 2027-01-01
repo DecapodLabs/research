@@ -20,3 +20,11 @@ python3 reproduction/qualification.py | diff -u reproduction/qualification-resul
 The second executable requires Python 3.10+ and a Git CLI supporting SHA-1 repositories. It creates isolated disposable local repositories, writes ordinary Git objects and disjoint custom writer refs, concurrently pushes to a local bare origin, replays an identical transaction, attempts a stale local ref CAS, and reconstructs views in all six fresh-reader fetch orders. No remote hosted service, real agent or Memoria binary is used. It measures logical correctness, not latency.
 
 Git version is part of the output; on different Git versions compare the invariant counts and logical digests, not byte equality of that version string. Seed 7007 determines the randomized history and order schedule. The exhaustive atomic-envelope oracle enumerates legal orders independently of the primary materializer, but shares structural validation and the input domain. The full scope and identity witness is checked rather than a count alone.
+
+## Indexed frontier reference (v0.3)
+
+```sh
+python3 reproduction/frontier.py | diff -u reproduction/frontier-results.json -
+```
+
+Python 3.10+; seed 70073. A transient indexed rebuild and independent bounded enumeration oracle compare exact admitted, live, scope and witness sets. This is not a persistent incremental index. Chain readiness/wakeup/edge counts exclude structural validation and index construction; factor counts are identity slots and represented tuples, not bytes. Explicit tuple equality is checked at small sizes only. No timings or Memoria execution.

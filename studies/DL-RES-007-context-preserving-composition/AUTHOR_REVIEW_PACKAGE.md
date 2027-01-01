@@ -34,3 +34,11 @@
 - Preserve every failed and blocked experiment, including no-op outcomes.
 - Rebuild using the corpus compiler, verify bibliography and page integrity, seal manifest and registry.
 - Submit only after author review and explicit approval.
+
+## Revision 0.3 evidence
+
+- Full v0.2 snapshot preserved in `archive/v0.2/`.
+- Indexed frontier rebuild: 3,936 independently checked delivery prefixes, six negative structural fixtures, and one envelope-cycle fixture.
+- Atomic admission is not atomic lifetime; frontier-qualified evidence is not irrevocable validity.
+- Counted chain readiness tests and queue wakeups, and lossless factor identity slots versus explicit witness counts; not latency, storage-byte, or production results.
+- No real Memoria or comparative baseline execution; persistent incremental index remains unimplemented.

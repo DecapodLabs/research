@@ -1,0 +1,163 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{microtype,hyperref,xcolor}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{counterexample}{Counterexample}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\title{\bfseries Context-Preserving Composition in Replicated Knowledge Graphs\\
+\large Epistemic Integrity Beyond Convergence}
+\author{Alex H. Raber \\ Decapod Labs \\ \texttt{ahr@decapodlabs.ai}}
+\date{January 1, 2027 \\ DL-RES-007, working draft 0.1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+A replicated knowledge graph can converge, preserve immutable observations and maintain referential integrity while admitting a derivation whose jointly required evidence never held in a common context. We call this failure epistemic interleaving. Motivated by the non-interleaving specification for replicated lists, we formulate context-preserving composition for attributed knowledge contributions rather than ordered text. In a restricted finite-context, positive-conjunctive model, we give a projection indistinguishability result, an exact admissibility criterion, and a convergent event-set reference construction with dependency closure and explicit withdrawals. A synthetic executable model examines all nine pairs of nonempty scopes over two contexts, 120 delivery permutations of five events from three writers, and 600 intermediate prefixes. Flattened conjunction yields two false-positive scope pairs; the scoped reference agrees with an independently enumerated context oracle on the tested cases. We distinguish these bounded observations and elementary formal results from unexecuted production qualification. The proposed implementation target is Memoria, a Git-native knowledge graph; no runtime conformance or performance claim is made. We discuss prior work in semantic-store CRDTs, Git-native RDF management, provenance semirings, invariant confluence, belief revision and monotone computation, and identify the remaining novelty and coordination questions.
+\end{abstract}
+
+\section{Introduction}
+Knowledge stores used by transient autonomous agents must preserve more than bytes. An observation may be valid for one deployment, a conclusion for one experimental regime, and an interpretation for one policy revision. A different agent may independently acquire evidence about the same subject under another regime. Combining records without preserving their contextual bindings can produce an unsupported result even if all records and edges survive synchronization.
+
+Work on replicated lists demonstrates the difference between convergence and preserving a meaningful composition property \cite{fugue}. Graph CRDTs and replicated semantic stores are established \cite{shapiro,suset}, as is decentralized Git-native RDF curation \cite{quit}. Our question is narrower: when is a derived claim admissible under the evidence bindings declared by independent knowledge contributions? This is a specification and refinement problem, not an assertion that prior graph engines cannot represent contextual semantics.
+
+Contributions in this draft are (i) a finite model with explicit context and provenance, (ii) a minimal indistinguishability result for context-erasing projections, (iii) an exact scope compatibility criterion and event-based construction under stated assumptions, and (iv) a reproducible counterexample and qualification protocol. We use the term epistemic integrity for the limited evidential guarantee defined here, not truth in the world or correctness of arbitrary natural-language interpretation.
+
+\section{System model}
+Let $U$ be a finite, nonempty universe of explicitly declared contexts (e.g., environment, version, time interval or experimental regime after normalization). Context equality and membership are defined by a fixed schema. Unknown scope is not the universal set. For this model an unknown or malformed scope is not admitted. A richer logic of context constraints is future work.
+
+\begin{definition}[Contribution and causal prerequisites]
+An immutable contribution $w$ consists of an operation identity $i$, writer identity $a$, an assertion $p$, nonempty declared scope $C(w)\subseteq U$, and finite prerequisite identities $D(w)$. An assertion contributes precisely the proposition attributed to that writer, not an independently verified fact. Retraction events instead name a particular previously observed identity, include that identity among their prerequisites, and have no asserted proposition. In the restricted model, prerequisites of assertions and withdrawals are positive assertions; retractions cannot themselves be withdrawn.
+\end{definition}
+An implementation may include several records, typed edges, overflow objects and admission evidence in a contribution. Our reference deliberately uses one assertion per event; atomic multi-record publication remains a separate refinement obligation. Causal dependencies (e.g., reviewed a revision) and evidential prerequisites (e.g., supports a conclusion) must be distinguished in a production graph. The model treats all listed prerequisites as evidential.
+
+\begin{assumption}[Identity, availability and trust]
+Each correctly authored operation has stable identity and content. A repeated operation is identical; distinct bytes under the same operation identity are equivocation, not revision. We assume finite deliveries, eventual exchange for convergence, an authenticated externally authorized input stream for the reference model, and a deterministic fixed context schema and policy. Cryptographic writer authentication, authorization epochs, removal of sensitive bytes and distributed denial of service are not modeled.
+\end{assumption}
+
+\begin{definition}[Retained and active views]
+Let $L$ be the set of received immutable events, including equivocations. Let $A(L)$ be the least fixed point obtained by adding non-equivocating, well-formed events whose prerequisites have already been added. An active view $V(L)$ removes withdrawn assertions and recursively marks assertions with unavailable evidential prerequisites inactive; withdrawal events remain in history. There is no interpretation of missing data as negation.
+\end{definition}
+An event lacking prerequisites remains pending. An event with colliding identity and all dependent assertions is excluded from the materialized view. The received event set grows monotonically, but neither $A(L)$ nor $V(L)$ necessarily does: detecting a late identity conflict or withdrawal can invalidate a previous view. This is essential to avoid claiming monotonic accepted truth.
+
+\section{Epistemic interleaving}
+\begin{definition}[Context-preserving witness]
+For an active assertion, define its effective scope recursively as
+\[
+S(w)=C(w)\cap\bigcap_{d\in D(w)}S(d).
+\]
+The empty intersection over prerequisites is $U$. A witness for a positive conjunctive query $Q=(p_1,\ldots,p_k)$ with one shared context parameter is a tuple of active assertion identities $(w_1,\ldots,w_k)$ and a context $u$ such that each $w_j$ asserts $p_j$ and $u\in S(w_j)$. A result must name a witness or abstain. Multiple witnesses remain distinct, including equal payloads from independently attributed writers.
+\end{definition}
+\begin{definition}[Epistemic interleaving]
+For a query with a common-context requirement, interleaving occurs when a view reports a supported answer from a tuple of individually active assertions for which $\bigcap_j S(w_j)=\varnothing$, or misattributes its witness to unrelated evidence identities. This is a property of composition and interpretation, not physical ordering of source records.
+\end{definition}
+
+\begin{counterexample}[Minimal scope-erasure example]
+Let $U=\{A,B\}$. An independently acquired predicate $p$ has scope $\{A\}$; $q$ has scope $\{B\}$. A flattened graph with both predicates is structurally valid and convergent under set union. Nevertheless the conjunction $p\land q$ in a common context has no witness. With $q$ instead scoped to $\{A\}$, the same flattened graph supports the conjunction.
+\end{counterexample}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+History & Scope of $p$ & Scope of $q$ & Common witness\\
+\midrule
+$H_-$ & $\{A\}$ & $\{B\}$ & none\\
+$H_+$ & $\{A\}$ & $\{A\}$ & $A$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both histories retain identical assertion labels and a flattened conjunction is identical. Explicit contexts, not insertion order, distinguish them. The example is a synthetic abstract projection, not an observed failure in SU-Set, Quit Store or Memoria.
+
+\begin{theorem}[Projection indistinguishability]\label{thm:projection}
+Let $F$ be a projection that maps the two histories above to the same observable state. No deterministic decision procedure using only $F(H)$ can be both sound and complete for their common-context conjunction.
+\end{theorem}
+\begin{proof}
+Equal input forces equal output. Soundness requires withholding the answer for $H_-$; completeness requires reporting it for $H_+$. The required outputs differ, a contradiction.
+\end{proof}
+This is an elementary information-loss lower bound, not a new universal impossibility theorem for graph CRDTs. An engine retaining context, witness identities or equivalent sufficient information need not exhibit the anomaly. Randomized output cannot guarantee both properties with probability one on indistinguishable inputs. An always-abstaining reader remains sound but incomplete.
+
+\section{A constructive criterion}
+\begin{theorem}[Exact finite-context composition]\label{thm:criterion}
+For the specified query fragment and a fixed active state, a witness tuple is admissible exactly when $\bigcap_j S(w_j)\neq\varnothing$. Enumerating each such tuple and each element of the intersection yields every and only admissible witness.
+\end{theorem}
+\begin{proof}
+A context in the intersection satisfies every conjunct's effective scope, establishing soundness by definition. Conversely any witness has a common context in every constituent scope, and thus is among the enumerated pairs. For a prerequisite DAG, induction on a topological ordering establishes that $S(w)$ is the intersection of declared scopes of $w$ and its transitive prerequisites. Cyclic and missing prerequisites do not enter the least fixed point.
+\end{proof}
+The result is maximal relative to the declared model: no additional tuple can be admitted without weakening the common-context requirement. It is not a theorem about unrestricted inference, natural-language truth, OWL reasoning or all possible orders of insertion. A query without a shared context variable must not be artificially constrained by this rule.
+
+\begin{counterexample}[Transitive scope loss]
+An assertion $r$ declares $\{A,B\}$ but depends on $p$ with scope $\{A\}$. A $q$ supported solely in $B$ cannot jointly support $r\land q$. A one-level check on declared scopes admits a false positive. Transitive scope intersection yields $S(r)=\{A\}$ and abstains.
+\end{counterexample}
+Proof provenance can be represented as a family of witness tuples paired with contexts. Provenance semirings \cite{green} motivate representing alternatives as sums and jointly required evidence as products, but the ordinary projected polynomial $pq$ alone does not encode contextual compatibility. A context-indexed provenance polynomial may be defined for each $u$ by summing products of assertion identities of witnesses at $u$. This is a candidate representation; an optimized implementation is not yet evaluated. Distinct context assignments and derivations must not be conflated.
+
+\section{Replication and the coordination boundary}
+\begin{proposition}[Convergence of retained history]
+Under eventual exchange of identical immutable event bytes, $L_1\sqcup L_2=L_1\cup L_2$ is associative, commutative and idempotent. Materialized views of any two replicas with equal $L$ are equal under the stated fixed schema and deterministic policy.
+\end{proposition}
+\begin{proof}
+Set union has the three laws. Equivocation is determined by all distinct events grouped by identity, dependency closure by a unique least fixed point on a finite set, and withdrawal invalidation by another least fixed point. Effective scopes and query witnesses are deterministic functions of the resulting active prerequisite DAG. Equal inputs therefore imply equal views.
+\end{proof}
+This construction deliberately distinguishes durable receipt from globally irreversible acceptance. A local accepted view may shrink after a delayed withdrawal or collision, even though history grows. It does not prevent all semantic contradictions; incompatible propositions can coexist as attributed observations. Resolving one authoritative conclusion is a separate operation.
+
+\begin{proposition}[Bounded non-interference]
+Let $L'=L\cup M$ where $M$ contains no equivocation of existing identities, no retraction affecting an assertion in the transitive prerequisite closure of a witness $t$, and no policy/schema change. If $t$ is admissible in $V(L)$, it remains admissible in $V(L')$ with identical constituent bindings.
+\end{proposition}
+\begin{proof}
+Every constituent and prerequisite remains uniquely identified, with identical bytes and scope. No new event removes any member of its prerequisite closure by hypothesis. The least fixed point includes that closure and the withdrawal propagation does not exclude it. Effective scopes and original identity tuple are unchanged. New alternative witnesses may be added, but the original witness is preserved.
+\end{proof}
+A counterexample without the no-retraction hypothesis is a withdrawal of a witness's supporting observation. The original witness is no longer current, but the historical events survive. A counterexample without fixed identity is a duplicate identifier with conflicting bytes; quarantine is necessary rather than silent selection.
+
+Bailis et al.'s invariant confluence results \cite{iconf} supply the general framework for deciding where coordination is needed. Consider an invariant requiring at most one independently authorized current value for a key. From a common empty state, two replicas independently admit distinct values. The union violates the invariant. This is a standard non-confluent pattern, not a claimed original coordination lower bound. Operational authority may require a CAS or other coordination mechanism; a policy permitting alternatives and abstaining on ambiguity changes the invariant and avoids silently electing a winner. CALM \cite{calm} likewise motivates separating monotone history from non-monotone current interpretation. RAMP \cite{ramp} provides precedent for atomic visibility of multi-record writes, not contextual entailment.
+
+\section{Reference algorithm and observations}
+The executable companion is a Python standard-library reference model, not a CRDT implementation in Memoria. The baseline discards contextual bindings at query evaluation. The initial scoped variant tests shared-context intersection; the enhanced variant propagates prerequisite scopes, blocks missing prerequisites and equivocation, and invalidates dependent current assertions following withdrawal. The oracle independently enumerates contexts and recursively checks membership. It shares the reference materializer, so it does not independently validate all lifecycle behavior.
+
+\begin{center}
+\begin{tabular}{p{3.4in}r}
+\toprule
+Synthetic check & Observed count\\
+\midrule
+Ordered pairs of nonempty scope masks & 9\\
+Flattened false-positive pairs & 2\\
+Scope-aware oracle mismatches on tested pairs and prefixes & 0\\
+Five-event delivery permutations, three writers & 120\\
+Intermediate prefix checks (including replay) & 600\\
+Equivocation delivery permutations & 6\\
+Explicit transitive-scope negative fixture & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every permutation yielded the same final canonical view in the fixture; assertions check dependency closure, immediate repeated delivery idempotence, and stale evidence invalidation. These counts are exhaustive only for the listed finite fixture. They are not rates of real-world errors, performance measurements, or evidence of an effect size in production. The model has no network, compression, concurrent process execution or cryptographic authentication.
+
+\section{Memoria refinement and empirical protocol}
+The implementation target is Memoria, at inspected source revision \texttt{26c8d8c} (full identifier in the companion manifest) \cite{memoria}. Existing Glacier v2 writer segments, conditional ref publication, multi-parent rollup, overflow hashing, admission receipts and typed graph relations provide candidate substrate. Git ancestry records commit dependencies; it does not by itself say that a claim used particular evidence in a particular context. Do not replace it with a text CRDT.
+
+\begin{enumerate}
+\item Define the canonical immutable operation envelope and evidence/context bindings using existing metadata and admission receipts where sufficient. Preserve the binary datagram format and avoid an independent canonical log.
+\item Establish stable operation and record identity across retry, restart, writer reuse and storage migration. Distinguish receipt, local durability, remote publication, and accepted revision.
+\item Route all supported capture, reconcile, archive, projection and read paths through a shared semantics. Resolve native full-width identities rather than silently narrowing edge endpoints. Treat identity conflicts as explicit outcomes rather than path-order winners.
+\item Implement a scope-aware witness evaluator in the graph/retrieval layer. Do not infer context from prose or environment names without explicit typed grounding. Propagate evidential prerequisite constraints without treating ordinary Git causal ancestry as evidential support.
+\item Qualify standalone CLI, embedded core and fresh-clone recall from pinned revisions. Compare ordinary graph union, provenance-only projection, direct scope checking, transitive scope checking and the enhanced implementation on the same fixtures.
+\end{enumerate}
+
+The protocol freezes each candidate revision and policy, constructs a reference ledger of intended writes, exercises at least three independent writer processes in separate replicas with duplicate delivery, dependency-before/after arrival, conflicting and independent claims, interrupted acknowledgements, withdrawal, archive rollover and clock skew. Exhaust small schedules, then use seeded randomized schedules with recorded seeds. Compare canonical logical digests independent of Git commit OIDs, assertion identities and witness tuples, context scopes, explicit conflicts and historical readback. Include all local acknowledgements, failures and timeouts in outcome accounting. Measure durable local capture p50/p95/p99, bytes per operation and query overhead versus unchanged baseline, recording hardware, compiler, dataset, and exact commands. Do not generalize synthetic masks to real workloads; obtain consented, held-out context-labeled fixtures and independent annotation before an external empirical claim.
+
+Current Memoria issues \#244 (lifecycle qualification), \#270 (full-width identity), \#325 (graph off main), and \#60 (durable capture latency) are adjacent integration surfaces, not evidence of completion. Production conformance is \texttt{planned\_not\_executed}. No production changes are included here.
+
+\section{Related work and novelty boundary}
+Shapiro et al. \cite{shapiro} formalize replicated graph operations and convergence. Ib\'a\~nez et al. \cite{suset} apply replicated sets to semantic stores and explicitly leave intention preservation for further work. Arndt et al. \cite{quit} present a formal Git-native RDF evolution and consolidation model, atomic graph partitions and context-aware conflict detection. Their use of Git and the existence of named graph contexts mean that Git replication and scope annotations alone cannot constitute novel contributions.
+
+FugueMax \cite{fugue} studies position and insertion-origin constraints of sequences. Its result cannot simply be transferred to graphs. Our analogous target is a witness projection, not adjacency in a total order. Green et al. \cite{green} establish provenance algebra for data queries; existing context-aware provenance or named graph semantics can represent much of our restricted construction. Kuhn and Dumontier \cite{trusty} demonstrate verifiable content identities for linked data. Belief merging under integrity constraints \cite{belief} is relevant once interpretation distinguishes multiple incompatible assertions and a policy must choose a view. Hash-linked causal updates \cite{bft} provide precedent for dependency exchange without a centralized order.
+
+The current result is a restricted specification and construction, not yet a defensible claim of theoretical priority. A stronger paper must establish either a nontrivial lower bound on witness/context information under specified graph operations, a new characterization of invariant-preserving epistemic composition, or a demonstrated improvement over the strongest context-aware baselines. Merely preserving labeled source graphs is not sufficient for novelty. Context schemas may themselves evolve; authorization, selective disclosure, redaction, inconsistent source assertions, cycles, retractions of retractions, and general inference require separate models.
+
+\section{Falsification and next revision}
+The claims are falsifiable by a tuple accepted despite an empty effective-scope intersection, a valid tuple omitted by the evaluator, unequal materialized views from identical event sets, silent loss of a witness without permitted invalidation, or a production read that cannot recover declared evidence identity at a pinned revision. The projection theorem can be challenged by identifying sufficient information still present in its proposed lossy projection; this would narrow its applicability rather than disprove the elementary indistinguishability argument.
+
+Primary next milestones: (1) formalize a richer context-constraint language and benchmark equivalent information encodings; (2) independently reproduce and compare prior graph and provenance approaches; (3) implement a minimal Memoria refinement in a governed workspace; (4) freeze and qualify that implementation; (5) revise the manuscript with actual negative and positive outcomes and independent scrutiny. The study remains a draft until those gates are evaluated.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

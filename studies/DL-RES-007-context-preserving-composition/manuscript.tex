@@ -11,11 +11,11 @@
 \title{\bfseries Context-Preserving Composition in Replicated Knowledge Graphs\\
 \large Epistemic Integrity Beyond Convergence}
 \author{Alex H. Raber \\ Decapod Labs \\ \texttt{ahr@decapodlabs.ai}}
-\date{January 1, 2027 \\ DL-RES-007, working draft 0.2.0}
+\date{January 1, 2027 \\ DL-RES-007, working draft 0.3.0}
 \begin{document}
 \maketitle
 \begin{abstract}
-A replicated knowledge graph can converge, preserve immutable observations and maintain referential integrity while admitting a derivation whose jointly required evidence never held in a common context. We call this failure epistemic interleaving. Motivated by the non-interleaving specification for replicated lists, we formulate context-preserving composition for attributed knowledge contributions rather than ordered text. In a restricted finite-context, positive-conjunctive model, we give a projection indistinguishability result, an exact admissibility criterion, and a convergent event-set reference construction with dependency closure and explicit withdrawals. A synthetic executable model examines all nine pairs of nonempty scopes over two contexts, 120 delivery permutations of five events from three writers, and 600 intermediate prefixes. Flattened conjunction yields two false-positive scope pairs; the scoped reference agrees with an independently enumerated context oracle on the tested cases. We extend the model to transaction envelopes and correlated contexts. Across 225 ordered scope pairs, a marginal-only projection admits 18 unsupported pairs; across 3,375 ordered triples, pairwise compatibility admits 132 unsupported triples. A three-writer local Git prototype converges across all six writer-ref fetch orders. We establish restricted information bounds and characterize precisely when scope marginalization and pairwise checks are sound. These are reference experiments, distinct from unexecuted production qualification. The proposed implementation target is Memoria, a Git-native knowledge graph; no production runtime conformance or performance claim is made. We discuss prior work in semantic-store CRDTs, Git-native RDF management, provenance semirings, invariant confluence, belief revision and monotone computation, and identify the remaining novelty and coordination questions.
+A replicated knowledge graph can converge, preserve immutable observations and maintain referential integrity while admitting a derivation whose jointly required evidence never held in a common context. We call this failure epistemic interleaving. Motivated by the non-interleaving specification for replicated lists, we formulate context-preserving composition for attributed knowledge contributions rather than ordered text. In a restricted finite-context, positive-conjunctive model, we give a projection indistinguishability result, an exact admissibility criterion, and a convergent event-set reference construction with dependency closure and explicit withdrawals. A synthetic executable model examines all nine pairs of nonempty scopes over two contexts, 120 delivery permutations of five events from three writers, and 600 intermediate prefixes. Flattened conjunction yields two false-positive scope pairs; the scoped reference agrees with an independently enumerated context oracle on the tested cases. We extend the model to transaction envelopes and correlated contexts. Across 225 ordered scope pairs, a marginal-only projection admits 18 unsupported pairs; across 3,375 ordered triples, pairwise compatibility admits 132 unsupported triples. A three-writer local Git prototype converges across all six writer-ref fetch orders. We establish restricted information bounds and characterize precisely when scope marginalization and pairwise checks are sound. A separately implemented bounded oracle agrees with an indexed frontier evaluator across 3,936 delivery prefixes. Instrumented synthetic dependency chains and factorized witnesses establish work and representation counts, not runtime measurements. We distinguish atomic write admission from evidence lifetime, and frontier-relative support from irrevocable validity. These are reference experiments, distinct from unexecuted production qualification. The proposed implementation target is Memoria, a Git-native knowledge graph; no production runtime conformance or performance claim is made. We discuss prior work in semantic-store CRDTs, Git-native RDF management, provenance semirings, invariant confluence, belief revision and monotone computation, and identify the remaining novelty and coordination questions.
 \end{abstract}
 
 \section{Introduction}
@@ -238,6 +238,50 @@ Writes to main & 0\\
 \end{tabular}
 \end{center}
 This is a Git-backed research prototype using ordinary Git 2.56.1, not an execution of Memoria, a test of remote hosting, nor a distributed fault-tolerance proof. Independent reader fetches do not constitute globally atomic visibility across writer refs: each query pins a particular observed frontier and admits only complete available envelopes. The prototype assumes trustworthy local clients and a finite explicit context schema. It does not yet test operating-system crashes, concurrent writes to the same writer ref, remote access controls, Glacier, native MCP, or acceptable production latency.
+
+\section{Frontier-qualified evidence and indexed evaluation}
+An atomic write is not an atomic lifetime. In the reference semantics, all members of a contribution become historically admitted together, but a subsequent withdrawal of one member invalidates that member and its evidential dependents, not independent siblings. A domain that requires joint lifetime must declare a separate lifetime constraint. Record membership, evidence dependencies, and lifetime constraints must not be conflated.
+
+\begin{proposition}[Frontier-relative, not irrevocable, admission]
+Suppose independent writers can append valid withdrawals or late identity conflicts, and the reader sees only a finite received frontier. A currently supported assertion need not remain supported in every extension of that frontier. No reader can both accept all currently supported assertions and guarantee that each accepted assertion remains supported in every admissible extension.
+\end{proposition}
+\begin{proof}
+Let a frontier contain a uniquely identified, dependency-free assertion $p$ with nonempty scope. The stipulated readiness property requires admission. Extend the frontier with a valid withdrawal of $p$. The reference semantics now exclude $p$ from current witnesses, contradicting irrevocability. A later conflicting identity claim supplies another example under the quarantine policy. The reader cannot distinguish a future extension from one in which neither operation arrives at the time it admits $p$.
+\end{proof}
+This limitation is conditional on the update language, not an impossibility of durable history. A certificate should bind the exact received frontier, context schema, evaluator/policy version, witness identities and shared context. It proves support under the specified frontier, not truth, completeness of global delivery, or future validity. A newer frontier can invalidate current applicability without rewriting the old certificate. Durable or externally irrevocable decisions need a separately specified authority or finality contract.
+
+\subsection{Indexed frontier evaluation}
+A transient index can reconstruct a pinned frontier without changing the canonical immutable representation. After structural validation and identity conflict filtering, index each candidate envelope by its external prerequisite record identities. Count unmet prerequisites per envelope. Enqueue all zero-count envelopes; on admission of an entire envelope, visit only the waiting entries for its newly admitted records, decrementing their counts. Unknown or ineligible prerequisites and cycles remain blocked. A separate reverse evidence index propagates withdrawals through current dependents, and a topological pass intersects scopes on the remaining live graph.
+
+\begin{proposition}[Indexed readiness equivalence]
+On a finite candidate set with uniquely owned records, the indexed readiness queue computes the same least fixed point as repeated scans of all pending envelopes.
+\end{proposition}
+\begin{proof}
+Initially each count equals the number of distinct external prerequisites not yet admitted. Each newly admitted eligible record removes exactly one unsatisfied prerequisite from every dependent envelope; duplicate dependencies are deduplicated. Thus the zero-count predicate is exactly the readiness predicate. Envelopes are admitted only when ready and each enqueue is eventually processed. The resulting set is closed under readiness and reachable from the empty set by legal steps, so it equals the least fixed point. Withdrawal propagation and the scope pass operate after admission and do not change the historical admitted set.
+\end{proof}
+With $N$ eligible envelopes, $R$ records and $E$ prerequisite incidences, the queue and reverse-index traversals require $O(N+R+E)$ expected dictionary/list operations and storage, under usual hash-table assumptions and excluding structural validation, hashing/decoding, conflict grouping and scope bitset cost. Scope intersection costs an additional factor proportional to its encoded width per edge. This is a rebuild from a pinned frontier, not a persistent incremental index. Optimizing frontier-to-frontier changes needs separate correctness and invalidation proofs.
+
+\subsection{Independent oracle and work counts}
+A third executable, \texttt{reproduction/frontier.py}, checks the indexed evaluator against the previous reference and against a separately implemented bounded oracle. The new oracle enumerates internal record orderings to check structural validity, then enumerates candidate envelope permutations and evaluates context support by transitive ancestor membership. It imports no existing structural validator or materializer for its own decisions, though it shares the input types and finite context domain. It is not independent external replication.
+
+Across 24 fixed schedules (96 prefixes) and 96 generated five-envelope histories (3,840 prefixes; seed 70073), all checked admitted, live, effective-scope and witness sets agree. Six explicit structural negative fixtures and one envelope-cycle fixture also agree. The fixed history tests late record identity conflict and withdrawal, including survival of an independent sibling after withdrawal. Invalid or missing prerequisites remain blocked. This is bounded evidence, not a proof of arbitrary implementation equivalence.
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Chain length & Scan readiness tests & Queue wakeups & Withdrawal edges \\
+\midrule
+16 & 136 & 15 & 15 \\
+64 & 2,080 & 63 & 63 \\
+256 & 32,896 & 255 & 255 \\
+1,024 & 524,800 & 1,023 & 1,023 \\
+\bottomrule
+\end{tabular}
+\end{center}
+These instrumented operation counts on a serial dependency chain exclude index construction and other stages. A synchronous full scan makes $N(N+1)/2$ readiness tests; queue wakeups are $N-1$. The scope pass separately visits $N-1$ edges. Withdrawing the root also visits $N-1$ evidence edges. A single withdrawal can therefore affect the entire reachable descendant graph; locality of a write does not imply locality of its semantic impact. No wall-clock, production storage, or speedup claim is established.
+
+For three query roles and $n$ independent alternatives per role, each valid in all four test contexts, explicit witness enumeration contains $4n^3$ context-qualified tuples. The lossless factor contains $12n$ identity slots (excluding container overhead). At $n=256$ the constructed factor stores 3,072 identity slots and represents 67,108,864 tuples, counted from products of list lengths without materializing them; explicit equality is checked for $n=4,16$. This does not estimate serialization size, arbitrary graph joins, or a production workload.
 
 \section{Memoria refinement and empirical protocol}
 The implementation target is Memoria, at inspected source revision \texttt{26c8d8c} (full identifier in the companion manifest) \cite{memoria}. Existing Glacier v2 writer segments, conditional ref publication, multi-parent rollup, overflow hashing, admission receipts and typed graph relations provide candidate substrate. Git ancestry records commit dependencies; it does not by itself say that a claim used particular evidence in a particular context. Do not replace it with a text CRDT.

@@ -48,15 +48,21 @@
   "artifacts": {
     "canonical_pdf": {
       "path": "manuscript.pdf",
-      "sha256": "8ab8a7ea4ac0978a21c3ffd0894098f14d1101175d45352651235601daa00600",
-      "bytes": 112991,
-      "pages": 13
+      "sha256": "c2703c7b2d0cbc2c79ebfc10cc0b2ad5bd6657088f29ecbd6d025e5f8ef4fe79",
+      "bytes": 121830,
+      "pages": 15
     },
     "archived_v0_1": {
       "path": "archive/v0.1/manuscript.pdf",
       "sha256": "cc7bd5329222a319182b4bb0e633b83e836e1f81eec1d8a8817434cb8869fc92",
       "bytes": 83514,
       "pages": 8
+    },
+    "archived_v0_2": {
+      "path": "archive/v0.2/manuscript.pdf",
+      "sha256": "8ab8a7ea4ac0978a21c3ffd0894098f14d1101175d45352651235601daa00600",
+      "bytes": 112991,
+      "pages": 13
     }
   },
   "build": {
@@ -109,5 +115,79 @@
     },
     "scope": "synthetic reference and real local Git transport; not Memoria",
     "limitations": "Independent enumerated transaction-order oracle shares structural validation; random schedule checks are bounded; Git subprocess fixture uses local filesystem transport and is not Memoria."
+  },
+  "indexed_frontier_reference": {
+    "status": "executed_synthetic",
+    "command": "python3 reproduction/frontier.py",
+    "source": "reproduction/frontier.py",
+    "observations": "reproduction/frontier-results.json",
+    "correctness": {
+      "atomic_admission_not_atomic_lifetime": true,
+      "envelope_cycle_fixtures": 1,
+      "fixed_prefix_checks": 96,
+      "late_conflict_and_withdrawal_schedules": 24,
+      "oracle_mismatches": 0,
+      "random_histories": 96,
+      "random_prefix_checks": 3840,
+      "seed": 70073,
+      "structural_negative_fixtures": 6
+    },
+    "scaling": {
+      "chain": [
+        {
+          "chain_envelopes": 16,
+          "full_scan_readiness_tests": 136,
+          "indexed_dependency_wakeups": 15,
+          "indexed_scope_edge_visits": 15,
+          "withdrawal_invalidation_edge_visits": 15
+        },
+        {
+          "chain_envelopes": 64,
+          "full_scan_readiness_tests": 2080,
+          "indexed_dependency_wakeups": 63,
+          "indexed_scope_edge_visits": 63,
+          "withdrawal_invalidation_edge_visits": 63
+        },
+        {
+          "chain_envelopes": 256,
+          "full_scan_readiness_tests": 32896,
+          "indexed_dependency_wakeups": 255,
+          "indexed_scope_edge_visits": 255,
+          "withdrawal_invalidation_edge_visits": 255
+        },
+        {
+          "chain_envelopes": 1024,
+          "full_scan_readiness_tests": 524800,
+          "indexed_dependency_wakeups": 1023,
+          "indexed_scope_edge_visits": 1023,
+          "withdrawal_invalidation_edge_visits": 1023
+        }
+      ],
+      "counts_not_timings": true,
+      "witness_factorization": [
+        {
+          "alternatives_per_role": 4,
+          "explicit_witness_tuples": 256,
+          "factor_identity_slots": 48
+        },
+        {
+          "alternatives_per_role": 16,
+          "explicit_witness_tuples": 16384,
+          "factor_identity_slots": 192
+        },
+        {
+          "alternatives_per_role": 64,
+          "explicit_witness_tuples": 1048576,
+          "factor_identity_slots": 768
+        },
+        {
+          "alternatives_per_role": 256,
+          "explicit_witness_tuples": 67108864,
+          "factor_identity_slots": 3072
+        }
+      ]
+    },
+    "scope": "synthetic indexed frontier reference; not Memoria",
+    "limitations": "Transient pinned-frontier index rebuild, not persistent incremental index. Independent structural and lifecycle bounded oracle shares input types; no production execution, elapsed time, or byte measurements."
   }
 }
