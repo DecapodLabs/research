@@ -29,4 +29,4 @@ The paper's minimal-monitor theorems specify the distinctions a governance inter
 - **Live LLM model trials:** `not_run` (`new_live_model_trials = 0`). Controls L1-L4 invoked deterministic CLI and JSON-RPC clients.
 - **Remote GitHub protected-branch push enforcement:** `not_run` (tracked in `DecapodLabs/decapod#2694`; local readiness denial does not substitute for external forge branch protection).
 - **OCI container confinement (`observed_oci_isolation`):** `not_run` in this study's local suite (Control L3 qualified `observed_host_mediated`).
-- **Multi-host production enterprise deployment:** `not_run` (private qualification methodology and enterprise trials remain tracked in `DecapodLabs/propodus#1274` and `#935`).
+- **Multi-host production enterprise deployment:** `not_run` (private enterprise qualification methodology and trials remain tracked separately outside this public corpus).
