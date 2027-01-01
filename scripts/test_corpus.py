@@ -10,7 +10,8 @@ import shutil
 import tempfile
 import unittest
 
-from scripts.build_study import check_tex_log, seal_study_manifest, update_registry
+from scripts.build_study import (check_bibtex_log, check_tex_log, compile_manuscript,
+                                 seal_study_manifest, update_registry)
 from scripts.export_site_registry import build_site_projection
 from scripts.new_study import scaffold_study
 from scripts.validate_corpus import check_active_sources, validate_corpus
@@ -202,6 +203,27 @@ class TestResearchCorpusEngine(unittest.TestCase):
             errors = []
             check_active_sources(root, errors)
             self.assertEqual(errors, [])
+
+    def test_ignored_bibtex_errors_preserve_prior_pdf(self):
+        from unittest.mock import patch
+
+        def successful_exit(args, **kwargs):
+            work = pathlib.Path(args[args.index("--outdir") + 1])
+            (work / "paper.log").write_text("No unresolved references")
+            (work / "paper.blg").write_text("(There was 1 error message)")
+            (work / "paper.pdf").write_bytes(b"invalid revision")
+
+        with tempfile.TemporaryDirectory() as td:
+            pdf = pathlib.Path(td) / "paper.pdf"
+            pdf.write_bytes(b"original")
+            with patch("scripts.build_study.subprocess.run", side_effect=successful_exit):
+                with self.assertRaisesRegex(ValueError, "BibTeX"):
+                    compile_manuscript("tectonic", pdf.with_suffix(".tex"))
+            self.assertEqual(pdf.read_bytes(), b"original")
+        check_bibtex_log("Database file #1: references.bib")
+        for message in ("There were 12 error messages", "I didn't find a database entry"):
+            with self.assertRaisesRegex(ValueError, "BibTeX"):
+                check_bibtex_log(message)
 
     def test_tex_log(self):
         check_tex_log("Underfull box")
