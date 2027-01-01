@@ -63,3 +63,21 @@ jobs:
           python3 replay.py
           python3 replay.py --native
           VERIFY
+
+  manuscripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Tectonic and compare two clean builds of the template and papers
+        run: |
+          set -euo pipefail
+          curl -qfsSL --proto '=https' --retry 3 -o "$RUNNER_TEMP/tectonic.tar.gz" \
+            https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-gnu.tar.gz
+          echo "1a715688baf591e650c8aeb160ae934e181685eecbb38b317de30b269ac5d606  $RUNNER_TEMP/tectonic.tar.gz" | sha256sum -c -
+          tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/tectonic.tar.gz" tectonic
+          export PATH="$RUNNER_TEMP:$PATH"
+          tectonic --version
+          python3 -B scripts/check_builds.py

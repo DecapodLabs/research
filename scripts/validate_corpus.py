@@ -10,6 +10,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 ALLOWED_STATUSES = {
     "draft",
@@ -56,6 +58,30 @@ def check_text_hygiene(label: str, text: str, errors: list[str], allow_em_dash: 
             errors.append(f"{label}: selective disclosure violation ({code})")
 
 
+def check_active_sources(root: pathlib.Path, errors: list[str]) -> None:
+    from scripts.verify_reproduction import digests
+
+    for path in (root / "studies").rglob("*"):
+        if not path.is_file() or "archive" in path.relative_to(root / "studies").parts:
+            continue
+        if path.name.upper().startswith("AI_DISCLOSURE"):
+            errors.append(f"Unexpected disclosure file: {path}")
+        if path.suffix.lower() not in {".json", ".cff", ".md", ".bib", ".tex", ".txt"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if path.name == "REPRODUCIBILITY_MANIFEST.json":
+            try:
+                digests(json.loads(text), str(path))
+            except ValueError as error:
+                errors.append(str(error))
+        emails = re.findall(r"[a-zA-Z0-9_.+%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", text)
+        if any(email != "ahr@decapodlabs.ai" for email in emails) or (
+            path.name == "CITATION.cff" and not re.search(
+                r"""(?m)^\s*email:\s*["']?ahr@decapodlabs\.ai["']?\s*$""", text)
+        ):
+            errors.append(f"{path}: expected the canonical research contact")
+
+
 def validate_corpus(root: pathlib.Path = ROOT) -> tuple[bool, list[str], dict]:
     errors: list[str] = []
     reg_path = root / "registry" / "publications.json"
@@ -79,6 +105,7 @@ def validate_corpus(root: pathlib.Path = ROOT) -> tuple[bool, list[str], dict]:
         errors.append("registry/publications.json: studies must be a non-empty array")
         return False, errors, {}
 
+    check_active_sources(root, errors)
     seen_ids: set[str] = set()
     verified_pdfs = 0
     verified_manifests = 0
