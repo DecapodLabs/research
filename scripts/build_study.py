@@ -62,6 +62,12 @@ def check_tex_log(log: str) -> None:
         raise ValueError(f"Unresolved LaTeX citation or reference: {warning.group()}")
 
 
+def check_bibtex_log(log: str) -> None:
+    # Tectonic can exit successfully even when BibTeX reports an error.
+    if re.search(r"\b[1-9]\d* error messages?\b|I didn't find a database entry", log, re.I):
+        raise ValueError("BibTeX failed or could not resolve a citation")
+
+
 def compile_manuscript(tectonic: str, source: pathlib.Path) -> None:
     env = os.environ.copy()
     env.setdefault("SOURCE_DATE_EPOCH", "1798675200")
@@ -70,6 +76,9 @@ def compile_manuscript(tectonic: str, source: pathlib.Path) -> None:
                        cwd=source.parent, env=env, check=True)
         work = pathlib.Path(dest)
         check_tex_log((work / source.with_suffix(".log").name).read_text(errors="replace"))
+        bib_log = work / source.with_suffix(".blg").name
+        if bib_log.exists():
+            check_bibtex_log(bib_log.read_text(errors="replace"))
         pdf = source.with_suffix(".pdf")
         (work / pdf.name).replace(pdf)
 
