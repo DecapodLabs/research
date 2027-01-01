@@ -81,3 +81,20 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 ## License
 
 Unless otherwise noted in a study's `MANIFEST.json` or `CITATION.cff`, corpus tooling and text are licensed under the MIT License (`LICENSE`), and authors retain copyright over their manuscripts under standard preprint licensing.
+
+### Repeat manuscript builds
+
+Run `python3 -B scripts/check_builds.py` with Tectonic 0.17.0. The first run
+requires network access for TeX resources. CI renders the template and rebuilds
+DL-RES-001 and DL-RES-002 twice in separate temporary trees. It rejects unresolved
+references and compares PDF bytes using the same compiler and TeX resources.
+The default `SOURCE_DATE_EPOCH=1798675200` fixes the PDF creation time. A caller
+can override it. Historical deposits remain unchanged and their checksums are
+verified separately. Registry and seal timestamps record actual update times.
+
+For an intentional revision of a registered paper, run
+`python3 scripts/build_study.py studies/<study-directory> --compile --update-registry`.
+Omit `--compile` to seal an existing PDF. The command stages the study inventories,
+page count and digest, validates the corpus, then replaces the registry atomically.
+Review the diff before publishing. Active study metadata uses
+`ahr@decapodlabs.ai`. Archived sources retain their original attribution.

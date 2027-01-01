@@ -10,10 +10,10 @@ import shutil
 import tempfile
 import unittest
 
-from scripts.build_study import seal_study_manifest
+from scripts.build_study import check_tex_log, seal_study_manifest, update_registry
 from scripts.export_site_registry import build_site_projection
 from scripts.new_study import scaffold_study
-from scripts.validate_corpus import validate_corpus
+from scripts.validate_corpus import check_active_sources, validate_corpus
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -150,6 +150,72 @@ class TestResearchCorpusEngine(unittest.TestCase):
         if (ROOT / "registry" / "publications.json").is_file():
             ok, errors, _ = validate_corpus(ROOT)
             self.assertTrue(ok, f"live corpus validation failed: {errors}")
+
+
+    def test_registry_sync_and_failed_validation(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            for name in ("registry", "studies"):
+                shutil.copytree(ROOT / name, root / name)
+            reg = root / "registry/publications.json"
+            data = json.loads(reg.read_bytes())
+            study, other = data["studies"][:2]
+            folder = root / study["corpus_path"]
+            expected = study["artifacts"].copy()
+            study["artifacts"].update(pdf_sha256="bad", pdf_pages=0)
+            data["updated_at_utc"] = "2000-01-01T00:00:00Z"
+            reg.write_text(json.dumps(data))
+            manifest = update_registry(root, folder, False)
+            synced = json.loads(reg.read_bytes())
+            self.assertEqual(synced["studies"][0]["artifacts"], expected)
+            self.assertEqual(synced["updated_at_utc"], manifest["sealed_at_utc"])
+            self.assertTrue(validate_corpus(root)[0])
+            (root / other["artifacts"]["pdf_path"]).write_bytes(b"corrupt")
+            before = {p: p.read_bytes() for p in (reg, folder / "MANIFEST.json",
+                                                  folder / "REPRODUCIBILITY_MANIFEST.json")}
+            with self.assertRaises(ValueError):
+                update_registry(root, folder, False)
+            for path, content in before.items():
+                self.assertEqual(path.read_bytes(), content)
+
+    def test_active_metadata_and_archive_boundary(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            source = root / "studies/examples"
+            source.mkdir(parents=True)
+            manifest = source / "REPRODUCIBILITY_MANIFEST.json"
+            for value in (None, hashlib.sha256(b"test").hexdigest(), "ABC", "A"*64, 12):
+                manifest.write_text(json.dumps({"inputs": [{"sha256": value}]}))
+                errors = []
+                check_active_sources(root, errors)
+                self.assertEqual(bool(errors), value in ("ABC", "A"*64, 12))
+            (source / "AI_DISCLOSURE-old").touch()
+            contact = source / "CITATION.cff"
+            contact.write_text("email: old@example.org")
+            errors = []
+            check_active_sources(root, errors)
+            for message in ("canonical research contact", "Unexpected disclosure", "invalid SHA-256"):
+                self.assertIn(message, str(errors))
+            source.rename(source.with_name("archive"))
+            source.mkdir()
+            contact.write_text("email: ahr@decapodlabs.ai")
+            errors = []
+            check_active_sources(root, errors)
+            self.assertEqual(errors, [])
+
+    def test_tex_log(self):
+        check_tex_log("Underfull box")
+        for problem in ("Citation 'unknown' undefined", "Reference 'x' undefined",
+                        "There were undefined references.", "I didn't find a database entry"):
+            with self.assertRaises(ValueError):
+                check_tex_log("LaTeX Warning: " + problem)
+
+    def test_inconsistent_builds_fail(self):
+        from unittest.mock import patch
+        from scripts import check_builds
+        with patch.object(check_builds, "rebuild", side_effect=[{"pdf": "a"}, {"pdf": "b"}]):
+            with self.assertRaisesRegex(ValueError, "Inconsistent rebuilds"):
+                check_builds.main()
 
 
 if __name__ == "__main__":
