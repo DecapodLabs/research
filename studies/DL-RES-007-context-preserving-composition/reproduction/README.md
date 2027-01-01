@@ -28,3 +28,12 @@ python3 reproduction/frontier.py | diff -u reproduction/frontier-results.json -
 ```
 
 Python 3.10+; seed 70073. A transient indexed rebuild and independent bounded enumeration oracle compare exact admitted, live, scope and witness sets. This is not a persistent incremental index. Chain readiness/wakeup/edge counts exclude structural validation and index construction; factor counts are identity slots and represented tuples, not bytes. Explicit tuple equality is checked at small sizes only. No timings or Memoria execution.
+
+## Proof portfolio and prefix controls (v0.4)
+
+```sh
+python3 reproduction/proof-portfolio.py | diff -u reproduction/proof-portfolio-results.json -
+python3 reproduction/write-trace.py | diff -u reproduction/write-trace-results.json -
+```
+
+Python 3.10+ standard library; deterministic finite portfolio and three-world disagreement fixtures plus a bounded synthetic stage/read trace scorer. The portfolio model preserves declared clause correlation; the scorer receives synthetic trusted observations and does not execute native Git, Memoria or actual durable I/O. Neither is a complete general oracle; no production performance or correctness claim.

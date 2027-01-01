@@ -48,9 +48,9 @@
   "artifacts": {
     "canonical_pdf": {
       "path": "manuscript.pdf",
-      "sha256": "c2703c7b2d0cbc2c79ebfc10cc0b2ad5bd6657088f29ecbd6d025e5f8ef4fe79",
-      "bytes": 121830,
-      "pages": 15
+      "sha256": "266e8754391b2f18873d65b2a66c5e4e59f371cd8e79fcb40181fc30bbd77aca",
+      "bytes": 134970,
+      "pages": 18
     },
     "archived_v0_1": {
       "path": "archive/v0.1/manuscript.pdf",
@@ -63,6 +63,12 @@
       "sha256": "8ab8a7ea4ac0978a21c3ffd0894098f14d1101175d45352651235601daa00600",
       "bytes": 112991,
       "pages": 13
+    },
+    "archived_v0_3": {
+      "path": "archive/v0.3/manuscript.pdf",
+      "sha256": "c2703c7b2d0cbc2c79ebfc10cc0b2ad5bd6657088f29ecbd6d025e5f8ef4fe79",
+      "bytes": 121830,
+      "pages": 15
     }
   },
   "build": {
@@ -189,5 +195,84 @@
     },
     "scope": "synthetic indexed frontier reference; not Memoria",
     "limitations": "Transient pinned-frontier index rebuild, not persistent incremental index. Independent structural and lifecycle bounded oracle shares input types; no production execution, elapsed time, or byte measurements."
+  },
+  "proof_portfolio_reference": {
+    "status": "executed_synthetic",
+    "command": "python3 reproduction/proof-portfolio.py",
+    "source": "reproduction/proof-portfolio.py",
+    "observations": "reproduction/proof-portfolio-results.json",
+    "contradiction": {
+      "disjoint_positive_and_negative_states": 12,
+      "global_suppression_loses_positive_only_states": 30,
+      "global_suppression_loses_positive_only_worlds": 36,
+      "ignore_conflict_states": 37,
+      "tested_scope_pairs": 64
+    },
+    "portfolio": {
+      "indistinguishable_marginal_portfolio_pairs": 21,
+      "marginal_false_supported_states": 700,
+      "marginal_invented_witness_states": 1918,
+      "marginal_invented_witness_tuples": 2304,
+      "oracle_mismatches": 0,
+      "portfolios": 15,
+      "scope_assignments": 81,
+      "tested_states": 19440,
+      "withdrawal_counterexample": {
+        "diagonal_supported": false,
+        "off_diagonal_supported": true,
+        "withdrawn": [
+          "a",
+          "d"
+        ]
+      },
+      "withdrawal_sets": 16
+    },
+    "scope": "bounded synthetic controls; not Memoria runtime",
+    "limitations": "Finite two-role portfolios and masks; direct enumeration and indexed evaluator share input types. No production execution or external replication. Counts not rates."
+  },
+  "prefix_trace_reference": {
+    "status": "executed_synthetic",
+    "command": "python3 reproduction/write-trace.py",
+    "source": "reproduction/write-trace.py",
+    "observations": "reproduction/write-trace-results.json",
+    "mutations": {
+      "duplicate_membership": [
+        "duplicate_member"
+      ],
+      "invented_subfrontier": [
+        "unverified_read_frontier"
+      ],
+      "lost_accepted_prefix": [
+        "lost_accepted_history"
+      ],
+      "lost_acknowledged_local": [
+        "lost_local_durable"
+      ],
+      "lost_writer_publication": [
+        "accept_without_verified_publication",
+        "lost_writer_publication"
+      ],
+      "partial_accepted_prefix": [
+        "partial_or_wrong_members"
+      ],
+      "premature_ack": [
+        "premature_or_wrong_ack"
+      ],
+      "stale_successful_read": [
+        "read_frontier_regression",
+        "unverified_read_frontier"
+      ],
+      "unpublished_acceptance": [
+        "accept_without_verified_publication"
+      ],
+      "withdrawn_claim_resurrection": [
+        "stale_or_unbound_live_claim"
+      ]
+    },
+    "same_terminal_state_mutations_detected": 10,
+    "scope": "synthetic trace checker; not native Memoria",
+    "stale_conditional_control_detected": true,
+    "valid_interleavings": 20,
+    "limitations": "Synthetic trusted observations, one accepted authority, no deletion; no actual native durability, authorization or complete trace proof."
   }
 }

@@ -1,0 +1,69 @@
+{
+  "correctness": {
+    "atomic_admission_not_atomic_lifetime": true,
+    "envelope_cycle_fixtures": 1,
+    "fixed_prefix_checks": 96,
+    "late_conflict_and_withdrawal_schedules": 24,
+    "oracle_mismatches": 0,
+    "random_histories": 96,
+    "random_prefix_checks": 3840,
+    "seed": 70073,
+    "structural_negative_fixtures": 6
+  },
+  "scaling": {
+    "chain": [
+      {
+        "chain_envelopes": 16,
+        "full_scan_readiness_tests": 136,
+        "indexed_dependency_wakeups": 15,
+        "indexed_scope_edge_visits": 15,
+        "withdrawal_invalidation_edge_visits": 15
+      },
+      {
+        "chain_envelopes": 64,
+        "full_scan_readiness_tests": 2080,
+        "indexed_dependency_wakeups": 63,
+        "indexed_scope_edge_visits": 63,
+        "withdrawal_invalidation_edge_visits": 63
+      },
+      {
+        "chain_envelopes": 256,
+        "full_scan_readiness_tests": 32896,
+        "indexed_dependency_wakeups": 255,
+        "indexed_scope_edge_visits": 255,
+        "withdrawal_invalidation_edge_visits": 255
+      },
+      {
+        "chain_envelopes": 1024,
+        "full_scan_readiness_tests": 524800,
+        "indexed_dependency_wakeups": 1023,
+        "indexed_scope_edge_visits": 1023,
+        "withdrawal_invalidation_edge_visits": 1023
+      }
+    ],
+    "counts_not_timings": true,
+    "witness_factorization": [
+      {
+        "alternatives_per_role": 4,
+        "explicit_witness_tuples": 256,
+        "factor_identity_slots": 48
+      },
+      {
+        "alternatives_per_role": 16,
+        "explicit_witness_tuples": 16384,
+        "factor_identity_slots": 192
+      },
+      {
+        "alternatives_per_role": 64,
+        "explicit_witness_tuples": 1048576,
+        "factor_identity_slots": 768
+      },
+      {
+        "alternatives_per_role": 256,
+        "explicit_witness_tuples": 67108864,
+        "factor_identity_slots": 3072
+      }
+    ]
+  },
+  "scope": "synthetic indexed frontier reference; not Memoria"
+}

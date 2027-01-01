@@ -1,0 +1,40 @@
+{
+  "mutations": {
+    "duplicate_membership": [
+      "duplicate_member"
+    ],
+    "invented_subfrontier": [
+      "unverified_read_frontier"
+    ],
+    "lost_accepted_prefix": [
+      "lost_accepted_history"
+    ],
+    "lost_acknowledged_local": [
+      "lost_local_durable"
+    ],
+    "lost_writer_publication": [
+      "accept_without_verified_publication",
+      "lost_writer_publication"
+    ],
+    "partial_accepted_prefix": [
+      "partial_or_wrong_members"
+    ],
+    "premature_ack": [
+      "premature_or_wrong_ack"
+    ],
+    "stale_successful_read": [
+      "read_frontier_regression",
+      "unverified_read_frontier"
+    ],
+    "unpublished_acceptance": [
+      "accept_without_verified_publication"
+    ],
+    "withdrawn_claim_resurrection": [
+      "stale_or_unbound_live_claim"
+    ]
+  },
+  "same_terminal_state_mutations_detected": 10,
+  "scope": "synthetic trace checker; not native Memoria",
+  "stale_conditional_control_detected": true,
+  "valid_interleavings": 20
+}

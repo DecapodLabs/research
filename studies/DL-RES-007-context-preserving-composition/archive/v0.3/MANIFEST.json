@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "DL-RES-007",
+  "slug": "context-preserving-composition",
+  "kind": "formal_study",
+  "title": "Context-Preserving Composition in Replicated Knowledge Graphs: Epistemic Integrity Beyond Convergence",
+  "authors": [
+    "Alex H. Raber"
+  ],
+  "affiliation": "Decapod Labs",
+  "version": "0.3.0-draft",
+  "status": "draft",
+  "peer_reviewed": false,
+  "date": "2027-01-01",
+  "source_repository": "https://github.com/DecapodLabs/memoria",
+  "alphaxiv_url": null,
+  "doi": null,
+  "files": {
+    "ABSTRACT.md": {
+      "sha256": "a6d14dd16c49c6b81c278b482a7479a6bce0b67cbe5de3782cfaa4fbd9b0eb49",
+      "bytes": 2388
+    },
+    "AUTHOR_REVIEW_PACKAGE.md": {
+      "sha256": "8949d399d59382eec4305eb928a498ddbe5c8cb72ec57faa71b3ec6ca634e123",
+      "bytes": 3671
+    },
+    "CITATION.cff": {
+      "sha256": "e6f3113b0202cb880cce5db151bbe848a26923410800723340f8ad2a027fdd17",
+      "bytes": 430
+    },
+    "REPRODUCIBILITY_MANIFEST.json": {
+      "sha256": "f2abdbca33272e70d010efbdb168e9267e2176edccf6059dbed0aea76435d1b8",
+      "bytes": 6762
+    },
+    "archive/v0.1/ABSTRACT.md": {
+      "sha256": "bcb7b7b0277a59df908322a25c11b61cde5019211107ba190cc84600eb8eb04f",
+      "bytes": 1584
+    },
+    "archive/v0.1/AUTHOR_REVIEW_PACKAGE.md": {
+      "sha256": "83c0d548b4ff5a44f71fc07884964b81917a759f927ef3b077eeaee5e57a7a48",
+      "bytes": 2124
+    },
+    "archive/v0.1/CITATION.cff": {
+      "sha256": "4c6bfac1c3e1167f6df4078ffeb8c88960292b235936d25bc3c8211a66ffc2aa",
+      "bytes": 430
+    },
+    "archive/v0.1/MANIFEST.json": {
+      "sha256": "6d78cd32a0f2500f31200d8d8b22f7e7be6cedc98ade8c059b3bbc7d535e75f2",
+      "bytes": 1995
+    },
+    "archive/v0.1/REPRODUCIBILITY_MANIFEST.json": {
+      "sha256": "d9fbeedefac1350839f7f6161f8f8a51dffd97e013fa4ecf0ec13f1e95c05518",
+      "bytes": 2043
+    },
+    "archive/v0.1/manuscript.pdf": {
+      "sha256": "cc7bd5329222a319182b4bb0e633b83e836e1f81eec1d8a8817434cb8869fc92",
+      "bytes": 83514,
+      "pages": 8
+    },
+    "archive/v0.1/manuscript.tex": {
+      "sha256": "e3e59888dfe3767d3722c7cb09e67b6c73e5a8b78101db0379b92f26e97ad8a5",
+      "bytes": 22709
+    },
+    "archive/v0.1/references.bib": {
+      "sha256": "3f0d06cef7138502b008323fa19426451829cf6a87e292446aad14b064a5a24d",
+      "bytes": 3058
+    },
+    "archive/v0.1/reproduction/README.md": {
+      "sha256": "90403afffd64a529eac33af1acb54ded3c511174e39e3f528f88622aedfd486c",
+      "bytes": 986
+    },
+    "archive/v0.1/reproduction/model.py": {
+      "sha256": "e3f0ba4f9ed90c721f311b856b0e1b0e4aa7a6eb3274451fcd203f2fc68fc061",
+      "bytes": 6554
+    },
+    "archive/v0.1/reproduction/results.json": {
+      "sha256": "390b70f736921a3b48dd2a014bbb516b0e11af2757820bde690ca024c88ab6d5",
+      "bytes": 324
+    },
+    "archive/v0.2/ABSTRACT.md": {
+      "sha256": "dba6059044f14d3a6cc114657ceada08365418a74bdf701843f667a0476f27e3",
+      "bytes": 2021
+    },
+    "archive/v0.2/AUTHOR_REVIEW_PACKAGE.md": {
+      "sha256": "a275dff2e797f4c3f1e6b6799c0babd463cb918dee153ef669d6caee2c6f91f6",
+      "bytes": 3079
+    },
+    "archive/v0.2/CITATION.cff": {
+      "sha256": "83de14b9ca764b88f4ab6e3153758f4d6200994a161aa505936a9b5caaaa0f71",
+      "bytes": 430
+    },
+    "archive/v0.2/MANIFEST.json": {
+      "sha256": "c845855a794b8130d9d9d2d08851f9e7c8b7b700520f9ca772c605369eefcab5",
+      "bytes": 3999
+    },
+    "archive/v0.2/REPRODUCIBILITY_MANIFEST.json": {
+      "sha256": "7bba2333ddfb0a7ce6bb70755264288260f629af52bfb226c0c014f0918ca2f2",
+      "bytes": 4019
+    },
+    "archive/v0.2/archive/v0.1/ABSTRACT.md": {
+      "sha256": "bcb7b7b0277a59df908322a25c11b61cde5019211107ba190cc84600eb8eb04f",
+      "bytes": 1584
+    },
+    "archive/v0.2/archive/v0.1/AUTHOR_REVIEW_PACKAGE.md": {
+      "sha256": "83c0d548b4ff5a44f71fc07884964b81917a759f927ef3b077eeaee5e57a7a48",
+      "bytes": 2124
+    },
+    "archive/v0.2/archive/v0.1/CITATION.cff": {
+      "sha256": "4c6bfac1c3e1167f6df4078ffeb8c88960292b235936d25bc3c8211a66ffc2aa",
+      "bytes": 430
+    },
+    "archive/v0.2/archive/v0.1/MANIFEST.json": {
+      "sha256": "6d78cd32a0f2500f31200d8d8b22f7e7be6cedc98ade8c059b3bbc7d535e75f2",
+      "bytes": 1995
+    },
+    "archive/v0.2/archive/v0.1/REPRODUCIBILITY_MANIFEST.json": {
+      "sha256": "d9fbeedefac1350839f7f6161f8f8a51dffd97e013fa4ecf0ec13f1e95c05518",
+      "bytes": 2043
+    },
+    "archive/v0.2/archive/v0.1/manuscript.pdf": {
+      "sha256": "cc7bd5329222a319182b4bb0e633b83e836e1f81eec1d8a8817434cb8869fc92",
+      "bytes": 83514,
+      "pages": 8
+    },
+    "archive/v0.2/archive/v0.1/manuscript.tex": {
+      "sha256": "e3e59888dfe3767d3722c7cb09e67b6c73e5a8b78101db0379b92f26e97ad8a5",
+      "bytes": 22709
+    },
+    "archive/v0.2/archive/v0.1/references.bib": {
+      "sha256": "3f0d06cef7138502b008323fa19426451829cf6a87e292446aad14b064a5a24d",
+      "bytes": 3058
+    },
+    "archive/v0.2/archive/v0.1/reproduction/README.md": {
+      "sha256": "90403afffd64a529eac33af1acb54ded3c511174e39e3f528f88622aedfd486c",
+      "bytes": 986
+    },
+    "archive/v0.2/archive/v0.1/reproduction/model.py": {
+      "sha256": "e3f0ba4f9ed90c721f311b856b0e1b0e4aa7a6eb3274451fcd203f2fc68fc061",
+      "bytes": 6554
+    },
+    "archive/v0.2/archive/v0.1/reproduction/results.json": {
+      "sha256": "390b70f736921a3b48dd2a014bbb516b0e11af2757820bde690ca024c88ab6d5",
+      "bytes": 324
+    },
+    "archive/v0.2/manuscript.pdf": {
+      "sha256": "8ab8a7ea4ac0978a21c3ffd0894098f14d1101175d45352651235601daa00600",
+      "bytes": 112991,
+      "pages": 13
+    },
+    "archive/v0.2/manuscript.tex": {
+      "sha256": "c9f09324636b8fd41a5a03e59fdf289bd9298752f5be8c5f784bee47e2c1d815",
+      "bytes": 38608
+    },
+    "archive/v0.2/references.bib": {
+      "sha256": "58ad2a84a1cf52513420797047134c05a09a04f2620de10e47831153ceba263c",
+      "bytes": 3546
+    },
+    "archive/v0.2/reproduction/README.md": {
+      "sha256": "db9d1f74cf220fcafcbed6b60e8d0dbcac086fb6c5c8699a528d7edf36066742",
+      "bytes": 2071
+    },
+    "archive/v0.2/reproduction/model.py": {
+      "sha256": "e3f0ba4f9ed90c721f311b856b0e1b0e4aa7a6eb3274451fcd203f2fc68fc061",
+      "bytes": 6554
+    },
+    "archive/v0.2/reproduction/qualification-results.json": {
+      "sha256": "467d575aef62c49d8713322791d2717ae93f5ecdded566c7ae5f696451bada18",
+      "bytes": 1255
+    },
+    "archive/v0.2/reproduction/qualification.py": {
+      "sha256": "1ed15decd211cf2108c5c370b9893397eaa45e9ab23aa47d79cda00376c3a9bd",
+      "bytes": 15649
+    },
+    "archive/v0.2/reproduction/results.json": {
+      "sha256": "390b70f736921a3b48dd2a014bbb516b0e11af2757820bde690ca024c88ab6d5",
+      "bytes": 324
+    },
+    "manuscript.pdf": {
+      "sha256": "c2703c7b2d0cbc2c79ebfc10cc0b2ad5bd6657088f29ecbd6d025e5f8ef4fe79",
+      "bytes": 121830,
+      "pages": 15
+    },
+    "manuscript.tex": {
+      "sha256": "da31730d69950aaa1cbba3ffb35101a3d4121f13e6c7a9e4a662e4f0cdfde710",
+      "bytes": 45665
+    },
+    "references.bib": {
+      "sha256": "58ad2a84a1cf52513420797047134c05a09a04f2620de10e47831153ceba263c",
+      "bytes": 3546
+    },
+    "reproduction/README.md": {
+      "sha256": "fe17c6d0dd76ef6f1fdf4c590281fb9e2da865b71047ef106bc2830be001a1fb",
+      "bytes": 2642
+    },
+    "reproduction/frontier-results.json": {
+      "sha256": "b868c6d59f48d214bcf7aba689e437ceefb472b7ce813d181e895a0d00ae1e37",
+      "bytes": 1957
+    },
+    "reproduction/frontier.py": {
+      "sha256": "d25fea402594af56d0e9f4a36be1b70588059394a9898b8e04bd35a890491cdb",
+      "bytes": 10823
+    },
+    "reproduction/model.py": {
+      "sha256": "e3f0ba4f9ed90c721f311b856b0e1b0e4aa7a6eb3274451fcd203f2fc68fc061",
+      "bytes": 6554
+    },
+    "reproduction/qualification-results.json": {
+      "sha256": "467d575aef62c49d8713322791d2717ae93f5ecdded566c7ae5f696451bada18",
+      "bytes": 1255
+    },
+    "reproduction/qualification.py": {
+      "sha256": "1ed15decd211cf2108c5c370b9893397eaa45e9ab23aa47d79cda00376c3a9bd",
+      "bytes": 15649
+    },
+    "reproduction/results.json": {
+      "sha256": "390b70f736921a3b48dd2a014bbb516b0e11af2757820bde690ca024c88ab6d5",
+      "bytes": 324
+    }
+  },
+  "sealed_at_utc": "2027-01-01T20:28:21Z"
+}

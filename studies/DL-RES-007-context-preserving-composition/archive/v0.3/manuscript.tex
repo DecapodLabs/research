@@ -1,0 +1,314 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{microtype,hyperref,xcolor}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{counterexample}{Counterexample}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\title{\bfseries Context-Preserving Composition in Replicated Knowledge Graphs\\
+\large Epistemic Integrity Beyond Convergence}
+\author{Alex H. Raber \\ Decapod Labs \\ \texttt{ahr@decapodlabs.ai}}
+\date{January 1, 2027 \\ DL-RES-007, working draft 0.3.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+A replicated knowledge graph can converge, preserve immutable observations and maintain referential integrity while admitting a derivation whose jointly required evidence never held in a common context. We call this failure epistemic interleaving. Motivated by the non-interleaving specification for replicated lists, we formulate context-preserving composition for attributed knowledge contributions rather than ordered text. In a restricted finite-context, positive-conjunctive model, we give a projection indistinguishability result, an exact admissibility criterion, and a convergent event-set reference construction with dependency closure and explicit withdrawals. A synthetic executable model examines all nine pairs of nonempty scopes over two contexts, 120 delivery permutations of five events from three writers, and 600 intermediate prefixes. Flattened conjunction yields two false-positive scope pairs; the scoped reference agrees with an independently enumerated context oracle on the tested cases. We extend the model to transaction envelopes and correlated contexts. Across 225 ordered scope pairs, a marginal-only projection admits 18 unsupported pairs; across 3,375 ordered triples, pairwise compatibility admits 132 unsupported triples. A three-writer local Git prototype converges across all six writer-ref fetch orders. We establish restricted information bounds and characterize precisely when scope marginalization and pairwise checks are sound. A separately implemented bounded oracle agrees with an indexed frontier evaluator across 3,936 delivery prefixes. Instrumented synthetic dependency chains and factorized witnesses establish work and representation counts, not runtime measurements. We distinguish atomic write admission from evidence lifetime, and frontier-relative support from irrevocable validity. These are reference experiments, distinct from unexecuted production qualification. The proposed implementation target is Memoria, a Git-native knowledge graph; no production runtime conformance or performance claim is made. We discuss prior work in semantic-store CRDTs, Git-native RDF management, provenance semirings, invariant confluence, belief revision and monotone computation, and identify the remaining novelty and coordination questions.
+\end{abstract}
+
+\section{Introduction}
+Knowledge stores used by transient autonomous agents must preserve more than bytes. An observation may be valid for one deployment, a conclusion for one experimental regime, and an interpretation for one policy revision. A different agent may independently acquire evidence about the same subject under another regime. Combining records without preserving their contextual bindings can produce an unsupported result even if all records and edges survive synchronization.
+
+Work on replicated lists demonstrates the difference between convergence and preserving a meaningful composition property \cite{fugue}. Graph CRDTs and replicated semantic stores are established \cite{shapiro,suset}, as is decentralized Git-native RDF curation \cite{quit}. Our question is narrower: when is a derived claim admissible under the evidence bindings declared by independent knowledge contributions? This is a specification and refinement problem, not an assertion that prior graph engines cannot represent contextual semantics.
+
+Contributions in this draft are (i) a finite model with explicit context and provenance, (ii) a minimal indistinguishability result for context-erasing projections, (iii) an exact scope compatibility criterion and event-based construction under stated assumptions, and (iv) a reproducible counterexample and qualification protocol. We use the term epistemic integrity for the limited evidential guarantee defined here, not truth in the world or correctness of arbitrary natural-language interpretation.
+
+\section{System model}
+Let $U$ be a finite, nonempty universe of explicitly declared contexts (e.g., environment, version, time interval or experimental regime after normalization). Context equality and membership are defined by a fixed schema. Unknown scope is not the universal set. For this model an unknown or malformed scope is not admitted. A richer logic of context constraints is future work.
+
+\begin{definition}[Contribution and causal prerequisites]
+An immutable contribution $w$ consists of an operation identity $i$, writer identity $a$, an assertion $p$, nonempty declared scope $C(w)\subseteq U$, and finite prerequisite identities $D(w)$. An assertion contributes precisely the proposition attributed to that writer, not an independently verified fact. Retraction events instead name a particular previously observed identity, include that identity among their prerequisites, and have no asserted proposition. In the restricted model, prerequisites of assertions and withdrawals are positive assertions; retractions cannot themselves be withdrawn.
+\end{definition}
+An implementation may include several records, typed edges, overflow objects and admission evidence in a contribution. Our reference deliberately uses one assertion per event; atomic multi-record publication remains a separate refinement obligation. Causal dependencies (e.g., reviewed a revision) and evidential prerequisites (e.g., supports a conclusion) must be distinguished in a production graph. The model treats all listed prerequisites as evidential.
+
+\begin{assumption}[Identity, availability and trust]
+Each correctly authored operation has stable identity and content. A repeated operation is identical; distinct bytes under the same operation identity are equivocation, not revision. We assume finite deliveries, eventual exchange for convergence, an authenticated externally authorized input stream for the reference model, and a deterministic fixed context schema and policy. Cryptographic writer authentication, authorization epochs, removal of sensitive bytes and distributed denial of service are not modeled.
+\end{assumption}
+
+\begin{definition}[Retained and active views]
+Let $L$ be the set of received immutable events, including equivocations. Let $A(L)$ be the least fixed point obtained by adding non-equivocating, well-formed events whose prerequisites have already been added. An active view $V(L)$ removes withdrawn assertions and recursively marks assertions with unavailable evidential prerequisites inactive; withdrawal events remain in history. There is no interpretation of missing data as negation.
+\end{definition}
+An event lacking prerequisites remains pending. An event with colliding identity and all dependent assertions is excluded from the materialized view. The received event set grows monotonically, but neither $A(L)$ nor $V(L)$ necessarily does: detecting a late identity conflict or withdrawal can invalidate a previous view. This is essential to avoid claiming monotonic accepted truth.
+
+\section{Epistemic interleaving}
+\begin{definition}[Context-preserving witness]
+For an active assertion, define its effective scope recursively as
+\[
+S(w)=C(w)\cap\bigcap_{d\in D(w)}S(d).
+\]
+The empty intersection over prerequisites is $U$. A witness for a positive conjunctive query $Q=(p_1,\ldots,p_k)$ with one shared context parameter is a tuple of active assertion identities $(w_1,\ldots,w_k)$ and a context $u$ such that each $w_j$ asserts $p_j$ and $u\in S(w_j)$. A result must name a witness or abstain. Multiple witnesses remain distinct, including equal payloads from independently attributed writers.
+\end{definition}
+\begin{definition}[Epistemic interleaving]
+For a query with a common-context requirement, interleaving occurs when a view reports a supported answer from a tuple of individually active assertions for which $\bigcap_j S(w_j)=\varnothing$, or misattributes its witness to unrelated evidence identities. This is a property of composition and interpretation, not physical ordering of source records.
+\end{definition}
+
+\begin{counterexample}[Minimal scope-erasure example]
+Let $U=\{A,B\}$. An independently acquired predicate $p$ has scope $\{A\}$; $q$ has scope $\{B\}$. A flattened graph with both predicates is structurally valid and convergent under set union. Nevertheless the conjunction $p\land q$ in a common context has no witness. With $q$ instead scoped to $\{A\}$, the same flattened graph supports the conjunction.
+\end{counterexample}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+History & Scope of $p$ & Scope of $q$ & Common witness\\
+\midrule
+$H_-$ & $\{A\}$ & $\{B\}$ & none\\
+$H_+$ & $\{A\}$ & $\{A\}$ & $A$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both histories retain identical assertion labels and a flattened conjunction is identical. Explicit contexts, not insertion order, distinguish them. The example is a synthetic abstract projection, not an observed failure in SU-Set, Quit Store or Memoria.
+
+\begin{theorem}[Projection indistinguishability]\label{thm:projection}
+Let $F$ be a projection that maps the two histories above to the same observable state. No deterministic decision procedure using only $F(H)$ can be both sound and complete for their common-context conjunction.
+\end{theorem}
+\begin{proof}
+Equal input forces equal output. Soundness requires withholding the answer for $H_-$; completeness requires reporting it for $H_+$. The required outputs differ, a contradiction.
+\end{proof}
+This is an elementary information-loss lower bound, not a new universal impossibility theorem for graph CRDTs. An engine retaining context, witness identities or equivalent sufficient information need not exhibit the anomaly. Randomized output cannot guarantee both properties with probability one on indistinguishable inputs. An always-abstaining reader remains sound but incomplete.
+
+\section{A constructive criterion}
+\begin{theorem}[Exact finite-context composition]\label{thm:criterion}
+For the specified query fragment and a fixed active state, a witness tuple is admissible exactly when $\bigcap_j S(w_j)\neq\varnothing$. Enumerating each such tuple and each element of the intersection yields every and only admissible witness.
+\end{theorem}
+\begin{proof}
+A context in the intersection satisfies every conjunct's effective scope, establishing soundness by definition. Conversely any witness has a common context in every constituent scope, and thus is among the enumerated pairs. For a prerequisite DAG, induction on a topological ordering establishes that $S(w)$ is the intersection of declared scopes of $w$ and its transitive prerequisites. Cyclic and missing prerequisites do not enter the least fixed point.
+\end{proof}
+The result is maximal relative to the declared model: no additional tuple can be admitted without weakening the common-context requirement. It is not a theorem about unrestricted inference, natural-language truth, OWL reasoning or all possible orders of insertion. A query without a shared context variable must not be artificially constrained by this rule.
+
+\begin{counterexample}[Transitive scope loss]
+An assertion $r$ declares $\{A,B\}$ but depends on $p$ with scope $\{A\}$. A $q$ supported solely in $B$ cannot jointly support $r\land q$. A one-level check on declared scopes admits a false positive. Transitive scope intersection yields $S(r)=\{A\}$ and abstains.
+\end{counterexample}
+Proof provenance can be represented as a family of witness tuples paired with contexts. Provenance semirings \cite{green} motivate representing alternatives as sums and jointly required evidence as products, but the ordinary projected polynomial $pq$ alone does not encode contextual compatibility. A context-indexed provenance polynomial may be defined for each $u$ by summing products of assertion identities of witnesses at $u$. This is a candidate representation; an optimized implementation is not yet evaluated. Distinct context assignments and derivations must not be conflated.
+
+\section{Replication and the coordination boundary}
+\begin{proposition}[Convergence of retained history]
+Under eventual exchange of identical immutable event bytes, $L_1\sqcup L_2=L_1\cup L_2$ is associative, commutative and idempotent. Materialized views of any two replicas with equal $L$ are equal under the stated fixed schema and deterministic policy.
+\end{proposition}
+\begin{proof}
+Set union has the three laws. Equivocation is determined by all distinct events grouped by identity, dependency closure by a unique least fixed point on a finite set, and withdrawal invalidation by another least fixed point. Effective scopes and query witnesses are deterministic functions of the resulting active prerequisite DAG. Equal inputs therefore imply equal views.
+\end{proof}
+This construction deliberately distinguishes durable receipt from globally irreversible acceptance. A local accepted view may shrink after a delayed withdrawal or collision, even though history grows. It does not prevent all semantic contradictions; incompatible propositions can coexist as attributed observations. Resolving one authoritative conclusion is a separate operation.
+
+\begin{proposition}[Bounded non-interference]
+Let $L'=L\cup M$ where $M$ contains no equivocation of existing identities, no retraction affecting an assertion in the transitive prerequisite closure of a witness $t$, and no policy/schema change. If $t$ is admissible in $V(L)$, it remains admissible in $V(L')$ with identical constituent bindings.
+\end{proposition}
+\begin{proof}
+Every constituent and prerequisite remains uniquely identified, with identical bytes and scope. No new event removes any member of its prerequisite closure by hypothesis. The least fixed point includes that closure and the withdrawal propagation does not exclude it. Effective scopes and original identity tuple are unchanged. New alternative witnesses may be added, but the original witness is preserved.
+\end{proof}
+A counterexample without the no-retraction hypothesis is a withdrawal of a witness's supporting observation. The original witness is no longer current, but the historical events survive. A counterexample without fixed identity is a duplicate identifier with conflicting bytes; quarantine is necessary rather than silent selection.
+
+Bailis et al.'s invariant confluence results \cite{iconf} supply the general framework for deciding where coordination is needed. Consider an invariant requiring at most one independently authorized current value for a key. From a common empty state, two replicas independently admit distinct values. The union violates the invariant. This is a standard non-confluent pattern, not a claimed original coordination lower bound. Operational authority may require a CAS or other coordination mechanism; a policy permitting alternatives and abstaining on ambiguity changes the invariant and avoids silently electing a winner. CALM \cite{calm} likewise motivates separating monotone history from non-monotone current interpretation. RAMP \cite{ramp} provides precedent for atomic visibility of multi-record writes, not contextual entailment.
+
+\section{Reference algorithm and observations}
+The executable companion is a Python standard-library reference model, not a CRDT implementation in Memoria. The baseline discards contextual bindings at query evaluation. The initial scoped variant tests shared-context intersection; the enhanced variant propagates prerequisite scopes, blocks missing prerequisites and equivocation, and invalidates dependent current assertions following withdrawal. The oracle independently enumerates contexts and recursively checks membership. It shares the reference materializer, so it does not independently validate all lifecycle behavior.
+
+\begin{center}
+\begin{tabular}{p{3.4in}r}
+\toprule
+Synthetic check & Observed count\\
+\midrule
+Ordered pairs of nonempty scope masks & 9\\
+Flattened false-positive pairs & 2\\
+Scope-aware oracle mismatches on tested pairs and prefixes & 0\\
+Five-event delivery permutations, three writers & 120\\
+Intermediate prefix checks (including replay) & 600\\
+Equivocation delivery permutations & 6\\
+Explicit transitive-scope negative fixture & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every permutation yielded the same final canonical view in the fixture; assertions check dependency closure, immediate repeated delivery idempotence, and stale evidence invalidation. These counts are exhaustive only for the listed finite fixture. They are not rates of real-world errors, performance measurements, or evidence of an effect size in production. The model has no network, compression, concurrent process execution or cryptographic authentication.
+
+
+\section{Beyond flat scopes: limits of local compatibility}
+Treat a context as a complete assignment over a finite product $U=U_1\times\cdots\times U_d$, with a correlated scope $S\subseteq U$. For example, $U_1$ may be deployment environment and $U_2$ software version. A scope is not in general a Cartesian product of independently allowed values. Annotated RDF already provides rich annotation-domain algebra and combined annotations \cite{annotated}; the results below characterize when particular lossy representations are inadequate for this paper's query contract, not a new general logic of annotations.
+
+\begin{definition}[Marginal reconstruction]
+For a nonempty scope $S$, let $\pi_j(S)$ denote its projection onto dimension $j$. Define $B(S)=\prod_j\pi_j(S)$. A marginal encoding retains these projections but discards their correlations.
+\end{definition}
+\begin{theorem}[Exact marginal reconstruction criterion]\label{thm:rectangle}
+Marginal reconstruction is sound and complete for every singleton context probe of $S$ if and only if $S=B(S)$.
+\end{theorem}
+\begin{proof}
+Every actual tuple lies in $B(S)$, so reconstruction is complete. If $S=B(S)$, membership tests are exact. Otherwise some tuple in $B(S)\setminus S$ is accepted by the reconstruction but rejected by the original scope. A singleton probe of that tuple is a counterexample to soundness.
+\end{proof}
+\begin{counterexample}[Correlated contexts]
+Let\[S=\{(dev,v1),(prod,v2)\},\quad T=\{(dev,v2),(prod,v1)\}.\]Both have identical nonempty marginals over environment and version. Their true intersection is empty, but their marginal reconstructions are identical to the full four-element universe. Thus preserving each dimension is insufficient to preserve knowledge scope.
+\end{counterexample}
+The same argument applies to provenance. A witness relation $W\subseteq U\times\mathcal{T}$ relates contexts to attribution tuples. Its independent projections onto $U$ and $\mathcal{T}$ cannot be recombined without introducing spurious context-witness pairs unless $W$ equals the Cartesian product. The relation $W$ is what must survive serialization and compaction; a digest of the separate projections is not a digest of the association.
+
+\begin{theorem}[Sharp finite-context compatibility bound]\label{thm:helly}
+For a finite universe with $m\ge 2$ contexts, a family of scopes has empty intersection if and only if some subfamily of at most $m$ scopes has empty intersection. The bound $m$ is sharp over arbitrary nonempty subsets.
+\end{theorem}
+\begin{proof}
+If the whole intersection is empty, each $u\in U$ is excluded by some scope; choose one such scope for each $u$. The selected at most $m$ scopes exclude every context. Conversely an empty subintersection implies an empty whole intersection. Sharpness follows from the family $\{U\setminus\{u\}:u\in U\}$: all $m$ scopes have empty intersection, whereas any proper subfamily retains at least one context.
+\end{proof}
+This is the elementary finite-set Helly bound. It shows why pairwise compatibility is not a sufficient test for arbitrary scopes. For context universes of size three or greater, the scopes $\{1,2\},\{2,3\},\{1,3\}$ are pairwise compatible but have no joint witness. There are restricted scope families with smaller bounds. For instance, closed intervals on one totally ordered axis have the pairwise intersection property (maximum lower endpoint does not exceed minimum upper endpoint), as do products of such intervals over shared axes. Do not assume interval factorization for arbitrary categorical or correlated context constraints.
+
+\begin{theorem}[Information lower bound under exact identity probes]\label{thm:bits}
+Fix the universe size $m\ge2$ and $n$ independently identified, immutable records. Allow each record to have any nonempty scope, with all other record contents, graph topology and identities fixed. Any deterministic summary sufficient to answer all exact probes $(record,context)$ must distinguish at least $(2^m-1)^n$ states, and hence requires at least $\lceil n\log_2(2^m-1)\rceil$ bits for a fixed-length encoding. If empty scopes are included, the lower bound is exactly $nm$ bits; per-record bit vectors attain that bound.
+\end{theorem}
+\begin{proof}
+Two different assignments of scopes to the fixed identities differ in membership of some record-context pair. Its singleton probe distinguishes them. Thus the map from legal assignments to summaries is injective. Counting the legal assignments gives the fixed-length bound. When empty scopes are included there are $2^{nm}$ assignments; storing each record's membership vector suffices.
+\end{proof}
+The bound is conditional on the query family and arbitrary assignments. It does not establish such a cost for correlated real workloads, variable-length codes, fixed policies, or normalized equivalence classes. It motivates explicit scope structure and compression with exact verification rather than widening a scope to save bytes. In particular, Memoria's categorical metadata is not a bound on the information needed to encode arbitrary associations.
+
+\subsection{Lossless witness factorization}
+For the restricted shared-context query with $k$ labeled roles, define $G_{u,j}=\{i:w_i\text{ asserts }p_j,\ u\in S(w_i)\}$. Then
+\[
+W=\bigcup_{u\in U}\{u\}\times\prod_{j=1}^k G_{u,j}.
+\]
+This is an exact factorization of the witness relation, by Theorem~\ref{thm:criterion}. It can avoid enumerating $\prod_j|G_{u,j}|$ tuples by storing one context-indexed list of each group's identities. The representation uses $O(\sum_{u,j}|G_{u,j}|+|U|k)$ identity slots; explicit materialization may still be exponential in the number of roles. Additional constraints such as distinct identities or graph joins need additional filters or relational factorization. Factorized databases have established far more general techniques \cite{factorized}; this restricted form is a candidate Memoria retrieval representation, not an algorithmic priority claim.
+
+\section{Atomic contribution envelopes}
+Record-level causal closure is not sufficient for write-level atomicity. The initial model used one record per operation. The enhanced model permits a single transaction $T=(i,a,R)$ containing a finite set of immutable records with internal and external evidence prerequisites. Each record belongs to exactly one transaction; duplicate identical transaction delivery is idempotent. Different envelopes claiming the same record identity or different bytes under the same transaction identity are quarantined together. The prototype does not authorize writers and does not support removing a retraction.
+
+\begin{theorem}[Envelope-erasure indistinguishability]\label{thm:envelope}
+For a reader required to admit complete transactions once their prerequisites are available and never expose partial transactions, a projection retaining only record identities, payloads and dependency edges but erasing envelope membership is insufficient in general.
+\end{theorem}
+\begin{proof}
+Consider two records $x,y$ and a missing external prerequisite $z$ of $y$. Record $x$ has no prerequisites. In history $H_1$, $x$ and $y$ belong to one atomic envelope; in $H_2$ they belong to two independent envelopes. Their record and edge projections are identical, as is the absence of $z$. In $H_1$, admitting $x$ alone would violate atomicity. In $H_2$, withholding the independent complete contribution $x$ violates the stipulated readiness property. Identical projected input must yield identical output, so no such reader can satisfy both on both histories.
+\end{proof}
+This is a second information-loss result, distinct from context erasure. It gives a direct connection to Fugue's preservation of authorial structure: a record-level merge that loses write grouping cannot generally reconstruct intended atomic visibility. It is not a result about all CRDTs; explicit group metadata, a commit boundary that is retained as an envelope, or equivalent transaction information prevents the ambiguity.
+
+\begin{proposition}[Deterministic atomic admission]
+Let every candidate envelope be immutable, structurally valid, uniquely identified and internally acyclic, with no conflicting record ownership. For a finite received envelope set, repeatedly admit every envelope whose external prerequisites belong to already admitted records. Starting empty, this iteration reaches a unique least fixed point; its admitted transactions are independent of the order of ready-envelope selection. No envelope is partly admitted.
+\end{proposition}
+\begin{proof}
+Define the monotone operator on sets of candidate envelopes that retains admitted envelopes and adds all ready envelopes. Finiteness gives termination of iteration from empty, and monotonicity gives the least fixed point. Sequential selection of ready envelopes cannot exceed the least fixed point by induction; any fair exhaustive selection reaches a closed set and must contain it. Since a transition inserts an entire envelope, partial admissions never occur. For an acyclic external dependency graph, every envelope in a dependency-closed legal subset is eventually admitted by topological induction.
+\end{proof}
+Candidate filtering occurs before closure: late equivocation may remove an entire envelope and its dependents from a materialized view. Retractions change current applicability, not historical received bytes. A record-level acyclic graph does not imply an acyclic envelope dependency graph: transactions can independently contain records with dependencies into the other transaction, forming an envelope cycle despite no record cycle. The reference blocks such envelopes rather than inventing a global transaction. Resolving this requires an explicit admitted super-envelope or a different protocol.
+
+\section{Enhanced qualification: correlated scopes and real Git transport}
+The second executable, \texttt{qualification.py}, evaluates a four-context product (two environments and two versions), using context masks that preserve correlations, transaction envelopes and a context-indexed witness evaluator. It retains the original model and original results as separate artifacts. Comparators are deliberately restricted algorithms: flat presence, dimension marginal reconstruction and pairwise scope checking. These are not claimed implementations of published graph stores.
+
+\begin{center}
+\small
+\begin{tabular}{p{3.25in}rr}
+\toprule
+Comparison & Cases & Unsupported\\
+\midrule
+Flat presence, two scopes & 225 & 50\\
+Dimension marginal reconstruction, two scopes & 225 & 18\\
+Pairwise compatibility, three scopes & 3375 & 132\\
+\bottomrule
+\end{tabular}
+\end{center}
+All cases enumerate nonempty subsets of a universe of size four; counts reflect combinatorial structure and are not workload prevalence.
+\begin{proposition}[Exact combinatorial control]
+For $m$ contexts, the count of ordered nonempty disjoint scope pairs is $3^m-2\cdot 2^m+1$. For ordered triples of scopes whose pairwise intersections are all nonempty but whose triple intersection is empty, the count is $7^m-3\cdot6^m+3\cdot5^m-4^m$.
+\end{proposition}
+\begin{proof}
+For a disjoint pair, each context is absent, in the first scope, or in the second: $3^m$ assignments. Subtract the $2^m$ assignments with either scope empty, then restore the doubly subtracted all-absent assignment. For a triple with empty joint intersection, each element has one of seven membership patterns, excluding membership in all three. Pairwise nonemptiness requires each of the three two-member patterns to occur at least once, since triple membership is excluded. Inclusion-exclusion over the three required patterns gives the stated expression. These requirements imply that none of the three scopes is empty.
+\end{proof}
+At $m=4$ these formulas give 50 and 132, exactly the enumerated counts. The 18 marginal false-positive pairs depend on the two-by-two product structure and are reported as exhaustive enumeration, not this formula. For two-scope cases the flat baseline accepts every pair. The marginal comparator accepts when reconstructed Cartesian products intersect. The three-scope comparator accepts when all three pairs intersect, irrespective of joint intersection. The exact membership criterion is the comparison oracle for these counts.
+
+The four-envelope fixture contains five assertion records and one withdrawal, with internal and external prerequisites and an independent alternative. Exhausting 24 delivery permutations yields 96 prefix checks, including 20 prefixes where a complete envelope must remain pending because a prerequisite is absent. An independent oracle enumerates legal admission orders and recursively evaluates evidence membership rather than reusing the main fixed-point materializer. It shares structural validation and the candidate input model; no claim of fully independent formal verification is made. No oracle mismatches occurred on those prefixes. Six final equivocation permutations reject the conflicting envelope. A seeded experiment (seed 7007) generates 128 histories of eight transactions each and 16 shuffled deliveries for each history (2048 schedules); observed final logical digest mismatches and partial admissions are both zero. Randomized schedules provide evidence only for the generated family.
+
+\subsection{Git substrate experiment}
+A separate local transport fixture executes actual Git subprocesses over three isolated writer repositories and one disposable bare origin. Writer refs under \texttt{refs/memoria/writers/} publish immutable transaction envelopes as Git blobs in commits, advancing local refs by compare-and-swap. Three independent writers push disjoint refs concurrently, one performs a subsequent withdrawal, and another replays identical transaction bytes in a distinct commit. The transport verifies SHA-256 of each canonical transaction against its envelope. A stale ref update is actually submitted to Git and rejected; a staged but unpublished object is not reachable from any ref. Six fresh readers fetch the writer refs in every possible order and query at pinned observed tips. Results across 18 fetch prefixes agree with the transaction and context oracle. All six final readers recover the identical canonical event/view digest; no main-branch writes are made.
+
+\begin{center}
+\begin{tabular}{p{3.6in}r}
+\toprule
+Local transport check & Observed\\
+\midrule
+Independent writer repositories & 3\\
+Concurrent disjoint ref pushes & 3\\
+Fresh readers / writer-ref fetch orders & 6\\
+Pinned frontier prefix checks & 18\\
+Distinct final logical digests & 1\\
+Rejected stale local ref CAS & 1\\
+Duplicate transaction replays & 1\\
+Writes to main & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is a Git-backed research prototype using ordinary Git 2.56.1, not an execution of Memoria, a test of remote hosting, nor a distributed fault-tolerance proof. Independent reader fetches do not constitute globally atomic visibility across writer refs: each query pins a particular observed frontier and admits only complete available envelopes. The prototype assumes trustworthy local clients and a finite explicit context schema. It does not yet test operating-system crashes, concurrent writes to the same writer ref, remote access controls, Glacier, native MCP, or acceptable production latency.
+
+\section{Frontier-qualified evidence and indexed evaluation}
+An atomic write is not an atomic lifetime. In the reference semantics, all members of a contribution become historically admitted together, but a subsequent withdrawal of one member invalidates that member and its evidential dependents, not independent siblings. A domain that requires joint lifetime must declare a separate lifetime constraint. Record membership, evidence dependencies, and lifetime constraints must not be conflated.
+
+\begin{proposition}[Frontier-relative, not irrevocable, admission]
+Suppose independent writers can append valid withdrawals or late identity conflicts, and the reader sees only a finite received frontier. A currently supported assertion need not remain supported in every extension of that frontier. No reader can both accept all currently supported assertions and guarantee that each accepted assertion remains supported in every admissible extension.
+\end{proposition}
+\begin{proof}
+Let a frontier contain a uniquely identified, dependency-free assertion $p$ with nonempty scope. The stipulated readiness property requires admission. Extend the frontier with a valid withdrawal of $p$. The reference semantics now exclude $p$ from current witnesses, contradicting irrevocability. A later conflicting identity claim supplies another example under the quarantine policy. The reader cannot distinguish a future extension from one in which neither operation arrives at the time it admits $p$.
+\end{proof}
+This limitation is conditional on the update language, not an impossibility of durable history. A certificate should bind the exact received frontier, context schema, evaluator/policy version, witness identities and shared context. It proves support under the specified frontier, not truth, completeness of global delivery, or future validity. A newer frontier can invalidate current applicability without rewriting the old certificate. Durable or externally irrevocable decisions need a separately specified authority or finality contract.
+
+\subsection{Indexed frontier evaluation}
+A transient index can reconstruct a pinned frontier without changing the canonical immutable representation. After structural validation and identity conflict filtering, index each candidate envelope by its external prerequisite record identities. Count unmet prerequisites per envelope. Enqueue all zero-count envelopes; on admission of an entire envelope, visit only the waiting entries for its newly admitted records, decrementing their counts. Unknown or ineligible prerequisites and cycles remain blocked. A separate reverse evidence index propagates withdrawals through current dependents, and a topological pass intersects scopes on the remaining live graph.
+
+\begin{proposition}[Indexed readiness equivalence]
+On a finite candidate set with uniquely owned records, the indexed readiness queue computes the same least fixed point as repeated scans of all pending envelopes.
+\end{proposition}
+\begin{proof}
+Initially each count equals the number of distinct external prerequisites not yet admitted. Each newly admitted eligible record removes exactly one unsatisfied prerequisite from every dependent envelope; duplicate dependencies are deduplicated. Thus the zero-count predicate is exactly the readiness predicate. Envelopes are admitted only when ready and each enqueue is eventually processed. The resulting set is closed under readiness and reachable from the empty set by legal steps, so it equals the least fixed point. Withdrawal propagation and the scope pass operate after admission and do not change the historical admitted set.
+\end{proof}
+With $N$ eligible envelopes, $R$ records and $E$ prerequisite incidences, the queue and reverse-index traversals require $O(N+R+E)$ expected dictionary/list operations and storage, under usual hash-table assumptions and excluding structural validation, hashing/decoding, conflict grouping and scope bitset cost. Scope intersection costs an additional factor proportional to its encoded width per edge. This is a rebuild from a pinned frontier, not a persistent incremental index. Optimizing frontier-to-frontier changes needs separate correctness and invalidation proofs.
+
+\subsection{Independent oracle and work counts}
+A third executable, \texttt{reproduction/frontier.py}, checks the indexed evaluator against the previous reference and against a separately implemented bounded oracle. The new oracle enumerates internal record orderings to check structural validity, then enumerates candidate envelope permutations and evaluates context support by transitive ancestor membership. It imports no existing structural validator or materializer for its own decisions, though it shares the input types and finite context domain. It is not independent external replication.
+
+Across 24 fixed schedules (96 prefixes) and 96 generated five-envelope histories (3,840 prefixes; seed 70073), all checked admitted, live, effective-scope and witness sets agree. Six explicit structural negative fixtures and one envelope-cycle fixture also agree. The fixed history tests late record identity conflict and withdrawal, including survival of an independent sibling after withdrawal. Invalid or missing prerequisites remain blocked. This is bounded evidence, not a proof of arbitrary implementation equivalence.
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Chain length & Scan readiness tests & Queue wakeups & Withdrawal edges \\
+\midrule
+16 & 136 & 15 & 15 \\
+64 & 2,080 & 63 & 63 \\
+256 & 32,896 & 255 & 255 \\
+1,024 & 524,800 & 1,023 & 1,023 \\
+\bottomrule
+\end{tabular}
+\end{center}
+These instrumented operation counts on a serial dependency chain exclude index construction and other stages. A synchronous full scan makes $N(N+1)/2$ readiness tests; queue wakeups are $N-1$. The scope pass separately visits $N-1$ edges. Withdrawing the root also visits $N-1$ evidence edges. A single withdrawal can therefore affect the entire reachable descendant graph; locality of a write does not imply locality of its semantic impact. No wall-clock, production storage, or speedup claim is established.
+
+For three query roles and $n$ independent alternatives per role, each valid in all four test contexts, explicit witness enumeration contains $4n^3$ context-qualified tuples. The lossless factor contains $12n$ identity slots (excluding container overhead). At $n=256$ the constructed factor stores 3,072 identity slots and represents 67,108,864 tuples, counted from products of list lengths without materializing them; explicit equality is checked for $n=4,16$. This does not estimate serialization size, arbitrary graph joins, or a production workload.
+
+\section{Memoria refinement and empirical protocol}
+The implementation target is Memoria, at inspected source revision \texttt{26c8d8c} (full identifier in the companion manifest) \cite{memoria}. Existing Glacier v2 writer segments, conditional ref publication, multi-parent rollup, overflow hashing, admission receipts and typed graph relations provide candidate substrate. Git ancestry records commit dependencies; it does not by itself say that a claim used particular evidence in a particular context. Do not replace it with a text CRDT.
+
+\begin{enumerate}
+\item Define the canonical immutable operation envelope and evidence/context bindings using existing metadata and admission receipts where sufficient. Preserve the binary datagram format and avoid an independent canonical log.
+\item Establish stable operation and record identity across retry, restart, writer reuse and storage migration. Distinguish receipt, local durability, remote publication, and accepted revision.
+\item Route all supported capture, reconcile, archive, projection and read paths through a shared semantics. Resolve native full-width identities rather than silently narrowing edge endpoints. Treat identity conflicts as explicit outcomes rather than path-order winners.
+\item Implement a scope-aware witness evaluator in the graph/retrieval layer. Do not infer context from prose or environment names without explicit typed grounding. Propagate evidential prerequisite constraints without treating ordinary Git causal ancestry as evidential support.
+\item Qualify standalone CLI, embedded core and fresh-clone recall from pinned revisions. Compare ordinary graph union, provenance-only projection, direct scope checking, transitive scope checking and the enhanced implementation on the same fixtures.
+\end{enumerate}
+
+The protocol freezes each candidate revision and policy, constructs a reference ledger of intended writes, exercises at least three independent writer processes in separate replicas with duplicate delivery, dependency-before/after arrival, conflicting and independent claims, interrupted acknowledgements, withdrawal, archive rollover and clock skew. Exhaust small schedules, then use seeded randomized schedules with recorded seeds. Compare canonical logical digests independent of Git commit OIDs, assertion identities and witness tuples, context scopes, explicit conflicts and historical readback. Include all local acknowledgements, failures and timeouts in outcome accounting. Measure durable local capture p50/p95/p99, bytes per operation and query overhead versus unchanged baseline, recording hardware, compiler, dataset, and exact commands. Do not generalize synthetic masks to real workloads; obtain consented, held-out context-labeled fixtures and independent annotation before an external empirical claim.
+
+Current Memoria issues \#244 (lifecycle qualification), \#270 (full-width identity), \#325 (graph off main), and \#60 (durable capture latency) are adjacent integration surfaces, not evidence of completion. Production conformance is \texttt{planned\_not\_executed}. No production changes are included here.
+
+\section{Related work and novelty boundary}
+Shapiro et al. \cite{shapiro} formalize replicated graph operations and convergence. Ib\'a\~nez et al. \cite{suset} apply replicated sets to semantic stores and explicitly leave intention preservation for further work. Arndt et al. \cite{quit} present a formal Git-native RDF evolution and consolidation model, atomic graph partitions and context-aware conflict detection. Their use of Git and the existence of named graph contexts mean that Git replication and scope annotations alone cannot constitute novel contributions.
+
+FugueMax \cite{fugue} studies position and insertion-origin constraints of sequences. Its result cannot simply be transferred to graphs. Our analogous target is a witness projection, not adjacency in a total order. Green et al. \cite{green} establish provenance algebra for data queries; existing context-aware provenance or named graph semantics can represent much of our restricted construction. Kuhn and Dumontier \cite{trusty} demonstrate verifiable content identities for linked data. Belief merging under integrity constraints \cite{belief} is relevant once interpretation distinguishes multiple incompatible assertions and a policy must choose a view. Hash-linked causal updates \cite{bft} provide precedent for dependency exchange without a centralized order.
+
+The current result is a restricted specification and construction, not yet a defensible claim of theoretical priority. A stronger paper must establish either a nontrivial lower bound on witness/context information under specified graph operations, a new characterization of invariant-preserving epistemic composition, or a demonstrated improvement over the strongest context-aware baselines. Merely preserving labeled source graphs is not sufficient for novelty. Context schemas may themselves evolve; authorization, selective disclosure, redaction, inconsistent source assertions, cycles, retractions of retractions, and general inference require separate models.
+
+\section{Falsification and next revision}
+The claims are falsifiable by a tuple accepted despite an empty effective-scope intersection, a valid tuple omitted by the evaluator, unequal materialized views from identical event sets, silent loss of a witness without permitted invalidation, or a production read that cannot recover declared evidence identity at a pinned revision. The projection theorem can be challenged by identifying sufficient information still present in its proposed lossy projection; this would narrow its applicability rather than disprove the elementary indistinguishability argument.
+
+Primary next milestones: (1) formalize a richer context-constraint language and benchmark equivalent information encodings; (2) independently reproduce and compare prior graph and provenance approaches; (3) implement a minimal Memoria refinement in a governed workspace; (4) freeze and qualify that implementation; (5) revise the manuscript with actual negative and positive outcomes and independent scrutiny. The study remains a draft until those gates are evaluated. The enhanced reference result and Git transport fixture narrow the next production experiment but do not remove the need for independently reproduced prior-art comparison.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

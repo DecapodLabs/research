@@ -42,3 +42,11 @@
 - Atomic admission is not atomic lifetime; frontier-qualified evidence is not irrevocable validity.
 - Counted chain readiness tests and queue wakeups, and lossless factor identity slots versus explicit witness counts; not latency, storage-byte, or production results.
 - No real Memoria or comparative baseline execution; persistent incremental index remains unimplemented.
+
+## Revision 0.4 evidence
+
+- Full v0.3 snapshot preserved in `archive/v0.3/`.
+- Proof-portfolio erasure theorem, restricted rectangularity criterion and deletion distinguishability bound; context-local disagreement partition and limitations.
+- 19,440 synthetic portfolio states, 64 positive/contrary scope pairs; exact evaluator agreement and quantified marginal projection failure.
+- 20 valid trace interleavings, ten same-terminal-membership mutation kills and stale conditional control; fixture observations are synthetic, not native Git or durability evidence.
+- Native implementation, timings, comparison with external systems, independent review and final approval remain outstanding.

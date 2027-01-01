@@ -7,7 +7,7 @@ authors:
     affiliation: Decapod Labs
     email: "ahr@decapodlabs.ai"
 date-released: 2027-01-01
-version: 0.3.0-draft
+version: 0.4.0-draft
 repository-code: "https://github.com/DecapodLabs/research"
 url: "https://github.com/DecapodLabs/research"
 license: MIT
