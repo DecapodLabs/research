@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "repository": "https://github.com/DecapodLabs/research",
-  "updated_at_utc": "2027-01-01T21:50:15Z",
+  "updated_at_utc": "2027-01-01T22:37:39Z",
   "notes": "Canonical Decapod Labs public research registry. Preprints and technical reports are not peer-reviewed acceptances unless peer_reviewed is explicitly true. No placeholder DOIs or unverified alphaXiv URLs are permitted.",
   "studies": [
     {
@@ -246,9 +246,11 @@
       "slug": "governance-is-all-you-need",
       "kind": "formal_study",
       "title": "Governance Is All You Need",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
-      "version": "1.0.0-preprint-candidate",
+      "version": "2.0.0-preprint-candidate",
       "status": "ready_for_author_review",
       "peer_reviewed": false,
       "date": "2027-01-01",
@@ -256,17 +258,26 @@
       "alphaxiv_url": null,
       "doi": null,
       "license": "MIT",
-      "abstract": "When a coding agent leaves a project, what must survive for its replacement to face the same release decisions? We study a repository that records evidence independently of the agent. A handoff is exact if every subsequent sequence of inputs produces the same decisions as uninterrupted execution. For required checks ordered by prerequisites, we prove that the minimum number of distinguishable progress states equals the number of order ideals. Twelve independent checks require 4,096 states. The same checks in a chain require 13. We give sharp bounds in terms of concurrency and derive the optimal conservative one-bit summary. Exhaustive minimization agrees with the prediction on 5,231 partial orders. In a separate Git experiment, both branches pass all 4,950 invoice cases, yet their clean merge fails 1,230. A commit alone recovers two of four interrupted work states. Adding the tracked patch recovers all four. These results specify what an independent repository must remember to preserve its decisions. They give no guarantee that a replacement will finish the work.",
+      "abstract": "An organization should be able to replace its AI execution stack without surrendering control over its software. We present Decapod, an existing open-source, repository-native governance kernel that separates the authority to admit engineering work from the agents, models and harnesses that perform it. We formalize executor substitution as preservation of governing decisions under equivalent authority and identical subsequent inputs. For prerequisite-ordered checks, the minimum exact progress state equals the number of order ideals: twelve independent checks require 4,096 states, whereas a chain requires thirteen. We establish sharp width bounds and an optimal conservative one-bit summary; exhaustive minimization agrees across 5,231 partial orders. In a controlled Git experiment, two branches each pass 4,950 invoice cases, yet their clean merge fails 1,230. An independent estate of repository monitors composes under explicitly stated conditions; 3,500 finite instances agree. These results motivate retaining distinguishable obligations and applicable evidence independently of executors. The guarantees concern specified decisions, not the intelligence or eventual success of an agent.",
       "corpus_path": "studies/DL-RES-008-governance-is-all-you-need/",
       "source_commit_sha": null,
       "alphaxiv_receipt_id": null,
       "companion_to": "DL-RES-002",
-      "archival_predecessors": [],
-      "status_note": "Public preprint candidate. Author review remains open. No journal or conference acceptance is claimed.",
-      "evidence_scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records.",
+      "archival_predecessors": [
+        {
+          "label": "Archival v1 (January 2027)",
+          "title": "Governance Is All You Need",
+          "date": "2027-01-01",
+          "archive_path": "studies/DL-RES-008-governance-is-all-you-need/archive/v1/Governance_Is_All_You_Need.pdf",
+          "source_url": "https://github.com/DecapodLabs/research/tree/43fa17e95a68bcdf2532dd75c71347cd2902837a/studies/DL-RES-008-governance-is-all-you-need",
+          "pdf_sha256": "8a0966c05fb40283eb725fd7cb9a195f59080da4ca8353f211ae76ba9f85a2e8"
+        }
+      ],
+      "status_note": "Revised public preprint candidate for author review; original edition archived. No peer review or external acceptance claimed.",
+      "evidence_scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records. Edition 2 adds independent estate composition and a version-pinned implementation map.",
       "evidence_tier": "Formal results, exhaustive finite models, controlled Git replay and historical observations",
-      "limitations_summary": "The bounds concern fixed-scope logical progress. Uniform pair weights do not estimate deployment frequencies. The offline controls used no live models. Private transcripts and missing worktrees cannot be recovered.",
-      "bibtex": "@techreport{raber2027governance,\n  author = {Alex H. Raber},\n  title = {Governance Is All You Need},\n  institution = {Decapod Labs},\n  number = {DL-RES-008},\n  year = {2027},\n  note = {Preprint candidate, version 1.0.0},\n  url = {https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-008-governance-is-all-you-need}\n}",
+      "limitations_summary": "The bounds concern fixed-scope logical progress. Uniform pair weights do not estimate deployment frequencies. The offline controls used no live models. Private transcripts and missing worktrees cannot be recovered. No new live host qualification or measured production estate behavior.",
+      "bibtex": "@techreport{raber2027governance,\n  author = {Alex H. Raber},\n  title = {Governance Is All You Need},\n  institution = {Decapod Labs},\n  number = {DL-RES-008},\n  year = {2027},\n  note = {Preprint candidate, version 2.0.0},\n  url = {https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-008-governance-is-all-you-need}\n}",
       "artifacts": {
         "pdf_path": "studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.pdf",
         "tex_path": "studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.tex",
@@ -275,8 +286,8 @@
         "reproducibility_manifest_path": "studies/DL-RES-008-governance-is-all-you-need/REPRODUCIBILITY_MANIFEST.json",
         "citation_cff_path": "studies/DL-RES-008-governance-is-all-you-need/CITATION.cff",
         "author_review_path": "studies/DL-RES-008-governance-is-all-you-need/AUTHOR_REVIEW_PACKAGE.md",
-        "pdf_sha256": "8a0966c05fb40283eb725fd7cb9a195f59080da4ca8353f211ae76ba9f85a2e8",
-        "pdf_pages": 11
+        "pdf_sha256": "b41009c069594a49a18915a0a470a4869df04c2005a3f27e6aa2876e557d328b",
+        "pdf_pages": 13
       }
     }
   ]

@@ -13,7 +13,7 @@ Canonical public research corpus, formal manuscripts, empirical qualification st
 
 [Read the paper](studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.pdf) · [Study and replication instructions](studies/DL-RES-008-governance-is-all-you-need/) · [Machine-readable results](studies/DL-RES-008-governance-is-all-you-need/reproduction/)
 
-Two releases can be blocked today and respond differently to the same approval tomorrow. DL-RES-008 asks what a repository must retain when it replaces the agent. The paper proves a bound on the progress record, checks 5,231 prerequisite orders and replays two clean Git merges and eight interrupted checkouts.
+DL-RES-008 presents Decapod as an existing repository-native, agent-agnostic governance kernel. Revised edition 2 formalizes exact executor substitution and independent estate composition, checks 5,231 prerequisite orders and 3,500 repository estates, and preserves the two Git composition and eight restart controls.
 
 ## Reproduce the Omnigent observations
 

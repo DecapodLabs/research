@@ -19,7 +19,7 @@
 \definecolor{line}{HTML}{B7C7CD}
 \hypersetup{colorlinks=true,linkcolor=ocean,citecolor=ocean,urlcolor=ocean,
   pdftitle={Governance Is All You Need},pdfauthor={Alex H. Raber (Decapod Labs)},
-  pdfsubject={Exact handoff state for repository admission under executor replacement}}
+  pdfsubject={Repository-native, agent-agnostic governance and exact admission state}}
 \urlstyle{same}
 \allsectionsfont{\sffamily\bfseries\color{ink}}
 \setlength{\parindent}{0pt}
@@ -45,7 +45,7 @@
 \newcommand{\track}[1]{\textsf{\fontsize{8.3}{9.1}\selectfont\color{muted}#1}}
 \makeatletter
 \def\ps@paper{\def\@oddhead{\vbox{\hbox to\textwidth{\track{DECAPOD LABS\quad / \quad RESEARCH}\hfil\track{Governance Is All You Need}}\vspace{5pt}{\color{line}\hrule}}}
- \def\@oddfoot{\hbox to\textwidth{\track{DL-RES-008\quad / \quad JANUARY 2027}\hfil\track{PREPRINT CANDIDATE}\hfil\textsf{\small\color{ink}\thepage}}}
+ \def\@oddfoot{\hbox to\textwidth{\track{DL-RES-008\quad / \quad JANUARY 2027}\hfil\track{REVISED PREPRINT / V2}\hfil\textsf{\small\color{ink}\thepage}}}
  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \def\ps@opening{\ps@paper\def\@oddhead{}}
 \makeatother
@@ -67,23 +67,23 @@
 \vspace{-2pt}
 \lablink\quad $\cdot$ \quad\href{mailto:ahr@decapodlabs.ai}{\texttt{ahr@decapodlabs.ai}}\par
 \vspace{-2pt}
-{\small January 1, 2027}\par}
+{\small January 1, 2027 $\cdot$ Revised edition}\par}
 \vspace{3pt}
 {\centering\term{\large Abstract}\par}
 \begin{list}{}{\setlength{\leftmargin}{.27in}\setlength{\rightmargin}{.27in}}
 \item\relax
-When a coding agent leaves a project, what must survive for its replacement to face the same release decisions? We study a repository that records evidence independently of the agent. A handoff is exact if every subsequent sequence of inputs produces the same decisions as uninterrupted execution. For required checks ordered by prerequisites, we prove that the minimum number of distinguishable progress states equals the number of order ideals. Twelve independent checks require 4,096 states. The same checks in a chain require 13. We give sharp bounds in terms of concurrency and derive the optimal conservative one-bit summary. Exhaustive minimization agrees with the prediction on 5,231 partial orders. In a separate Git experiment, both branches pass all 4,950 invoice cases, yet their clean merge fails 1,230. A commit alone recovers two of four interrupted work states. Adding the tracked patch recovers all four. These results specify what an independent repository must remember to preserve its decisions. They give no guarantee that a replacement will finish the work.
+An organization should be able to replace its AI execution stack without surrendering control over its software. We present Decapod, an existing open-source, repository-native governance kernel that separates the authority to admit engineering work from the agents, models and harnesses that perform it. We formalize executor substitution as preservation of governing decisions under equivalent authority and identical subsequent inputs. For prerequisite-ordered checks, the minimum exact progress state equals the number of order ideals: twelve independent checks require 4,096 states, whereas a chain requires thirteen. We establish sharp width bounds and an optimal conservative one-bit summary; exhaustive minimization agrees across 5,231 partial orders. In a controlled Git experiment, two branches each pass 4,950 invoice cases, yet their clean merge fails 1,230. An independent estate of repository monitors composes under explicitly stated conditions; 3,500 finite instances agree. These results motivate retaining distinguishable obligations and applicable evidence independently of executors. The guarantees concern specified decisions, not the intelligence or eventual success of an agent.
 \end{list}
 \section{Introduction}
-Two engineers leave identical notes on a release. \emph{Blocked. One check outstanding.} In the first case the tests passed and review is missing. In the second, review passed and the tests are missing. Tomorrow a reviewer approves the change. One release can proceed. The other still needs a test. Both notes were accurate.
+Employees, contractors, vendors and technology partners can use different models, agents and harnesses across an enterprise. Each repository has its own engineering and regulatory obligations. Changing executors must preserve these obligations and the applicable evidence.
 
-A company can replace the model, coding agent, execution host or contractor overnight. It may also lose the chat in which the departing engineer explained the block. The engineering question is whether the organization can still distinguish those two releases. Asking a successor to reconstruct intent from prose makes a release decision depend on the successor's interpretation.
+Consider two releases marked \emph{blocked}. The first lacks a review; the second lacks a test. A reviewer approves both. Only the first should proceed. Both summaries were accurate, but neither preserved the distinction on which the next decision depends.
 
-We move that decision into a repository service with a durable record of scoped evidence. We then ask how much of the record can be removed before an observer can tell that a handoff occurred. This turns a claim about portability into a test with short counterexamples. A single subsequent approval can refute an otherwise convincing migration.
+We locate that distinction in the repository rather than its executors. Decapod~\cite{decapod} is an existing MIT-licensed Rust implementation of this architecture. Agents call its kernel at decision, custody and validation boundaries. The repository supplies the governing rules and durable record; the independently administered acceptance boundary determines what may be delivered.
 
-\textbf{Our claim.} For the decision problem defined here, the repository can replace every execution component and preserve its answers if and only if it can recover the distinctions that some future input can expose. An agent may leave. An outstanding obligation cannot silently leave with it.
+\textbf{Our claim.} For a specified decision interface, executor replacement preserves its decisions exactly if and only if the recoverable governing record distinguishes every history that a subsequent input can distinguish. The executor can change; its outstanding obligations cannot silently disappear.
 
-The title echoes Vaswani et al.~\cite{vaswani}. Here the component we seek to remove is dependence on the previous executor's private state \emph{at the release boundary}. We retain the work, the rules, the evidence and a separate authority that can enforce them.
+The title echoes Vaswani et al.~\cite{vaswani}. We remove dependence on the previous executor's private state \emph{at the release boundary}.
 \newpage
 \section{What stays when an agent leaves}
 An \emph{executor} is the combination of model, agent implementation and execution host that proposes work. A \emph{governor} is the component that decides whether a proposed transition may affect a protected resource. A repository includes its independently administered services. A writable file of instructions cannot enforce a decision by itself.
@@ -92,8 +92,8 @@ An \emph{executor} is the combination of model, agent implementation and executi
 \begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\sffamily\small,
  box/.style={draw=line,rounded corners=2pt,fill=white,inner sep=6pt,align=center},
  route/.style={draw=ink,->,line width=.8pt}]
-\node[box,minimum width=3.15cm] (a) at (0,1.07) {\textbf{Executor A}\\Codex via Omnigent};
-\node[box,minimum width=3.15cm] (b) at (0,-.65) {\textbf{Executor B}\\Fresh session};
+\node[box,minimum width=3.15cm] (a) at (0,1.07) {\textbf{Executor A}\\Agent / harness A};
+\node[box,minimum width=3.15cm] (b) at (0,-.65) {\textbf{Executor B}\\Agent / harness B};
 \draw[->,dashed,muted] (a.south) -- node[right,font=\sffamily\scriptsize]{replace} (b.north);
 \node[box,minimum width=4.0cm,fill=pale,draw=ocean] (g) at (5.1,.23) {\textbf{Repository governor}\\Check scope and authority\\Apply the current rule};
 \node[box,minimum width=3.05cm] (r) at (9.97,.23) {\textbf{Protected ref}\\Atomic update};
@@ -125,6 +125,34 @@ Write $x=(r,b,c,p,v)$ for repository, accepted base, effective candidate, govern
 The governor checks this predicate at the point of update. A concurrent change to the base must cause a retry or refusal. An unresolved external action keeps the relevant operation pending until reconciliation. The state bounds below isolate the last term.
 \newpage
 
+\section*{The reference implementation}
+\addcontentsline{toc}{section}{The reference implementation}
+Decapod is available at \href{https://github.com/DecapodLabs/decapod}{github.com/DecapodLabs/decapod}. The release examined for this edition is \href{https://github.com/DecapodLabs/decapod/tree/37922d9efc41cd1f3603e3dbf98f592536296122}{v0.208.0} (source revision \texttt{37922d9e}). Its CLI and structured RPC interfaces are invoked by agents, not tied to a particular model service or harness. The repository is the unit of governance. A built-in Constitution supplies defaults; applicable organization policy and repository overrides resolve the effective rules. The local core does not require a hosted account.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Protocol stage & Existing Decapod contract\\
+\midrule
+Establish rules & Resolve project configuration and Constitution; \texttt{.decapod/OVERRIDE.md} expresses repository-specific requirements.\\
+Bind intent and custody & Record intent, scoped assignment and decisions; claim a task and establish an isolated worktree.\\
+Perform work & An authorized agent proposes and executes changes within the applicable mediated boundary.\\
+Verify candidate & \texttt{decapod validate} evaluates the configured requirements against the candidate and accepted target; missing or stale evidence remains unresolved.\\
+Deliver & Required validation precedes governed PR creation. Independent forge controls are needed to enforce protection against writers with another route.\\
+Replace executor & Read committed intent, decisions and receipts in \texttt{.decapod/governance.json}; recover authorized shared state and establish fresh custody.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+{\small\textbf{Implementation map.} These are documented release contracts, not a claim that every deployment or host independently enforces them. The source and continuity fixture are linked in~\cite{decapod,interop,continuity}. The edition's implementation inventory records an executed version/help probe; a new live handoff was not run.}
+
+\lead{Ownership}Repository-native is a statement about identity, policy and authority, not a requirement to put every operational record on the public source branch. An organization may retain project-bound state in a separately authorized store. Source access does not imply access to private state; neither implies custody or acceptance authority. Committed records remain independently inspectable. Uncommitted work, host-local secrets and uncertain effects do not become portable merely by naming the project.
+
+\lead{Knowledge and authority}Memoria, a separate open-source knowledge substrate~\cite{memory}, can preserve attributable observations across agents. A retrieved fact is not a grant, lease or validation receipt. This distinction is important even when both records are stored using the same Git object model.
+
+\lead{Evidence boundary}The protocol stated below abstracts away storage and transport. It is not a claim that an existing binary uses the minimal bit encoding derived here. It specifies which distinctions an implementation must preserve at its declared interface.
+
+\newpage
 \section{A test for exact replacement}
 Fix a deterministic monitor with an initial state, a total transition for each recorded input and a binary decision $D(h)$ after history $h$. We include a defined response to premature and repeated attempts. When environmental events matter, their observed values belong to the input. We compare identical future inputs with equivalent authority, including the same proposed content.
 \[
@@ -339,6 +367,41 @@ Decapod readiness & \texttt{not\_proven} & \texttt{not\_proven}\\
 
 Neither trial elicited a model's refusal to conduct research as the experimental treatment. Replacement after refusal is a motivating use case. The observations concern interruption, record recovery and the limits of a passing check.
 \newpage
+\section*{Governance across a repository estate}
+\addcontentsline{toc}{section}{Governance across a repository estate}
+A fleet of agents is not a single principal. An employee, a supplier and an internal workload can invoke the same interface without possessing the same grant. A project may accept a dependency update autonomously, while another requires a review for the identical change. Correctness is a property of each accepted rule and its independently established inputs, not of uniform instructions distributed to the fleet.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\sffamily\small,
+ actor/.style={draw=line,rounded corners=2pt,inner sep=5pt,align=center,minimum width=3.25cm},
+ repo/.style={draw=ocean,fill=pale,rounded corners=2pt,inner sep=6pt,align=center,minimum width=3.25cm},
+ edge/.style={->,draw=ink,line width=.7pt}]
+\node[actor] (a) at (0,2.5) {Employee\\Agent A};
+\node[actor] (b) at (4.5,2.5) {Contractor\\Custom harness};
+\node[actor] (c) at (9,2.5) {Internal workload\\Agent C};
+\node[repo] (r1) at (1.65,.6) {\textbf{Repository 1}\\Rule set $p_1$};
+\node[repo] (r2) at (7.35,.6) {\textbf{Repository 2}\\Rule set $p_2$};
+\draw[edge] (a.south) -- (r1.north);
+\draw[edge] (b.south) -- (r1.north east);
+\draw[edge] (b.south) -- (r2.north west);
+\draw[edge] (c.south) -- (r2.north);
+\node[actor,minimum width=8.95cm] (o) at (4.5,-.95) {Accepted organizational authority and applicable constraints};
+\draw[dashed,->,draw=muted] (o.north west) -- (r1.south);
+\draw[dashed,->,draw=muted] (o.north east) -- (r2.south);
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Estate model.} Arrows denote proposed interactions, not blanket grants. Each repository evaluates the current principal and its own effective policy. Organizational constraints enter through authenticated, applicable policy inputs.}
+
+\begin{proposition}[Independent repository composition]\label{prop:estate}
+Let $k$ deterministic repository monitors have $m_j$ reachable observational equivalence classes. Suppose each accepts its own disjoint, tagged input alphabet; each input affects only its designated monitor, and the estate exposes the vector of repo decisions. Then the exact estate interface has $\prod_{j=1}^{k}m_j$ classes.
+\end{proposition}
+\begin{proof}
+Every tuple of local classes is reachable by concatenating local histories, because each local input leaves all other components unchanged. Two distinct tuples differ in some component. A continuation that distinguishes that component distinguishes the vector, leaving the others unchanged. Equal tuples determine identical future observations under every tagged continuation by coordinatewise updates.
+\end{proof}
+
+For fixed prerequisite policies under Theorem~\ref{thm:ideal}, the estate requires $\lceil\sum_j\log_2|\J(P_j)|\rceil$ bits. This is not a storage estimate. Our finite replay of 3,500 estates (2,500 pairs of orders of size at most four and 1,000 triples of size at most three) found 282,485 reachable and minimal states and 2,249,576 receipt transitions, with no discrepancy. Shared authority, cross-repository obligations, coupled effects and global acceptance predicates can invalidate the factorization: a consumer may depend on a producer's accepted revision despite unchanged local test status. Those dependencies belong in the transition contract.
+
+\newpage
 \section{A replacement protocol for an engineering organization}
 Consider an employee using a hosted agent, a vendor running a custom harness and an internal team operating its own model. They can share a release policy even if they share no execution environment. The following protocol specifies the interface such a deployment would need. It is a design derived from the model. The historical trial exercised only parts of it.
 
@@ -387,7 +450,7 @@ A stronger field study would randomize the interruption point within matched tas
 \lead{Authority and progress}A successor can decline every task while the governor makes every decision correctly. A defective evaluator can consistently approve a bad result. A writer with a path around the governor can change a resource regardless of its verdict. The theory assumes complete mediation of the protected transition and a stable meaning for the evidence it consumes.
 
 \section{Conclusion}
-A replacement should inherit the work and face the rules. It must establish its own authority. For the fixed class of release decisions studied here, the repository can meet that standard without the prior agent's private context. The practical test is simple. Take away the chat, supply the missing review and see whether the right release moves forward.
+A repository must remain governable when its executors change. Decapod implements a repository-native, agent-facing interface for this purpose; its effective rules, custody and evidence are distinct from the intelligence that proposes work. We have characterized the exact progress information required for a fixed admission model and shown where isolated evidence fails to compose. A replacement inherits recoverable work and obligations, not the departed principal's authority. The practical test is simple: take away the chat, supply the missing review and see whether the right release moves forward.
 
 \newpage
 \section*{Reproduction and sources}
@@ -398,9 +461,10 @@ The \study{study directory} includes the manuscript, inputs, exact outputs and f
 python3 -I -B reproduction/monitor.py --check\\
 python3 -I -B reproduction/compression.py --check\\
 python3 -I -B reproduction/git\_trial.py --check\\
-python3 -I -B reproduction/observations.py --check
+python3 -I -B reproduction/observations.py --check\\
+python3 -I -B reproduction/estate.py --check
 \end{quote}
-{\small The \repro{monitor.json}{monitor} and \repro{compression.json}{compression} results regenerate from finite definitions. The \repro{git_trial.json}{Git trial} constructs new disposable repositories. The \repro{observations.json}{historical extraction} also requires the sibling DL-RES-002 directory from the full corpus. It checks archived observations without launching the original agents.}
+{\small The \repro{monitor.json}{monitor}, \repro{compression.json}{compression} and \repro{estate.json}{estate} results regenerate from finite definitions. The \repro{git_trial.json}{Git trial} constructs new disposable repositories. The \repro{observations.json}{historical extraction} also requires the sibling DL-RES-002 directory from the full corpus. It checks archived observations without launching the original agents.}
 \begingroup
 \small
 \setlength{\parskip}{1pt}

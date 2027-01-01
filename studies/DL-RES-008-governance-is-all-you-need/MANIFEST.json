@@ -8,7 +8,7 @@
     "Alex H. Raber"
   ],
   "affiliation": "Decapod Labs",
-  "version": "1.0.0-preprint-candidate",
+  "version": "2.0.0-preprint-candidate",
   "status": "ready_for_author_review",
   "peer_reviewed": false,
   "date": "2027-01-01",
@@ -17,37 +17,46 @@
   "doi": null,
   "files": {
     "ABSTRACT.md": {
-      "sha256": "512e812f0ef1568a05e23a3a71a527133633bde0e4d6f334a6404a25d5cd665c",
-      "bytes": 1110
+      "sha256": "719d912e3dd6e106385ca78981c10ec09b7706a8d00da7e3a403dc7a7980ec9a",
+      "bytes": 1231
     },
     "AUTHOR_REVIEW_PACKAGE.md": {
-      "sha256": "53f50454e4598b12494a5ae711421efd1d4bdeb9896840a537fdb010d105c8e8",
-      "bytes": 1511
+      "sha256": "9bba308fa69de3bb498690e08369a46e89ef11c327ea7bf0f8d1e1eb9ec7af1f",
+      "bytes": 2118
     },
     "CITATION.cff": {
-      "sha256": "0a2ad392906278682f73a3043572e0911107b63951f8e19ae1677b2c11697610",
+      "sha256": "ec691fdab91bfdc8d57385e968654c36a1b747da4bfc121a6e0f1a0425a67247",
       "bytes": 426
     },
     "Governance_Is_All_You_Need.pdf": {
+      "sha256": "b41009c069594a49a18915a0a470a4869df04c2005a3f27e6aa2876e557d328b",
+      "bytes": 103105,
+      "pages": 13
+    },
+    "Governance_Is_All_You_Need.tex": {
+      "sha256": "4aee136346c9d82d87ef6c8abd93180a0afb719584554f4c3fe65d7639a6c4fa",
+      "bytes": 44208
+    },
+    "IMPLEMENTATION.md": {
+      "sha256": "f2987af4533906fe455f314b54862c7e1d2959c4da2ab229d193a66d0618588e",
+      "bytes": 3350
+    },
+    "README.md": {
+      "sha256": "4f9ad1c50b86134bac3fa43427dd6e5bb99d83608a109e5c22ed7ce480c808df",
+      "bytes": 4405
+    },
+    "REPRODUCIBILITY_MANIFEST.json": {
+      "sha256": "45c980516dc3cb8dfff0475da03530e9a7b9dcb576c67818b88c84e379859a70",
+      "bytes": 3909
+    },
+    "archive/v1/Governance_Is_All_You_Need.pdf": {
       "sha256": "8a0966c05fb40283eb725fd7cb9a195f59080da4ca8353f211ae76ba9f85a2e8",
       "bytes": 94206,
       "pages": 11
     },
-    "Governance_Is_All_You_Need.tex": {
-      "sha256": "7878faced1b817efa56219420b577af6eee3a29ad16b6cdb3bfda95a0302fcd3",
-      "bytes": 37356
-    },
-    "README.md": {
-      "sha256": "bc5be7c91f4a7d2c0061e0a1378273c04d3d588d9d51c19f9e005690134840ad",
-      "bytes": 3823
-    },
-    "REPRODUCIBILITY_MANIFEST.json": {
-      "sha256": "7cd72ddb47ba001a5bd14d961e1ce7639c5f6324b590de911e9754e66bf90840",
-      "bytes": 3299
-    },
     "references.bib": {
-      "sha256": "4526335a354668fea8eb70ad76851ad305b47bf0264f40af704cb21ac99a4d84",
-      "bytes": 3863
+      "sha256": "b92edb9243d1e59f2d178ee4217f43b1ae48d4405a29355490a38c15cc372f62",
+      "bytes": 4792
     },
     "reproduction/compression.json": {
       "sha256": "9e50e8b9126961edf08576969a888b6a7139ccc3d3a7adaff6a494dbcccfd793",
@@ -56,6 +65,14 @@
     "reproduction/compression.py": {
       "sha256": "96293bb201a1b36e8fd7ff39f5193a91b204b2b9b0f2ec62bbdf2e8de65400df",
       "bytes": 3155
+    },
+    "reproduction/estate.json": {
+      "sha256": "a8b393dd7b31a3cc39ea80e5d746f0f9f4aa069b0457901296f4a42df95edc2b",
+      "bytes": 600
+    },
+    "reproduction/estate.py": {
+      "sha256": "55481add3bf772c2942e67d2d09031194bc493ab7e034a6694b7dd1823a0cb45",
+      "bytes": 2581
     },
     "reproduction/git_trial.json": {
       "sha256": "a4f10f87798e35f87f5303c35e791baf5bf64a7dd9df067c810660409d292fb9",
@@ -91,5 +108,5 @@
     }
   },
   "license": "MIT",
-  "sealed_at_utc": "2027-01-01T21:50:15Z"
+  "sealed_at_utc": "2027-01-01T22:37:39Z"
 }

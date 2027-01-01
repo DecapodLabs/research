@@ -1,13 +1,13 @@
 {
   "study_id": "DL-RES-008",
   "schema_version": "1.0.0",
-  "version": "1.0.0-preprint-candidate",
+  "version": "2.0.0-preprint-candidate",
   "artifacts": {
     "canonical_pdf": {
       "path": "Governance_Is_All_You_Need.pdf",
-      "bytes": 94206,
-      "sha256": "8a0966c05fb40283eb725fd7cb9a195f59080da4ca8353f211ae76ba9f85a2e8",
-      "pages": 11
+      "bytes": 103105,
+      "sha256": "b41009c069594a49a18915a0a470a4869df04c2005a3f27e6aa2876e557d328b",
+      "pages": 13
     }
   },
   "environment": {
@@ -49,6 +49,14 @@
       "source_sha256": "c2f650aa3a8771ff40073a23d79fd0d1becab010cd5cdf3afc4a3f18914ec222",
       "result": "reproduction/observations.json",
       "result_sha256": "b4cfef4a47314afee72c89340b25d7a6c058f0c7fa44e34f73f8884444c82c59"
+    },
+    {
+      "command": "python3 -I -B reproduction/estate.py --check",
+      "kind": "exhaustive",
+      "claim": "Proposition 6: independent repository composition under tagged coordinatewise input and vector output",
+      "source_sha256": "55481add3bf772c2942e67d2d09031194bc493ab7e034a6694b7dd1823a0cb45",
+      "result": "reproduction/estate.json",
+      "result_sha256": "a8b393dd7b31a3cc39ea80e5d746f0f9f4aa069b0457901296f4a42df95edc2b"
     }
   ],
   "previous_work": {
@@ -62,7 +70,7 @@
     "memory_report": "3d395119a70fbc6f83109d0556bbc32a04fdd3c3",
     "offline_precursor": "40986cc7953ebb24e27ecb86133bb8f318f2555c"
   },
-  "scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records.",
-  "limits": "The bounds concern fixed-scope logical progress. Uniform pair weights do not estimate deployment frequencies. The offline controls used no live models. Private transcripts and missing worktrees cannot be recovered.",
+  "scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records. Edition 2 adds independent estate composition and a version-pinned implementation map.",
+  "limits": "The bounds concern fixed-scope logical progress. Uniform pair weights do not estimate deployment frequencies. The offline controls used no live models. Private transcripts and missing worktrees cannot be recovered. No new live host qualification or measured production estate behavior.",
   "new_live_model_trials": 0
 }
