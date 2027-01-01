@@ -80,4 +80,14 @@ jobs:
           tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/tectonic.tar.gz" tectonic
           export PATH="$RUNNER_TEMP:$PATH"
           tectonic --version
-          python3 -B scripts/check_builds.py
+          python3 -B scripts/check_builds.py --reference
+
+  portable-manuscripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce the same PDFs through the documented container command
+        run: bash scripts/rebuild_reference.sh

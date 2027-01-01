@@ -5,7 +5,7 @@ cd "$(git rev-parse --show-toplevel)"
 engine=${CONTAINER_ENGINE:-docker}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-git archive HEAD scripts registry templates studies | tar -x -C "$tmp"
+git archive HEAD scripts registry templates studies | (umask 022 && tar -x -C "$tmp")
 cd "$tmp"
 curl -qfsSL --proto '=https' --retry 3 -o tectonic.tar.gz \
   https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-gnu.tar.gz
