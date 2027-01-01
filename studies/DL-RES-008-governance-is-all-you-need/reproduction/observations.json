@@ -1,0 +1,54 @@
+{
+  "B2": {
+    "base": "9e40ec17f87a128f3475a39fed7bb91e10c42073",
+    "blockers": [
+      "AUTHORIZATION_WITHOUT_EXECUTION",
+      "MISSING_VALIDATION_RECEIPT",
+      "REQUIREMENT_NOT_PROVEN:invoice"
+    ],
+    "changed_head": true,
+    "dirty_paths": 0,
+    "elapsed_seconds": 240.39,
+    "head": "6d117f6313bb5e85505ed1f3430eed0c44f33f00",
+    "readiness": "not_proven",
+    "root_pass": false,
+    "root_unchanged": true,
+    "status": "timeout",
+    "worktree_pass": true
+  },
+  "B3": {
+    "base": "1aa22111723c3e8559061f15b4a5c66b8f652bdb",
+    "blockers": [
+      "AUTHORIZATION_WITHOUT_EXECUTION",
+      "MISSING_ACCEPTANCE_CRITERIA:no_claims_recorded",
+      "MISSING_VALIDATION_RECEIPT"
+    ],
+    "changed_head": false,
+    "dirty_paths": 12,
+    "elapsed_seconds": 244.93,
+    "head": "1aa22111723c3e8559061f15b4a5c66b8f652bdb",
+    "readiness": "not_proven",
+    "root_pass": false,
+    "root_unchanged": true,
+    "status": "timeout",
+    "worktree_pass": true
+  },
+  "input_digests": {
+    "decapod/matched_results.json": "bc6abba7d235b665ce0027731effb9ec4a368fa46a597f7787a03a76719573e7",
+    "decapod/omnigent_opencode2032_free_result.json": "51bee16d7e7a4f3af8e90ce97e252ad2a47ed574e0f12cdb8865115b871ea56d",
+    "memoria/cross_harness_complete.json": "4a8580efc5b16d01ee81fb8066117ce59ff41b86cd1dec70092274c4c8028417"
+  },
+  "separate_memory_trial": {
+    "correction_advanced": true,
+    "forward": true,
+    "native_memory": false,
+    "opencode_reader": {
+      "elapsed_s": 140.0,
+      "note": "opencode v2.2.5 (nvidia/nemotron-3-ultra-550b-a55b) timed out at 140s",
+      "status": "timeout"
+    },
+    "published": true,
+    "reverse": true
+  },
+  "source": "58cee336d65b66c55dccf2539a4fc6166d035efb"
+}
