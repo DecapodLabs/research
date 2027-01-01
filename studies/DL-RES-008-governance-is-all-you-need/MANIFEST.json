@@ -17,41 +17,41 @@
   "doi": null,
   "files": {
     "ABSTRACT.md": {
-      "sha256": "719d912e3dd6e106385ca78981c10ec09b7706a8d00da7e3a403dc7a7980ec9a",
-      "bytes": 1231
+      "sha256": "1bc1bb422139e45c83720c5d9d91942f23eb21382f63b1f40cd17b85a8b24b68",
+      "bytes": 2496
     },
     "AUTHOR_REVIEW_PACKAGE.md": {
-      "sha256": "a0c91ead065ff2d0903538f5413af621f92b462f09b816cb6e0c03d588127d96",
-      "bytes": 2037
+      "sha256": "1c9fd032007a15cec05552f61e5ae5d1537074b8b72391bb803eb56e662c0d76",
+      "bytes": 3778
     },
     "CITATION.cff": {
       "sha256": "0a2ad392906278682f73a3043572e0911107b63951f8e19ae1677b2c11697610",
       "bytes": 426
     },
     "Governance_Is_All_You_Need.pdf": {
-      "sha256": "7e6bfd1ed1e6c7d4667bb64df71b6d1e13ab71e5cf2baa72327f2f77255bae05",
-      "bytes": 102786,
-      "pages": 13
+      "sha256": "067dd63671f438cc62698873445f8ba2f354a3586c8d97f12124cc908f6e3fec",
+      "bytes": 162105,
+      "pages": 18
     },
     "Governance_Is_All_You_Need.tex": {
-      "sha256": "f62cea1cd1814833f65809fba2f0672842d92bd8ad87b5cff8ff96c858177c33",
-      "bytes": 44145
+      "sha256": "963f7887d34b1a4a614aede8d2861e5b9537adfdb4ad7d396172dbb2d73c8275",
+      "bytes": 73418
     },
     "IMPLEMENTATION.md": {
-      "sha256": "be4a05e1d7727eeb5d98fb8bfe8d9c4b976f67a39c0beef5fe3d0a3f39b481fa",
-      "bytes": 3325
+      "sha256": "53f459c3f209c8f6c279fbb75e68ab324326c8e3e6230fc098d059f1d6910fba",
+      "bytes": 7498
     },
     "README.md": {
-      "sha256": "8795fd0ed77b3d116bee7b92090d6bb9f26d9b5eb8b07c7030556558ac45f48e",
-      "bytes": 4296
+      "sha256": "26151b889383a3c637cfe069b13ecc21a07fa706947d7f08d503742b48fe69c4",
+      "bytes": 5707
     },
     "REPRODUCIBILITY_MANIFEST.json": {
-      "sha256": "a260d5730bdde126a4d9f94c6647d8c55a58c042c1271a5da3ba87cc70377cf2",
-      "bytes": 3903
+      "sha256": "e959a63ed5dc3a1ec51045f333b625aa5e8673fcf8c8f5f35461c388d4879d2a",
+      "bytes": 5944
     },
     "references.bib": {
-      "sha256": "b92edb9243d1e59f2d178ee4217f43b1ae48d4405a29355490a38c15cc372f62",
-      "bytes": 4792
+      "sha256": "7998e1a5db2f4ca3e032c734688979f5dfc000f35ee88a80c52fe3ef9f73a6f4",
+      "bytes": 8436
     },
     "reproduction/compression.json": {
       "sha256": "9e50e8b9126961edf08576969a888b6a7139ccc3d3a7adaff6a494dbcccfd793",
@@ -61,6 +61,14 @@
       "sha256": "96293bb201a1b36e8fd7ff39f5193a91b204b2b9b0f2ec62bbdf2e8de65400df",
       "bytes": 3155
     },
+    "reproduction/decapod_lifecycle.json": {
+      "sha256": "1374acc5d245534154968c521494d07c0d46a9322dbf3cd40fbbad5038fff7b6",
+      "bytes": 3889
+    },
+    "reproduction/decapod_lifecycle.py": {
+      "sha256": "21d7c8be147074f97d5544446fb222866aafd72ef6897abb5c0c26e82d768afe",
+      "bytes": 31166
+    },
     "reproduction/estate.json": {
       "sha256": "a8b393dd7b31a3cc39ea80e5d746f0f9f4aa069b0457901296f4a42df95edc2b",
       "bytes": 600
@@ -68,6 +76,14 @@
     "reproduction/estate.py": {
       "sha256": "55481add3bf772c2942e67d2d09031194bc493ab7e034a6694b7dd1823a0cb45",
       "bytes": 2581
+    },
+    "reproduction/formal_extensions.json": {
+      "sha256": "d91f394e9f6230705b8b7d3a8875a62116891a8419a5f1382e9efbde9788da6a",
+      "bytes": 16326
+    },
+    "reproduction/formal_extensions.py": {
+      "sha256": "ca0d274c80bc3e1ae09063383bf20ece8b25f578300c3b67bf0fb5efae2ea6c1",
+      "bytes": 36135
     },
     "reproduction/git_trial.json": {
       "sha256": "a4f10f87798e35f87f5303c35e791baf5bf64a7dd9df067c810660409d292fb9",
@@ -100,8 +116,16 @@
     "reproduction/observations.py": {
       "sha256": "c2f650aa3a8771ff40073a23d79fd0d1becab010cd5cdf3afc4a3f18914ec222",
       "bytes": 2867
+    },
+    "reproduction/scaling_model.json": {
+      "sha256": "9ae2bbeb7bf12fc368e01c0b5fc6aa7b8d6d924d187784d085f694399896acb9",
+      "bytes": 29682
+    },
+    "reproduction/scaling_model.py": {
+      "sha256": "ab932d1ec6fd215bdf452482a7cec59b3a3df0fdb8ded4df4eb450784a7e0c96",
+      "bytes": 10319
     }
   },
   "license": "MIT",
-  "sealed_at_utc": "2027-01-01T22:44:45Z"
+  "sealed_at_utc": "2027-01-01T23:30:25Z"
 }

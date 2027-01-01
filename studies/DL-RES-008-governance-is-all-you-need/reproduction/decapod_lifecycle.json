@@ -1,0 +1,76 @@
+{
+  "binaries_executed": {
+    "decapod_binary_sha256": "888be2cfb779b7c805ebd31ac4a631ca45a758052d2fdc3743b53837968af9f5",
+    "decapod_source_commit": "37922d9efc41cd1f3603e3dbf98f592536296122",
+    "decapod_source_tag": "v0.208.0",
+    "decapod_version": "decapod 0.208.0",
+    "execution_platform": "Darwin arm64",
+    "memoria_binary_sha256": "67a816a1fd28ecc96354f9180aa8611c0b8221c0f1182a440df4fcba03f7921b",
+    "memoria_source_commit": "e6bc90fbadafcacafa54599a332eaf07889bb4f3",
+    "memoria_source_tag": "v0.6.0",
+    "memoria_version": "0.6.0",
+    "note": "Executed directly against locally installed official released binaries in disposable Git repositories with zero network, zero cloud account, and zero LLM API calls."
+  },
+  "controls": {
+    "L1_signed_organization_overlay_across_repos": {
+      "authoritative_layers": [
+        "binary_embedded",
+        "organization_overlay",
+        "repository_project_override"
+      ],
+      "compliant_repo_verified": true,
+      "extend_only_error_code": "ORG_OVERLAY_EXTEND_ONLY_WEAKENING_REJECTED",
+      "extend_only_weakening_rejected": true,
+      "non_overridable_conflict_rejected": true,
+      "non_overridable_error_code": "ORG_OVERLAY_NON_OVERRIDABLE_CONFLICT",
+      "schema_version": "decapod.org-constitution-overlay.v1",
+      "signature_algorithm": "Ed25519",
+      "tampered_overlay_rejected": true
+    },
+    "L2_heterogeneous_clients_custody_and_delegation": {
+      "client_a_interface": "decapod CLI (executor-cli-a)",
+      "client_b_interface": "decapod rpc --stdin JSON-RPC (executor-rpc-b)",
+      "competing_claim_code": "TASK_LEASE_HELD",
+      "exclusive_lease_competing_claim_blocked": true,
+      "forged_session_error_code": "AGENT_IDENTITY_FORGED",
+      "forged_session_rejected": true,
+      "handoff_lease_generation_after": 2,
+      "handoff_lease_generation_before": 1,
+      "narrowed_child_delegation_recorded": true,
+      "protected_main_gate": "workspace_protection",
+      "protected_main_validate_rejected": true,
+      "rpc_client_readonly_recovery_without_a_session": true,
+      "rpc_receipt_digest_present": true,
+      "stale_writer_error_code": "LEASE_FENCING_MISMATCH",
+      "stale_writer_renew_fenced": true
+    },
+    "L3_host_mediated_witness_and_unmediated_detection": {
+      "after_mediated_write_unwitnessed_files": 0,
+      "after_mediated_write_witnessed_files": 1,
+      "after_raw_bypass_unwitnessed_files": 1,
+      "boundary_limit": "Qualified as observed_host_mediated: detects unwitnessed filesystem writes and denies governance readiness, without claiming OS-level prevention of an unconfined process writing to disk.",
+      "boundary_qualification": "observed_host_mediated",
+      "enforcement_profile": "host_mediated",
+      "mediated_write_cause": "ADMITTED",
+      "mediated_write_verdict": "allow",
+      "require_causal_witness": true
+    },
+    "L4_exact_candidate_validation_and_memoria_separation": {
+      "advisory_knowledge_grants_no_authority": true,
+      "config_effective_read_only": true,
+      "memoria_core_version": "0.6.0",
+      "memoria_cross_executor_recall_hits": 1,
+      "unproved_worktree_validate_rejected": true,
+      "validate_still_rejected_after_memoria_recall": true
+    }
+  },
+  "explicit_not_run": {
+    "live_llm_model_trials": "not_run (zero LLM API invocations; CLI and JSON-RPC clients executed deterministically)",
+    "multi_host_production_estate": "not_run",
+    "oci_confined_container_execution": "not_run (this control qualified observed_host_mediated rather than observed_oci_isolation)",
+    "remote_github_protected_branch_push": "not_run (requires independently configured external forge branch protection; local readiness denial does not block separate remote Git push credentials)"
+  },
+  "kind": "released_binary_executable_lifecycle_control",
+  "new_live_model_trials": 0,
+  "study": "DL-RES-008"
+}

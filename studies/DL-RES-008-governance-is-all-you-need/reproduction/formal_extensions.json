@@ -1,0 +1,665 @@
+{
+  "F1_rich_observation_refinement": {
+    "disjunctive_policy_A_or_B": {
+      "binary_verdict_minimal_states": 2,
+      "receipt_identity_minimal_states": 4
+    },
+    "extended_monitor": {
+      "binary_distinguishing_depth": 3,
+      "binary_verdict_minimal_states": 9,
+      "constructive_witnesses": {
+        "active_vs_revoked_authority_same_engineering_state": {
+          "obs_1_after": [
+            1,
+            "admitted",
+            [],
+            "settled",
+            "fresh"
+          ],
+          "obs_2_after": [
+            0,
+            "unauthorized",
+            [],
+            "settled",
+            "fresh"
+          ],
+          "shortest_distinguishing_suffix": [],
+          "state_1": [
+            3,
+            1,
+            0,
+            1
+          ],
+          "state_2": [
+            3,
+            1,
+            0,
+            0
+          ],
+          "suffix_length": 0
+        },
+        "collapsed_check_identity_binary": {
+          "obs_1_after": 0,
+          "obs_2_after": 1,
+          "shortest_distinguishing_suffix": [
+            "rec_A"
+          ],
+          "state_1": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "state_2": [
+            2,
+            1,
+            0,
+            1
+          ],
+          "suffix_length": 1
+        },
+        "collapsed_check_identity_rich": {
+          "obs_1_after": [
+            0,
+            "missing_checks",
+            [
+              "B"
+            ],
+            "settled",
+            "fresh"
+          ],
+          "obs_2_after": [
+            0,
+            "missing_checks",
+            [
+              "A"
+            ],
+            "settled",
+            "fresh"
+          ],
+          "shortest_distinguishing_suffix": [],
+          "state_1": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "state_2": [
+            2,
+            1,
+            0,
+            1
+          ],
+          "suffix_length": 0
+        },
+        "stale_scope_vs_fresh_binary": {
+          "obs_1_after": 1,
+          "obs_2_after": 0,
+          "shortest_distinguishing_suffix": [],
+          "state_1": [
+            3,
+            1,
+            0,
+            1
+          ],
+          "state_2": [
+            3,
+            0,
+            0,
+            1
+          ],
+          "suffix_length": 0
+        },
+        "unresolved_effect_vs_settled_binary": {
+          "obs_1_after": 1,
+          "obs_2_after": 0,
+          "shortest_distinguishing_suffix": [],
+          "state_1": [
+            3,
+            1,
+            0,
+            1
+          ],
+          "state_2": [
+            3,
+            1,
+            1,
+            1
+          ],
+          "suffix_length": 0
+        }
+      },
+      "rich_distinguishing_depth": 0,
+      "rich_observation_minimal_states": 32,
+      "total_states": 32
+    },
+    "poset_orders_checked_n1_to_4": 50,
+    "refinement_monotonicity_violations": 0
+  },
+  "F2_weighted_conservative_compression": {
+    "skewed_slow_check_A": {
+      "bell_partition_oracle_agreed": true,
+      "frontier": [
+        {
+          "example_certificates": [
+            0
+          ],
+          "messages": 1,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 8,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 49
+        },
+        {
+          "example_certificates": [
+            0,
+            3
+          ],
+          "messages": 2,
+          "optimal_codebooks": 2,
+          "weighted_admitted": 24,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 33
+        },
+        {
+          "example_certificates": [
+            0,
+            3,
+            5
+          ],
+          "messages": 3,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 37,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 20
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "messages": 4,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 48,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 9
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            3,
+            5,
+            7
+          ],
+          "messages": 5,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 52,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 5
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7
+          ],
+          "messages": 6,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 55,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 2
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "messages": 7,
+          "optimal_codebooks": 2,
+          "weighted_admitted": 56,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 1
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "messages": 8,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 57,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 0
+        }
+      ],
+      "monotone_nondecreasing": true,
+      "n": 3,
+      "optimal_one_bit_certificates": [
+        0,
+        3
+      ],
+      "optimal_one_bit_score": 24,
+      "total_eligible_weight": 57,
+      "verdict_one_bit_score": 15,
+      "verdict_suboptimal_at_one_bit": true
+    },
+    "two_phase_AB_then_C": {
+      "bell_partition_oracle_agreed": true,
+      "frontier": [
+        {
+          "example_certificates": [
+            0
+          ],
+          "messages": 1,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 8,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 43
+        },
+        {
+          "example_certificates": [
+            0,
+            3
+          ],
+          "messages": 2,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 38,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 13
+        },
+        {
+          "example_certificates": [
+            0,
+            3,
+            7
+          ],
+          "messages": 3,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 42,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 9
+        },
+        {
+          "example_certificates": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "messages": 4,
+          "optimal_codebooks": 3,
+          "weighted_admitted": 45,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 6
+        },
+        {
+          "example_certificates": [
+            0,
+            3,
+            5,
+            6,
+            7
+          ],
+          "messages": 5,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 48,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 3
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7
+          ],
+          "messages": 6,
+          "optimal_codebooks": 3,
+          "weighted_admitted": 49,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 2
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "messages": 7,
+          "optimal_codebooks": 3,
+          "weighted_admitted": 50,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 1
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "messages": 8,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 51,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 0
+        }
+      ],
+      "monotone_nondecreasing": true,
+      "n": 3,
+      "optimal_one_bit_certificates": [
+        0,
+        3
+      ],
+      "optimal_one_bit_score": 38,
+      "total_eligible_weight": 51,
+      "verdict_one_bit_score": 15,
+      "verdict_suboptimal_at_one_bit": true
+    },
+    "uniform": {
+      "bell_partition_oracle_agreed": true,
+      "frontier": [
+        {
+          "example_certificates": [
+            0
+          ],
+          "messages": 1,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 8,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 19
+        },
+        {
+          "example_certificates": [
+            0,
+            7
+          ],
+          "messages": 2,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 15,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 12
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            7
+          ],
+          "messages": 3,
+          "optimal_codebooks": 6,
+          "weighted_admitted": 18,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 9
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            6,
+            7
+          ],
+          "messages": 4,
+          "optimal_codebooks": 6,
+          "weighted_admitted": 21,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 6
+        },
+        {
+          "example_certificates": [
+            0,
+            3,
+            5,
+            6,
+            7
+          ],
+          "messages": 5,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 24,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 3
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            7
+          ],
+          "messages": 6,
+          "optimal_codebooks": 3,
+          "weighted_admitted": 25,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 2
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "messages": 7,
+          "optimal_codebooks": 3,
+          "weighted_admitted": 26,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 1
+        },
+        {
+          "example_certificates": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "messages": 8,
+          "optimal_codebooks": 1,
+          "weighted_admitted": 27,
+          "weighted_false_admissions": 0,
+          "weighted_false_refusals": 0
+        }
+      ],
+      "monotone_nondecreasing": true,
+      "n": 3,
+      "optimal_one_bit_certificates": [
+        0,
+        7
+      ],
+      "optimal_one_bit_score": 15,
+      "total_eligible_weight": 27,
+      "verdict_one_bit_score": 15,
+      "verdict_suboptimal_at_one_bit": false
+    }
+  },
+  "F3_coupled_enterprise_governance": {
+    "disconnected_factorization": {
+      "component1_minimal": 6,
+      "component2_minimal": 3,
+      "exact_product_holds": true,
+      "joint_minimal": 18,
+      "noninterference_violations": 0
+    },
+    "hyperedge_3_repo_joint_obligation": {
+      "exact_global_minimal": 27,
+      "full_state_space": 27,
+      "naive_local_product": 8
+    },
+    "minimal_local_quotient_counterexample": {
+      "distinguishing_continuation": [
+        "r2_pass"
+      ],
+      "distinguishing_depth": 1,
+      "exact_coupled_minimal": 6,
+      "locally_equivalent_pair": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "naive_product_fails_congruence": true,
+      "naive_product_states": 4,
+      "repo1_local_minimal": 2,
+      "repo2_local_minimal": 2
+    },
+    "star_shared_policy_3_repos": {
+      "boundary_product_upper_bound": 128,
+      "boundary_states": 2,
+      "exact_minimal_states": 120,
+      "local_states_per_repo": 4,
+      "upper_bound_holds": true
+    }
+  },
+  "F4_policy_and_revocation": {
+    "conjunctive_algebra": {
+      "pair_checks": 256,
+      "policies_tested": 16,
+      "triple_checks": 4096,
+      "violations": 0
+    },
+    "linearized_epoch_revocation": {
+      "mediated_stale_admissions": 0,
+      "mediated_stale_attempts": 81,
+      "mediated_valid_admissions": 9,
+      "states_checked": 90,
+      "unmediated_bypass_stale_admissions": 81
+    },
+    "multilayer_override_model": {
+      "extend_only_weakening_rejected": "ORG_OVERLAY_EXTEND_ONLY_WEAKENING_REJECTED",
+      "incomparable_repo_policies_under_same_org": true,
+      "layer4_advisory_noninterference": true,
+      "non_overridable_relaxation_rejected": "ORG_OVERLAY_NON_OVERRIDABLE_CONFLICT",
+      "repo_b2_allowed": [
+        0,
+        1
+      ],
+      "repo_c_allowed": [
+        0,
+        3
+      ]
+    }
+  },
+  "F5_evidence_invalidation_and_joint_scope": {
+    "dependency_sensitive_invalidation": {
+      "complete_graph_false_reuses": 0,
+      "complete_graph_safely_reused": 120,
+      "incomplete_graph_false_reuses": 16,
+      "input_artifacts": 6,
+      "missing_dependency_counterexample": {
+        "changed_inputs": [
+          "groups.py"
+        ],
+        "delta_mask": 1,
+        "obligation": "phi_invoice",
+        "omitted_dependency": "groups.py"
+      },
+      "mutation_masks_tested": 64,
+      "obligations": 5,
+      "total_obligation_evaluations": 320
+    },
+    "joint_scope_applicability": {
+      "m_3": {
+        "closed_form_match": 6,
+        "contexts": 3,
+        "empty_joint_intersection": 174,
+        "jointly_applicable_triples": 169,
+        "jointly_applicable_unauthorized_rejected": 169,
+        "minimal_witness_masks": [
+          3,
+          5,
+          6
+        ],
+        "ordered_nonempty_triples": 343,
+        "pairwise_compatible_yet_empty_joint": 6
+      },
+      "m_4": {
+        "closed_form_match": 132,
+        "contexts": 4,
+        "empty_joint_intersection": 1680,
+        "jointly_applicable_triples": 1695,
+        "jointly_applicable_unauthorized_rejected": 1695,
+        "minimal_witness_masks": [
+          3,
+          5,
+          6
+        ],
+        "ordered_nonempty_triples": 3375,
+        "pairwise_compatible_yet_empty_joint": 132
+      }
+    }
+  },
+  "F6_partition_indistinguishability": {
+    "local_view_events": [
+      "R:issue_grant(g1)",
+      "NET:partition(L, R)",
+      "L:request_shared_accept(g1)"
+    ],
+    "local_views_identical_during_partition": true,
+    "policies": {
+      "admit_immediately_during_partition": {
+        "decision_in_E1_active": "admit",
+        "decision_in_E2_revoked": "admit",
+        "immediate_shared_availability_during_partition": true,
+        "local_provisional_work_available": true,
+        "post_heal_reconciled": {
+          "E1": "admit",
+          "E2": "refuse"
+        },
+        "revocation_safety_preserved": false
+      },
+      "defer_shared_allow_local_provisional": {
+        "decision_in_E1_active": "defer",
+        "decision_in_E2_revoked": "defer",
+        "immediate_shared_availability_during_partition": false,
+        "local_provisional_work_available": true,
+        "post_heal_reconciled": {
+          "E1": "admit",
+          "E2": "refuse"
+        },
+        "revocation_safety_preserved": true
+      }
+    }
+  },
+  "kind": "independent_formal_oracles_and_counterexamples",
+  "scope": "Finite transition systems, weighted codebooks, coupled hypergraphs, policy/revocation models, dependency invalidation, joint-scope triples, and partition indistinguishability. Reference models only; not production measurements.",
+  "study": "DL-RES-008"
+}
