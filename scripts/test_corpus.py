@@ -147,6 +147,107 @@ class TestResearchCorpusEngine(unittest.TestCase):
             self.assertIn("peer_reviewed must stay false", joined)
             self.assertIn("%PDF-", joined)
 
+    def test_active_hygiene_private_slugs_paths_and_manifest_completeness(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            repo = self._make_minimal_repo(pathlib.Path(td))
+            sdir = scaffold_study(
+                repo,
+                "DL-RES-097",
+                "hygiene-completeness",
+                "formal_study",
+                "Hygiene Completeness Fixture",
+                "https://github.com/DecapodLabs/research",
+                "2027-01-01",
+            )
+            pdf = sdir / "sample.pdf"
+            pdf.write_bytes(b"%PDF-1.7\n% minimal fixture\n%%EOF\n")
+            pdf_sha = hashlib.sha256(pdf.read_bytes()).hexdigest()
+            (sdir / "IMPLEMENTATION.md").write_text(
+                "# Implementation\n\nClean public implementation notes.\n",
+                encoding="utf-8",
+            )
+            (sdir / "reproduction").mkdir()
+            (sdir / "reproduction" / "probe.py").write_text(
+                "def run():\n    return 1\n",
+                encoding="utf-8",
+            )
+            # LaTeX may contain em-dashes; non-LaTeX study files may not.
+            (sdir / "manuscript.tex").write_text(
+                "\\documentclass{article}\n\\begin{document}\nFormal note\u2014allowed in TeX.\n\\end{document}\n",
+                encoding="utf-8",
+            )
+            reg = {
+                "schema_version": "1.0.0",
+                "repository": "https://github.com/DecapodLabs/research",
+                "updated_at_utc": "2027-01-01T00:00:00Z",
+                "studies": [
+                    {
+                        "study_id": "DL-RES-097",
+                        "slug": "hygiene-completeness",
+                        "kind": "formal_study",
+                        "title": "Hygiene Completeness Fixture",
+                        "authors": ["Alex H. Raber"],
+                        "affiliation": "Decapod Labs",
+                        "version": "1.0.0",
+                        "status": "ready_for_author_review",
+                        "peer_reviewed": False,
+                        "date": "2027-01-01",
+                        "abstract": "Fixture testing active-file hygiene and manifest completeness.",
+                        "corpus_path": "studies/DL-RES-097-hygiene-completeness/",
+                        "source_repository": "https://github.com/DecapodLabs/research",
+                        "alphaxiv_url": None,
+                        "doi": None,
+                        "license": "MIT",
+                        "artifacts": {
+                            "pdf_path": "studies/DL-RES-097-hygiene-completeness/sample.pdf",
+                            "pdf_sha256": pdf_sha,
+                            "tex_path": "studies/DL-RES-097-hygiene-completeness/manuscript.tex",
+                            "bib_path": "studies/DL-RES-097-hygiene-completeness/references.bib",
+                            "manifest_path": "studies/DL-RES-097-hygiene-completeness/MANIFEST.json",
+                            "citation_cff_path": "studies/DL-RES-097-hygiene-completeness/CITATION.cff",
+                            "author_review_path": "studies/DL-RES-097-hygiene-completeness/AUTHOR_REVIEW_PACKAGE.md",
+                        },
+                    }
+                ],
+            }
+            (repo / "registry" / "publications.json").write_text(
+                json.dumps(reg, indent=2), encoding="utf-8"
+            )
+            seal_study_manifest(sdir, compile_tex=False)
+            ok, errors, _ = validate_corpus(repo)
+            self.assertTrue(ok, f"expected clean sealed study to pass, got {errors}")
+
+            # 1. Unsealed extra file in a sealed study directory must fail closed.
+            (sdir / "UNSEALED_NOTE.md").write_text("Unsealed file.\n", encoding="utf-8")
+            ok_unsealed, errs_unsealed, _ = validate_corpus(repo)
+            self.assertFalse(ok_unsealed)
+            self.assertIn("unsealed file missing from MANIFEST.json: UNSEALED_NOTE.md", "\n".join(errs_unsealed))
+            (sdir / "UNSEALED_NOTE.md").unlink()
+
+            # 2. Private repository slug in IMPLEMENTATION.md must fail closed.
+            (sdir / "IMPLEMENTATION.md").write_text(
+                "# Implementation\n\nSee DecapodLabs/propodus#1274.\n",
+                encoding="utf-8",
+            )
+            seal_study_manifest(sdir, compile_tex=False)
+            ok_priv, errs_priv, _ = validate_corpus(repo)
+            self.assertFalse(ok_priv)
+            self.assertIn("private_repository_reference", "\n".join(errs_priv))
+
+            # 3. Workstation path leak in reproduction/*.py and em-dash in README.md must fail closed.
+            (sdir / "IMPLEMENTATION.md").write_text("# Implementation\n\nClean.\n", encoding="utf-8")
+            (sdir / "reproduction" / "probe.py").write_text(
+                'PATH = "/Users/alice/src/research"\n',
+                encoding="utf-8",
+            )
+            (sdir / "README.md").write_text("# Title \u2014 bad em-dash\n", encoding="utf-8")
+            seal_study_manifest(sdir, compile_tex=False)
+            ok_leak, errs_leak, _ = validate_corpus(repo)
+            self.assertFalse(ok_leak)
+            joined = "\n".join(errs_leak)
+            self.assertIn("workstation_path_leak", joined)
+            self.assertIn("forbidden U+2014 em-dash", joined)
+
     def test_live_repository_corpus_if_populated(self) -> None:
         if (ROOT / "registry" / "publications.json").is_file():
             ok, errors, _ = validate_corpus(ROOT)
