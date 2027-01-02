@@ -48,6 +48,15 @@ FORBIDDEN_PUBLIC_PATTERNS = [
 ]
 
 
+# Frozen historical nested archives retained verbatim to preserve sealed archive SHA-256s;
+# any NEW recursive archive/<ver>/archive/ directory is rejected fail-closed.
+LEGACY_NESTED_ARCHIVE_DIRS = frozenset({
+    "studies/DL-RES-007-context-preserving-composition/archive/v0.2/archive",
+    "studies/DL-RES-007-context-preserving-composition/archive/v0.3/archive",
+    "studies/DL-RES-007-context-preserving-composition/archive/v0.3/archive/v0.2/archive",
+})
+
+
 def sha256_file(path: pathlib.Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -223,8 +232,40 @@ def validate_corpus(root: pathlib.Path = ROOT) -> tuple[bool, list[str], dict]:
 
         for arch in study.get("archival_predecessors") or []:
             ap = arch.get("archive_path")
-            if ap and not (root / ap).exists():
-                errors.append(f"{sid}: missing archival predecessor path {ap}")
+            if not ap:
+                continue
+            arch_file = root / ap
+            try:
+                resolved = arch_file.resolve()
+                in_root = root.resolve() in resolved.parents
+            except OSError:
+                in_root = False
+            if not in_root or arch_file.is_symlink() or not arch_file.is_file():
+                errors.append(
+                    f"{sid}: archival predecessor path must be a regular file inside corpus: {ap}"
+                )
+                continue
+            if arch_file.suffix.lower() == ".pdf":
+                if arch_file.stat().st_size == 0 or arch_file.read_bytes()[:5] != b"%PDF-":
+                    errors.append(f"{sid}: archival predecessor PDF invalid or missing %PDF- header: {ap}")
+                    continue
+            expected_arch_sha = arch.get("pdf_sha256")
+            if expected_arch_sha is not None:
+                actual_arch_sha = sha256_file(arch_file)
+                if actual_arch_sha != expected_arch_sha:
+                    errors.append(
+                        f"{sid}: archival predecessor sha256 mismatch for {ap}: expected {expected_arch_sha}, got {actual_arch_sha}"
+                    )
+
+        archive_dir = root / cpath / "archive"
+        if archive_dir.is_dir():
+            for nested in sorted(archive_dir.rglob("archive")):
+                if nested.is_dir():
+                    rel_nested = nested.relative_to(root).as_posix()
+                    if rel_nested not in LEGACY_NESTED_ARCHIVE_DIRS:
+                        errors.append(
+                            f"{sid}: forbidden recursive archive nesting detected at {rel_nested}"
+                        )
 
     summary = {
         "scope": "decapodlabs_research_corpus",
