@@ -1,39 +1,75 @@
-# Finite reference experiment
+# Reproduction Guide (DL-RES-007 v0.5)
 
-Run in the study directory:
+This directory strictly separates two evidence tiers:
+
+1. **Bounded synthetic Python reference models (v0.1-v0.4):** Standard-library scripts that verify the formal specifications independently of any production database. These are NOT production Memoria results.
+2. **Native Memoria baseline, qualification, and release benchmarks (v0.5):** Compiled Rust artifacts executed against pinned commits of `https://github.com/DecapodLabs/memoria`, real Git repositories, compiled `memoria` CLI binaries, and native stdio MCP sessions.
+
+---
+
+## Tier 1: Synthetic Python Reference Models (v0.1-v0.4)
+
+Run in the study directory using Python 3.10+ (standard library only):
 
 ```sh
 python3 reproduction/model.py | diff -u reproduction/results.json -
-```
-
-Python standard library only. No services, agents, external data, or network. The deterministic experiment uses two contexts, all nine pairs of nonempty scope masks, and five events from three writers. It enumerates all 120 delivery permutations and checks 600 prefixes, including repeat delivery, dependency closure and withdrawal behavior. Six final equivocation permutations are also tested; a separate fixture isolates a transitive scope error. The baseline is a deliberately lossy projection, not a reproduction of an existing product. The oracle independently evaluates context membership but shares the reference lifecycle materializer.
-
-The observations are not measurements of Memoria or of other published graph CRDTs. Production and comparative qualification remain planned. No random seeds are needed for this finite exhaustive model.
-
-
-## Enhanced reference and Git transport (v0.2)
-
-```sh
 python3 reproduction/qualification.py | diff -u reproduction/qualification-results.json -
-```
-
-The second executable requires Python 3.10+ and a Git CLI supporting SHA-1 repositories. It creates isolated disposable local repositories, writes ordinary Git objects and disjoint custom writer refs, concurrently pushes to a local bare origin, replays an identical transaction, attempts a stale local ref CAS, and reconstructs views in all six fresh-reader fetch orders. No remote hosted service, real agent or Memoria binary is used. It measures logical correctness, not latency.
-
-Git version is part of the output; on different Git versions compare the invariant counts and logical digests, not byte equality of that version string. Seed 7007 determines the randomized history and order schedule. The exhaustive atomic-envelope oracle enumerates legal orders independently of the primary materializer, but shares structural validation and the input domain. The full scope and identity witness is checked rather than a count alone.
-
-## Indexed frontier reference (v0.3)
-
-```sh
 python3 reproduction/frontier.py | diff -u reproduction/frontier-results.json -
-```
-
-Python 3.10+; seed 70073. A transient indexed rebuild and independent bounded enumeration oracle compare exact admitted, live, scope and witness sets. This is not a persistent incremental index. Chain readiness/wakeup/edge counts exclude structural validation and index construction; factor counts are identity slots and represented tuples, not bytes. Explicit tuple equality is checked at small sizes only. No timings or Memoria execution.
-
-## Proof portfolio and prefix controls (v0.4)
-
-```sh
 python3 reproduction/proof-portfolio.py | diff -u reproduction/proof-portfolio-results.json -
 python3 reproduction/write-trace.py | diff -u reproduction/write-trace-results.json -
 ```
 
-Python 3.10+ standard library; deterministic finite portfolio and three-world disagreement fixtures plus a bounded synthetic stage/read trace scorer. The portfolio model preserves declared clause correlation; the scorer receives synthetic trusted observations and does not execute native Git, Memoria or actual durable I/O. Neither is a complete general oracle; no production performance or correctness claim.
+Notes on synthetic reference scripts:
+- `model.py` (v0.1): two contexts, 9 nonempty scope mask pairs, 120 delivery permutations, 600 prefixes, 6 equivocation orders, 1 transitive-scope fixture.
+- `qualification.py` (v0.2): seed 7007, 225 scope pairs, 3,375 triples, 24 transaction schedules, 96 oracle prefixes, 2,048 seeded schedules, and a synthetic 3-writer local Git prototype (note `git_version` varies by host; compare invariant counts and logical digests).
+- `frontier.py` (v0.3): seed 70073, 3,936 independently checked prefixes, 6 negative structural fixtures, 1 envelope-cycle fixture, and operation/slot counts (not wall-clock timings or serialized bytes).
+- `proof-portfolio.py` and `write-trace.py` (v0.4): 19,440 synthetic two-role portfolio states, 64 positive/contrary three-world mask pairs, 20 valid interleavings, 10 same-terminal-state mutation kills, and 1 stale conditional control.
+
+---
+
+## Tier 2: Native Memoria Baseline, Qualification, and Benchmarks (v0.5)
+
+### Frozen Unmodified Baseline (`#340`)
+
+Recorded in `reproduction/native-baseline-results.json`:
+- Repository: `https://github.com/DecapodLabs/memoria`
+- Commit: `f74255f854c82d2aaf50688d4da945f6b75daab4` (`v0.6.1`)
+- Release binary SHA-256 (`macos-aarch64`, `rustc 1.100.1`): `36cdfbfbff2475efbaf9b550e6312ef45c01209cecec7e31bb1445b1cc21515c`
+
+```sh
+git clone https://github.com/DecapodLabs/memoria.git
+cd memoria
+git checkout f74255f854c82d2aaf50688d4da945f6b75daab4
+cargo build --release --locked --bin memoria
+shasum -a 256 target/release/memoria
+```
+
+### Validated Native Candidate (`#339`, `#341-#351`, `#354`, `#355`)
+
+Recorded in `reproduction/native-qualification-results.json` and `reproduction/native-benchmark-results.json`:
+- Repository: `https://github.com/DecapodLabs/memoria`
+- Accepted base commit: `435176d30847ce8cb2a813a3d87c435e464ad626` (`v0.6.2`)
+- Validated candidate commit: `e42549f51475571ae35ffbf94e8a5e080ff9f557` (branch `agent/agy-mem339/code_01mb9r8tnw3nwpzg-dl-res-007-program`)
+- Release binary SHA-256 (`macos-aarch64`, `rustc 1.100.1`): `a3787a7abe95edf3b455a920424ffd280eab83d0e66e33c04e04196b75d00a5a`
+- Container-isolated governance validation: Decapod `0.208.0`, `decapod validate` (`scope: publication_readiness`, `status: ok`, all four required proof commands passed)
+
+```sh
+git fetch origin agent/agy-mem339/code_01mb9r8tnw3nwpzg-dl-res-007-program
+git checkout e42549f51475571ae35ffbf94e8a5e080ff9f557
+cargo build --release --locked --bin memoria
+shasum -a 256 target/release/memoria
+
+# Embedded project Git store isolation (#354):
+cargo test --locked -p memoria-core --test embedded_git_store_354
+
+# Native qualification suite (combinatorial, atomic/lifecycle, #348/#316/#311, prefix-trace oracle, CLI/Embedded/MCP handoff):
+cargo test --locked --test dl_res_007_qualification
+
+# Opt-in release-mode exhaustive 19,440-state dual-evaluator & Git/chain/factorization benchmark exporter (#346):
+cargo test --release --locked --test dl_res_007_qualification \
+  dl_res_007_export_native_qualification_and_benchmarks_346 -- --ignored --exact --nocapture
+```
+
+Notes on native evidence boundaries:
+- On macOS, set `MEMORIA_GIT_BIN` to a direct Git binary (bypassing the Apple `xcrun` shim) to reproduce the direct-Git cohort timings; hardware, OS, Git version, and load affect wall-clock numbers, while exact invariant counts, mismatch counts (`0`), mutation kills (`10/10`), and serialized byte counts are deterministic.
+- External prior-art engines (`SU-Set`, `Quit Store`, annotated RDF stores) are NOT executed in this bundle; comparisons in the manuscript remain theoretical.

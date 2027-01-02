@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 title: "Context-Preserving Composition in Replicated Knowledge Graphs: Epistemic Integrity Beyond Convergence"
-type: article
+message: "Working draft with synthetic reference models and native Memoria baseline, qualification, and release benchmark artifacts; not peer-reviewed."
+type: software
 authors:
-  - family-names: Raber
-    given-names: Alex H.
-    affiliation: Decapod Labs
+  - given-names: "Alex H."
+    family-names: "Raber"
     email: "ahr@decapodlabs.ai"
-date-released: 2027-01-01
-version: 0.4.0-draft
+    affiliation: "Decapod Labs"
+version: "0.5.0-draft"
+date-released: "2027-01-01"
+license: "MIT"
 repository-code: "https://github.com/DecapodLabs/research"
-url: "https://github.com/DecapodLabs/research"
-license: MIT

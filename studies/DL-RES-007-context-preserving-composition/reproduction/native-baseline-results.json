@@ -1,0 +1,138 @@
+{
+  "baseline_binary_sha256": "36cdfbfbff2475efbaf9b550e6312ef45c01209cecec7e31bb1445b1cc21515c",
+  "baseline_commit_sha": "f74255f854c82d2aaf50688d4da945f6b75daab4",
+  "baseline_mcp_tools": [
+    "memoria_recall",
+    "memoria_provenance",
+    "memoria_evidence_v2",
+    "memoria_verify_provenance",
+    "memoria_context_pack",
+    "memoria_status",
+    "memoria_scan_injection",
+    "memoria_continuity",
+    "memoria_ibc_inbox",
+    "memoria_ibc_thread",
+    "memoria_ibc_cursor_get",
+    "memoria_review_dependencies",
+    "memoria_lifecycle_preview",
+    "memoria_citation_corrections",
+    "memoria_decision_chain",
+    "memoria_shared_origins",
+    "memoria_remember",
+    "memoria_revise",
+    "memoria_withdraw",
+    "memoria_ibc_send",
+    "memoria_ibc_reply",
+    "memoria_ibc_ack",
+    "memoria_ibc_cursor_set"
+  ],
+  "baseline_version": {
+    "crate_name": "memoria-ai",
+    "decapod_required_for_core": false,
+    "env_store_var": "MEMORIA_STORE",
+    "global_flags": [
+      "--store <PATH>",
+      "--repo <PATH>",
+      "--version",
+      "--help"
+    ],
+    "name": "memoria",
+    "schema_version": 2,
+    "storage_formats": [
+      "v2_flat",
+      "memoria.scale.v1"
+    ],
+    "version": "0.6.1"
+  },
+  "controls": {
+    "bug_317_known_at_hindsight_leak": {
+      "as_of_known_2023_hits": 1,
+      "classification": "reproduced_live_defect",
+      "note": "Unmodified remember omits bitemporal.known_at and bitemporal_recall treats None as known at all earlier as_of_known times."
+    },
+    "common_context_disjoint_pA_qB": {
+      "bitemporal_env_a_returned_q_without_scope": 1,
+      "classification": "not_expressible_and_flat_leak",
+      "evidence_v2_hits": 1,
+      "main_mutated_by_memory_write": true,
+      "note": "Unmodified remember does not encode exact joint context worlds; bitemporal-recall defaults unscoped notes to Global so env_A query returns q_B.",
+      "raw_recall_hits": 1
+    },
+    "common_context_positive_pA_qA": {
+      "classification": "raw_hits_only_no_witness_conjunction",
+      "note": "Raw lexical recall returns candidate notes without verifying shared context worlds or emitting a common-context witness.",
+      "raw_recall_hits": 3
+    },
+    "correlated_context_marginalization": {
+      "classification": "reproduced_false_positive_and_not_expressible",
+      "note": "ApplicabilityScope binds one axis per entry with disjunctive matching; encoding marginals matches forbidden off-diagonal (dev, v2).",
+      "off_diagonal_dev_v2_hits": 1
+    },
+    "correlated_proof_portfolio_355": {
+      "baseline_counterfactual_status": "supported",
+      "classification": "reproduced_marginal_false_support",
+      "excluded_nodes": [
+        1,
+        4
+      ],
+      "note": "Without correlated OR-of-AND clauses, role-marginal representation reports supported when {a,d} withdrawn because {c} and {b} survive in separate role bags (inventing off-diagonal (c,b))."
+    },
+    "embedded_project_git_isolation_354": {
+      "classification": "reproduced_disturbs_main",
+      "fetch_head_intact_local_only": true,
+      "main_after": "cf5364fda80bd358db7dc92bfb1528418aad6001",
+      "main_before": "0e1b537b40ab75725231e62f1ee69b04de9fb0fe",
+      "main_changed": true,
+      "note": "Unmodified remember+sync advances refs/heads/main and modifies project checkout; no embedded owned-ref-namespace store API exists."
+    },
+    "native_mcp_composition_surface": {
+      "baseline_tool_count": 23,
+      "classification": "not_expressible",
+      "has_compose_tools": false,
+      "note": "Baseline MCP exposes 23 tools; none express exact correlated joint contexts, atomic multi-record envelopes, correlated proof portfolios, stage-bound receipts, or session read floors."
+    },
+    "semantic_write_241b_utf8_348": {
+      "classification": "partial_chunked_via_232b_and_aux",
+      "durability_state": "local",
+      "input_chars": 121,
+      "input_utf8_bytes": 241,
+      "node_ids_created": [
+        1,
+        2
+      ],
+      "note": "Unmodified remember splits at 232B via derived_from chunk nodes + aux long_body; lacks typed semantic qualifiers, atomic envelope membership, or stage-bound receipt."
+    }
+  },
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "hardware": {
+    "arch": "arm64",
+    "cores": 10,
+    "cpu": "Apple M1 Max",
+    "os": "Darwin 27.0.0"
+  },
+  "latency_baseline": {
+    "bytes_per_op_unpacked_git": 1596.1,
+    "cold_remember_sync_false_ms": 771.225,
+    "direct_git_warm_remember_sync_false_n": 25,
+    "direct_git_warm_remember_sync_false_p50_ms": 334.252,
+    "direct_git_warm_remember_sync_false_p95_ms": 394.535,
+    "git_dir_bytes_after_51_notes": 81400,
+    "sync_51_pending_branches_ms": 51243.255,
+    "warm_recall_n": 20,
+    "warm_recall_p50_ms": 1171.187,
+    "warm_recall_p95_ms": 1836.932,
+    "warm_remember_sync_false_n": 50,
+    "warm_remember_sync_false_p50_ms": 1256.575,
+    "warm_remember_sync_false_p95_ms": 1848.908,
+    "warm_remember_sync_false_p99_ms": 2341.791
+  },
+  "reproduction_commands": [
+    "git checkout f74255f854c82d2aaf50688d4da945f6b75daab4",
+    "cargo build --release --locked --bin memoria",
+    "shasum -a 256 target/release/memoria"
+  ],
+  "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+  "schema_version": "dl-res-007.native-baseline.v1",
+  "scope": "unmodified native Memoria v0.6.1 release binary at f74255f854c82d2aaf50688d4da945f6b75daab4 (not synthetic Python)",
+  "source_repository": "https://github.com/DecapodLabs/memoria"
+}
