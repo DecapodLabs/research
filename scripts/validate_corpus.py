@@ -33,12 +33,18 @@ ALLOWED_KINDS = {
     "protocol",
 }
 
-# Public-corpus hygiene guardrails: secret tokens and placeholder publication identifiers.
+# Public-corpus hygiene guardrails: secret tokens, private repositories,
+# local workstation paths, and placeholder publication identifiers.
 FORBIDDEN_PUBLIC_PATTERNS = [
     (re.compile(r"\b(?:ghp_|gho_|rk_live_|sk_live_|sb_secret_)[A-Za-z0-9_]+\b"), "secret_token_leak"),
     (re.compile(r"\b10\.1234/|\b10\.0000/|TBD_DOI|PLACEHOLDER_DOI", re.I), "placeholder_doi"),
     (re.compile(r"alphaxiv\.org/abs/(?:0000|XXXX|placeholder|tbd)", re.I), "placeholder_alphaxiv_url"),
     (re.compile(r"PRIVATE_INTERNAL_ONLY|DO_NOT_PUBLISH_PUBLICLY"), "internal_only_marker"),
+    (re.compile(r"\bpropodus\b", re.I), "private_repository_reference"),
+    (
+        re.compile(r"(?:/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|/private/var/folders/)"),
+        "workstation_path_leak",
+    ),
 ]
 
 
@@ -61,14 +67,19 @@ def check_text_hygiene(label: str, text: str, errors: list[str], allow_em_dash: 
 def check_active_sources(root: pathlib.Path, errors: list[str]) -> None:
     from scripts.verify_reproduction import digests
 
-    for path in (root / "studies").rglob("*"):
-        if not path.is_file() or "archive" in path.relative_to(root / "studies").parts:
+    for path in sorted((root / "studies").rglob("*")):
+        rel_parts = path.relative_to(root / "studies").parts
+        if not path.is_file() or "archive" in rel_parts or "__pycache__" in rel_parts:
             continue
         if path.name.upper().startswith("AI_DISCLOSURE"):
             errors.append(f"Unexpected disclosure file: {path}")
-        if path.suffix.lower() not in {".json", ".cff", ".md", ".bib", ".tex", ".txt"}:
+        if path.suffix.lower() not in {".json", ".cff", ".md", ".bib", ".tex", ".txt", ".py"}:
             continue
         text = path.read_text(encoding="utf-8")
+        rel_label = path.relative_to(root).as_posix()
+        check_text_hygiene(rel_label, text, errors, allow_em_dash=(path.suffix.lower() == ".tex"))
+        if path.suffix.lower() == ".py":
+            continue
         if path.name == "REPRODUCIBILITY_MANIFEST.json":
             try:
                 digests(json.loads(text), str(path))
@@ -172,7 +183,6 @@ def validate_corpus(root: pathlib.Path = ROOT) -> tuple[bool, list[str], dict]:
                 errors.append(f"{sid}: missing manifest {manifest_rel}")
             else:
                 mtxt = mfile.read_text(encoding="utf-8")
-                check_text_hygiene(manifest_rel, mtxt, errors)
                 try:
                     mdata = json.loads(mtxt)
                 except Exception as exc:
@@ -187,6 +197,21 @@ def validate_corpus(root: pathlib.Path = ROOT) -> tuple[bool, list[str], dict]:
                         exp_hash = expected.get("sha256") if isinstance(expected, dict) else expected
                         if exp_hash and sha256_file(target) != exp_hash:
                             errors.append(f"{sid}: manifest sha256 mismatch for {rel_item}")
+                if files_map:
+                    listed_norm = {pathlib.PurePosixPath(k).as_posix() for k in files_map}
+                    for candidate in sorted(mfile.parent.rglob("*")):
+                        if not candidate.is_file() or candidate == mfile:
+                            continue
+                        rel_parts = candidate.relative_to(mfile.parent).parts
+                        if (
+                            any(part.startswith(".") for part in rel_parts)
+                            or "archive" in rel_parts
+                            or "__pycache__" in rel_parts
+                        ):
+                            continue
+                        rel_posix = candidate.relative_to(mfile.parent).as_posix()
+                        if rel_posix not in listed_norm:
+                            errors.append(f"{sid}: unsealed file missing from MANIFEST.json: {rel_posix}")
                 verified_manifests += 1
 
         for key in ("tex_path", "bib_path", "reproducibility_manifest_path", "citation_cff_path", "author_review_path"):
@@ -195,8 +220,6 @@ def validate_corpus(root: pathlib.Path = ROOT) -> tuple[bool, list[str], dict]:
                 f = root / rel
                 if not f.is_file() or f.stat().st_size == 0:
                     errors.append(f"{sid}: missing or empty artifact {key}={rel}")
-                else:
-                    check_text_hygiene(rel, f.read_text(encoding="utf-8", errors="replace"), errors, allow_em_dash=rel.endswith(".tex"))
 
         for arch in study.get("archival_predecessors") or []:
             ap = arch.get("archive_path")
