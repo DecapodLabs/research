@@ -252,6 +252,102 @@ class TestResearchCorpusEngine(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Reference PDF mismatch"):
                 check_builds.main(["--reference"])
 
+    def test_archival_predecessors_and_recursive_archive_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            repo = self._make_minimal_repo(pathlib.Path(td))
+            sdir = scaffold_study(
+                repo,
+                "DL-RES-097",
+                "archive-guards",
+                "formal_study",
+                "Archive Guardrails Fixture",
+                "https://github.com/DecapodLabs/research",
+                "2027-01-01",
+            )
+            pdf = sdir / "manuscript.pdf"
+            pdf.write_bytes(b"%PDF-1.7\n% active fixture\n%%EOF\n")
+            pdf_sha = hashlib.sha256(pdf.read_bytes()).hexdigest()
+
+            arch_v1 = sdir / "archive" / "v0.1"
+            arch_v1.mkdir(parents=True)
+            arch_pdf = arch_v1 / "manuscript.pdf"
+            arch_pdf.write_bytes(b"%PDF-1.7\n% archived v0.1\n%%EOF\n")
+            arch_sha = hashlib.sha256(arch_pdf.read_bytes()).hexdigest()
+
+            def write_reg(archive_path: str, pred_sha: str) -> None:
+                reg = {
+                    "schema_version": "1.0.0",
+                    "repository": "https://github.com/DecapodLabs/research",
+                    "updated_at_utc": "2027-01-01T00:00:00Z",
+                    "studies": [
+                        {
+                            "study_id": "DL-RES-097",
+                            "slug": "archive-guards",
+                            "kind": "formal_study",
+                            "title": "Archive Guardrails Fixture",
+                            "authors": ["Alex H. Raber"],
+                            "affiliation": "Decapod Labs",
+                            "version": "0.2.0-draft",
+                            "status": "draft",
+                            "peer_reviewed": False,
+                            "date": "2027-01-01",
+                            "abstract": "Fixture verifying regular-file archival predecessor checks and nested archive rejection.",
+                            "corpus_path": "studies/DL-RES-097-archive-guards/",
+                            "source_repository": "https://github.com/DecapodLabs/research",
+                            "alphaxiv_url": None,
+                            "doi": None,
+                            "license": "MIT",
+                            "archival_predecessors": [
+                                {
+                                    "label": "v0.1.0-draft",
+                                    "archive_path": archive_path,
+                                    "pdf_sha256": pred_sha,
+                                }
+                            ],
+                            "artifacts": {
+                                "pdf_path": "studies/DL-RES-097-archive-guards/manuscript.pdf",
+                                "pdf_sha256": pdf_sha,
+                                "tex_path": "studies/DL-RES-097-archive-guards/manuscript.tex",
+                                "bib_path": "studies/DL-RES-097-archive-guards/references.bib",
+                                "manifest_path": "studies/DL-RES-097-archive-guards/MANIFEST.json",
+                                "citation_cff_path": "studies/DL-RES-097-archive-guards/CITATION.cff",
+                                "author_review_path": "studies/DL-RES-097-archive-guards/AUTHOR_REVIEW_PACKAGE.md",
+                            },
+                        }
+                    ],
+                }
+                (repo / "registry" / "publications.json").write_text(
+                    json.dumps(reg, indent=2), encoding="utf-8"
+                )
+
+            seal_study_manifest(sdir, compile_tex=False)
+
+            # 1. Directory archive_path must fail closed (instead of crashing verify_reproduction.py)
+            write_reg("studies/DL-RES-097-archive-guards/archive/v0.1/", arch_sha)
+            ok, errors, _ = validate_corpus(repo)
+            self.assertFalse(ok)
+            self.assertIn("must be a regular file inside corpus", "\n".join(errors))
+
+            # 2. Mismatched pdf_sha256 must fail closed
+            write_reg("studies/DL-RES-097-archive-guards/archive/v0.1/manuscript.pdf", "f" * 64)
+            ok, errors, _ = validate_corpus(repo)
+            self.assertFalse(ok)
+            self.assertIn("archival predecessor sha256 mismatch", "\n".join(errors))
+
+            # 3. Valid file + matching digest passes
+            write_reg("studies/DL-RES-097-archive-guards/archive/v0.1/manuscript.pdf", arch_sha)
+            ok, errors, _ = validate_corpus(repo)
+            self.assertTrue(ok, f"expected clean pass, got: {errors}")
+
+            # 4. New recursive archive/*/archive/ nesting fails closed
+            nested = arch_v1 / "archive" / "v0.0"
+            nested.mkdir(parents=True)
+            (nested / "manuscript.pdf").write_bytes(b"%PDF-1.7\n% nested\n%%EOF\n")
+            seal_study_manifest(sdir, compile_tex=False)
+            ok, errors, _ = validate_corpus(repo)
+            self.assertFalse(ok)
+            self.assertIn("forbidden recursive archive nesting", "\n".join(errors))
+
 
 if __name__ == "__main__":
     unittest.main()
