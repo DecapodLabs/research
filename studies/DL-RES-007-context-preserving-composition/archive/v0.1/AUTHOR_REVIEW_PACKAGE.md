@@ -1,0 +1,28 @@
+# Author review package: DL-RES-007
+
+**Status:** draft; neither peer-reviewed nor authorized for external submission.
+
+## Research loop
+
+| Stage | Status | Required evidence |
+|---|---|---|
+| Draft formal problem | Completed in working draft | Restricted definitions and auditable propositions; counterexamples and limits |
+| Implement initial baseline and scoped reference | Executed, synthetic | Flattened vs context-preserving conjunction |
+| Revise draft against initial results | Included | Explicit scope-erasure failure; distinguish model from systems |
+| Enhance reference | Executed, synthetic | Transitive evidence scope, pending prerequisites, idempotence, withdrawal and equivocation |
+| Observe and revise | Included | Exact model output; finite fixtures only |
+| Governed Memoria implementation | Planned, not executed | Pin source, preserve datagram contract and existing graph authority |
+| Compare with prior-art baselines | Planned, not executed | Reproducible semantic-store and context-aware baseline results |
+| Freeze and qualify implementation | Planned, not executed | Exact binary/commit, corpus, seeds, outputs, performance and negative results |
+| Polish and independently review | Pending | Establish defensible novelty; address referee objections; final author approval |
+
+## Before author sign-off
+
+- Verify propositions and independently challenge the assumed projection and context language.
+- Determine whether contextual provenance or named graph semantics already establish the restricted guarantee; do not claim priority from this draft.
+- Separate causality, evidential prerequisites, authority, author attribution, and truth.
+- Exercise alternate contexts, non-conjunctive queries, schema changes and independent derivations.
+- Implement and qualify the proposed Memoria refinement using its own repository governance, not an unvalidated patch here.
+- Preserve every failed and blocked experiment, including no-op outcomes.
+- Rebuild using the corpus compiler, verify bibliography and page integrity, seal manifest and registry.
+- Submit only after author review and explicit approval.

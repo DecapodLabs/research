@@ -1,0 +1,347 @@
+{
+  "study_id": "DL-RES-007",
+  "status": "draft",
+  "reference_model": {
+    "status": "executed_synthetic",
+    "command": "python3 reproduction/model.py",
+    "source": "reproduction/model.py",
+    "observations": "reproduction/results.json",
+    "scope_mask_pairs": 9,
+    "flattened_false_positive_pairs": 2,
+    "three_writer_schedules": 120,
+    "intermediate_prefix_checks": 600,
+    "equivocation_permutations": 6,
+    "transitive_scope_fixture": 1,
+    "limitations": "Original v0.1 finite synthetic reference; oracle shares lifecycle evaluator. Retained unchanged."
+  },
+  "memoria_qualification": {
+    "status": "executed_native_decapod_validated",
+    "source_repository": "https://github.com/DecapodLabs/memoria",
+    "initial_inspected_commit": "26c8d8c9412d484f88c287320ef2824a8946fd5d",
+    "frozen_baseline_commit": "f74255f854c82d2aaf50688d4da945f6b75daab4",
+    "frozen_baseline_binary_sha256": "36cdfbfbff2475efbaf9b550e6312ef45c01209cecec7e31bb1445b1cc21515c",
+    "accepted_base_commit": "435176d30847ce8cb2a813a3d87c435e464ad626",
+    "validated_candidate_commit": "e42549f51475571ae35ffbf94e8a5e080ff9f557",
+    "validated_candidate_branch": "agent/agy-mem339/code_01mb9r8tnw3nwpzg-dl-res-007-program",
+    "validated_candidate_binary_sha256": "a3787a7abe95edf3b455a920424ffd280eab83d0e66e33c04e04196b75d00a5a",
+    "decapod_validation": {
+      "decapod_version": "0.208.0",
+      "scope": "publication_readiness",
+      "status": "ok",
+      "container_isolated": true
+    },
+    "artifacts": {
+      "native_baseline": "reproduction/native-baseline-results.json",
+      "native_qualification": "reproduction/native-qualification-results.json",
+      "native_benchmarks": "reproduction/native-benchmark-results.json"
+    },
+    "source_symbols": [
+      "crates/memoria-core/src/git_transport/embedded_store.rs:EmbeddedGitStore",
+      "crates/memoria-core/src/composition/context.rs:ContextSchema",
+      "crates/memoria-core/src/composition/envelope.rs:ContributionEnvelope",
+      "crates/memoria-core/src/composition/evaluator.rs:ReferenceFrontierEvaluator",
+      "crates/memoria-core/src/composition/evaluator.rs:IndexedFrontierEvaluator",
+      "crates/memoria-core/src/composition/replication.rs:write_contribution_to_lane",
+      "crates/memoria-core/src/composition/replication.rs:rollup_writers_to_accepted",
+      "crates/memoria-core/src/composition/replication.rs:query_with_session_floor",
+      "crates/memoria-core/src/engine.rs:MemoriaEngine::compose_write",
+      "crates/memoria-core/src/glacier_cli.rs:glacier_rank",
+      "src/ops.rs:revise_via_backend",
+      "src/mcp.rs:mcp_schema"
+    ],
+    "related_issues": [
+      60,
+      244,
+      270,
+      311,
+      316,
+      317,
+      325,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      354,
+      355
+    ],
+    "native_summary": {
+      "portfolio_states_dual_evaluated": 19440,
+      "portfolio_reference_vs_indexed_mismatches": 0,
+      "portfolio_oracle_mismatches": 0,
+      "portfolio_dual_eval_ms": 15377.036,
+      "prefix_trace_mutations_killed": 10,
+      "embedded_store_354_tests_passed": 3,
+      "embedded_store_product_repo_mutations": 0,
+      "chain_1024_reference_us": 219188,
+      "chain_1024_indexed_us": 37327,
+      "factorized_256_tuples": "67108864",
+      "factorized_256_bytes": 108023,
+      "factorized_256_query_us": 626,
+      "embedded_8writer_packed_bytes_per_op": 1015,
+      "standalone_8writer_packed_bytes_per_op": 1123
+    },
+    "remaining_limits": [
+      "External prior-art systems (SU-Set, Quit Store, annotated RDF engines) remain theoretical comparisons, not executed runtime benchmarks.",
+      "Single-host local bare remote only; hosted multi-region WAN transport and OS crash/power-loss durability are not qualified.",
+      "Indexed frontier evaluator rebuilds from pinned frontier rather than maintaining a persistent incremental cache; subprocess Git spawn dominates query latency.",
+      "Memoria #60 (52k-node <100ms p95 single-note capture) remains open separate work."
+    ]
+  },
+  "comparison_with_prior_work": {
+    "status": "partial_native_memoria_baseline_only",
+    "executed_baselines": [
+      "Memoria unmodified v0.6.1 (f74255f)"
+    ],
+    "unexecuted_theoretical_baselines": [
+      "SU-Set",
+      "Quit Store",
+      "annotated RDF / provenance semirings"
+    ]
+  },
+  "artifacts": {
+    "canonical_pdf": {
+      "path": "manuscript.pdf",
+      "sha256": "dbad818f4fcf62d6649f0cae5001ec92462e94e2d9d9cd6a54d5b0bb17085a17",
+      "bytes": 177552,
+      "pages": 21
+    },
+    "archived_v0_1": {
+      "path": "archive/v0.1/manuscript.pdf",
+      "sha256": "cc7bd5329222a319182b4bb0e633b83e836e1f81eec1d8a8817434cb8869fc92",
+      "bytes": 83514,
+      "pages": 8
+    },
+    "archived_v0_2": {
+      "path": "archive/v0.2/manuscript.pdf",
+      "sha256": "8ab8a7ea4ac0978a21c3ffd0894098f14d1101175d45352651235601daa00600",
+      "bytes": 112991,
+      "pages": 13
+    },
+    "archived_v0_3": {
+      "path": "archive/v0.3/manuscript.pdf",
+      "sha256": "c2703c7b2d0cbc2c79ebfc10cc0b2ad5bd6657088f29ecbd6d025e5f8ef4fe79",
+      "bytes": 121830,
+      "pages": 15
+    },
+    "archived_v0_4": {
+      "path": "archive/v0.4/manuscript.pdf",
+      "sha256": "266e8754391b2f18873d65b2a66c5e4e59f371cd8e79fcb40181fc30bbd77aca",
+      "bytes": 134970,
+      "pages": 18
+    }
+  },
+  "build": {
+    "compiler": "Tectonic 0.17.0",
+    "source_date_epoch": 1798675200,
+    "local_builds_compared": 2,
+    "local_byte_identity": true,
+    "independent_runner_reproduction": "planned_not_executed"
+  },
+  "enhanced_reference": {
+    "status": "executed_synthetic_and_local_git",
+    "command": "python3 reproduction/qualification.py",
+    "source": "reproduction/qualification.py",
+    "observations": "reproduction/qualification-results.json",
+    "exhaustive": {
+      "context_count": 4,
+      "dependency_blocked_prefixes": 20,
+      "equivocation_schedules": 6,
+      "flat_false_positive_pairs": 50,
+      "logical_digest": "545bf0435c05614896e6046a0f4508b50eb06d76e6aac7353d4859842b492cb8",
+      "marginal_false_positive_pairs": 18,
+      "oracle_mismatches": 0,
+      "ordered_scope_pairs": 225,
+      "ordered_scope_triples": 3375,
+      "pairwise_only_false_positive_triples": 132,
+      "prefix_checks": 96,
+      "singleton_signature_count": 15,
+      "transaction_schedules": 24
+    },
+    "git_transport": {
+      "concurrent_pushes": 3,
+      "duplicate_transaction_replay": 1,
+      "fetch_orders": 6,
+      "fresh_readers": 6,
+      "git_version": "git version 2.56.1",
+      "independent_writer_repositories": 3,
+      "logical_digest": "545bf0435c05614896e6046a0f4508b50eb06d76e6aac7353d4859842b492cb8",
+      "pinned_frontier_prefix_checks": 18,
+      "stale_local_CAS_rejections": 1,
+      "unpublished_object_fixture": 1,
+      "verified_final_logical_digests": 1,
+      "writes_to_main": 0
+    },
+    "randomized": {
+      "final_digest_mismatches": 0,
+      "generated_histories": 128,
+      "partial_admissions": 0,
+      "schedules": 2048,
+      "seed": 7007
+    },
+    "scope": "synthetic reference and real local Git transport; not Memoria",
+    "limitations": "Independent enumerated transaction-order oracle shares structural validation; random schedule checks are bounded; Git subprocess fixture uses local filesystem transport and is not Memoria."
+  },
+  "indexed_frontier_reference": {
+    "status": "executed_synthetic",
+    "command": "python3 reproduction/frontier.py",
+    "source": "reproduction/frontier.py",
+    "observations": "reproduction/frontier-results.json",
+    "correctness": {
+      "atomic_admission_not_atomic_lifetime": true,
+      "envelope_cycle_fixtures": 1,
+      "fixed_prefix_checks": 96,
+      "late_conflict_and_withdrawal_schedules": 24,
+      "oracle_mismatches": 0,
+      "random_histories": 96,
+      "random_prefix_checks": 3840,
+      "seed": 70073,
+      "structural_negative_fixtures": 6
+    },
+    "scaling": {
+      "chain": [
+        {
+          "chain_envelopes": 16,
+          "full_scan_readiness_tests": 136,
+          "indexed_dependency_wakeups": 15,
+          "indexed_scope_edge_visits": 15,
+          "withdrawal_invalidation_edge_visits": 15
+        },
+        {
+          "chain_envelopes": 64,
+          "full_scan_readiness_tests": 2080,
+          "indexed_dependency_wakeups": 63,
+          "indexed_scope_edge_visits": 63,
+          "withdrawal_invalidation_edge_visits": 63
+        },
+        {
+          "chain_envelopes": 256,
+          "full_scan_readiness_tests": 32896,
+          "indexed_dependency_wakeups": 255,
+          "indexed_scope_edge_visits": 255,
+          "withdrawal_invalidation_edge_visits": 255
+        },
+        {
+          "chain_envelopes": 1024,
+          "full_scan_readiness_tests": 524800,
+          "indexed_dependency_wakeups": 1023,
+          "indexed_scope_edge_visits": 1023,
+          "withdrawal_invalidation_edge_visits": 1023
+        }
+      ],
+      "counts_not_timings": true,
+      "witness_factorization": [
+        {
+          "alternatives_per_role": 4,
+          "explicit_witness_tuples": 256,
+          "factor_identity_slots": 48
+        },
+        {
+          "alternatives_per_role": 16,
+          "explicit_witness_tuples": 16384,
+          "factor_identity_slots": 192
+        },
+        {
+          "alternatives_per_role": 64,
+          "explicit_witness_tuples": 1048576,
+          "factor_identity_slots": 768
+        },
+        {
+          "alternatives_per_role": 256,
+          "explicit_witness_tuples": 67108864,
+          "factor_identity_slots": 3072
+        }
+      ]
+    },
+    "scope": "synthetic indexed frontier reference; not Memoria",
+    "limitations": "Transient pinned-frontier index rebuild, not persistent incremental index. Independent structural and lifecycle bounded oracle shares input types; no production execution, elapsed time, or byte measurements."
+  },
+  "proof_portfolio_reference": {
+    "status": "executed_synthetic",
+    "command": "python3 reproduction/proof-portfolio.py",
+    "source": "reproduction/proof-portfolio.py",
+    "observations": "reproduction/proof-portfolio-results.json",
+    "contradiction": {
+      "disjoint_positive_and_negative_states": 12,
+      "global_suppression_loses_positive_only_states": 30,
+      "global_suppression_loses_positive_only_worlds": 36,
+      "ignore_conflict_states": 37,
+      "tested_scope_pairs": 64
+    },
+    "portfolio": {
+      "indistinguishable_marginal_portfolio_pairs": 21,
+      "marginal_false_supported_states": 700,
+      "marginal_invented_witness_states": 1918,
+      "marginal_invented_witness_tuples": 2304,
+      "oracle_mismatches": 0,
+      "portfolios": 15,
+      "scope_assignments": 81,
+      "tested_states": 19440,
+      "withdrawal_counterexample": {
+        "diagonal_supported": false,
+        "off_diagonal_supported": true,
+        "withdrawn": [
+          "a",
+          "d"
+        ]
+      },
+      "withdrawal_sets": 16
+    },
+    "scope": "bounded synthetic controls; not Memoria runtime",
+    "limitations": "Finite two-role portfolios and masks; direct enumeration and indexed evaluator share input types. No production execution or external replication. Counts not rates."
+  },
+  "prefix_trace_reference": {
+    "status": "executed_synthetic",
+    "command": "python3 reproduction/write-trace.py",
+    "source": "reproduction/write-trace.py",
+    "observations": "reproduction/write-trace-results.json",
+    "mutations": {
+      "duplicate_membership": [
+        "duplicate_member"
+      ],
+      "invented_subfrontier": [
+        "unverified_read_frontier"
+      ],
+      "lost_accepted_prefix": [
+        "lost_accepted_history"
+      ],
+      "lost_acknowledged_local": [
+        "lost_local_durable"
+      ],
+      "lost_writer_publication": [
+        "accept_without_verified_publication",
+        "lost_writer_publication"
+      ],
+      "partial_accepted_prefix": [
+        "partial_or_wrong_members"
+      ],
+      "premature_ack": [
+        "premature_or_wrong_ack"
+      ],
+      "stale_successful_read": [
+        "read_frontier_regression",
+        "unverified_read_frontier"
+      ],
+      "unpublished_acceptance": [
+        "accept_without_verified_publication"
+      ],
+      "withdrawn_claim_resurrection": [
+        "stale_or_unbound_live_claim"
+      ]
+    },
+    "same_terminal_state_mutations_detected": 10,
+    "scope": "synthetic trace checker; not native Memoria",
+    "stale_conditional_control_detected": true,
+    "valid_interleavings": 20,
+    "limitations": "Synthetic trusted observations, one accepted authority, no deletion; no actual native durability, authorization or complete trace proof."
+  },
+  "version": "0.5.0-draft"
+}

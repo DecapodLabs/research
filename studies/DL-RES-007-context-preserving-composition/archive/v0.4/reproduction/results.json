@@ -1,0 +1,11 @@
+{
+  "equivocation_schedules": 6,
+  "flattened_false_positive_pairs": 2,
+  "memoria_runtime": "planned_not_executed",
+  "model": "finite synthetic reference only",
+  "prefix_checks": 600,
+  "scope_aware_oracle_mismatches": 0,
+  "scope_mask_pairs": 9,
+  "three_writer_schedules": 120,
+  "transitive_scope_counterexample": 1
+}

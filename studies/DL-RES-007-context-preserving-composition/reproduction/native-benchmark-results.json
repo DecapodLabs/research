@@ -1,0 +1,172 @@
+{
+  "accepted_base_commit_sha": "435176d30847ce8cb2a813a3d87c435e464ad626",
+  "baseline_binary_sha256": "36cdfbfbff2475efbaf9b550e6312ef45c01209cecec7e31bb1445b1cc21515c",
+  "baseline_commit_sha": "f74255f854c82d2aaf50688d4da945f6b75daab4",
+  "candidate_binary_sha256": "a3787a7abe95edf3b455a920424ffd280eab83d0e66e33c04e04196b75d00a5a",
+  "candidate_commit_sha": "e42549f51475571ae35ffbf94e8a5e080ff9f557",
+  "factorized_three_role_witness_scaling": [
+    {
+      "alternatives_per_role": 4,
+      "explicit_enumeration_equality_verified": true,
+      "factorized_query_us": 15,
+      "factorized_serialized_bytes": 2152,
+      "identity_slots": 48,
+      "page_10_delivered_bytes": 1910,
+      "page_10_expand_us": 35,
+      "represented_tuples": "256",
+      "roles": 3,
+      "worlds": 4
+    },
+    {
+      "alternatives_per_role": 16,
+      "explicit_enumeration_equality_verified": true,
+      "factorized_query_us": 41,
+      "factorized_serialized_bytes": 7203,
+      "identity_slots": 192,
+      "page_10_delivered_bytes": 1910,
+      "page_10_expand_us": 8,
+      "represented_tuples": "16384",
+      "roles": 3,
+      "worlds": 4
+    },
+    {
+      "alternatives_per_role": 64,
+      "explicit_enumeration_equality_verified": false,
+      "factorized_query_us": 161,
+      "factorized_serialized_bytes": 27373,
+      "identity_slots": 768,
+      "page_10_delivered_bytes": 1910,
+      "page_10_expand_us": 11,
+      "represented_tuples": "1048576",
+      "roles": 3,
+      "worlds": 4
+    },
+    {
+      "alternatives_per_role": 256,
+      "explicit_enumeration_equality_verified": false,
+      "factorized_query_us": 612,
+      "factorized_serialized_bytes": 108023,
+      "identity_slots": 3072,
+      "page_10_delivered_bytes": 1910,
+      "page_10_expand_us": 9,
+      "represented_tuples": "67108864",
+      "roles": 3,
+      "worlds": 4
+    }
+  ],
+  "git_storage_cohorts": {
+    "embedded_project_git_354": {
+      "admitted_ops": 51,
+      "avg_envelope_bytes_per_op": 1317,
+      "avg_staged_bytes_per_op": 1373,
+      "cas_retries": 0,
+      "cold_local_write_ms": 173.067,
+      "ops_captured": 51,
+      "packed_git_bytes_per_op": 1021,
+      "packed_git_objects_bytes_51_ops": 52087,
+      "placement": "embedded_354",
+      "query_floor_bound_p50_ms": 1502.709,
+      "query_floor_bound_p95_ms": 1783.687,
+      "query_no_floor_p50_ms": 1350.997,
+      "query_no_floor_p95_ms": 1882.251,
+      "rollup_8_writers_51_ops_ms": 6727.234,
+      "warm_local_write_n": 50,
+      "warm_local_write_p50_ms": 242.375,
+      "warm_local_write_p95_ms": 729.613,
+      "warm_local_write_p99_ms": 757.036,
+      "writers": 8
+    },
+    "standalone_isolated_325": {
+      "admitted_ops": 51,
+      "avg_envelope_bytes_per_op": 1319,
+      "avg_staged_bytes_per_op": 1375,
+      "cas_retries": 0,
+      "cold_local_write_ms": 159.005,
+      "ops_captured": 51,
+      "packed_git_bytes_per_op": 1143,
+      "packed_git_objects_bytes_51_ops": 58322,
+      "placement": "standalone_325",
+      "query_floor_bound_p50_ms": 977.03,
+      "query_floor_bound_p95_ms": 1288.569,
+      "query_no_floor_p50_ms": 956.103,
+      "query_no_floor_p95_ms": 1051.606,
+      "rollup_8_writers_51_ops_ms": 2098.48,
+      "warm_local_write_n": 50,
+      "warm_local_write_p50_ms": 256.636,
+      "warm_local_write_p95_ms": 396.124,
+      "warm_local_write_p99_ms": 439.904,
+      "writers": 8
+    }
+  },
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "hardware": {
+    "arch": "arm64",
+    "cores": 10,
+    "cpu": "Apple M1 Max",
+    "os": "Darwin 27.0.0"
+  },
+  "notes": [
+    "Direct CLT git binary used for native Git cohorts to avoid Apple /usr/bin/git xcrun shim overhead.",
+    "External prior-art engines (SU-Set, Quit Store, annotated RDF) are not executed; comparisons remain theoretical.",
+    "Single-host local bare remote; hosted multi-region remote network latency and #60 52k-node <100ms p95 remain separate open work."
+  ],
+  "prior_art_comparison_status": {
+    "annotated_rdf_provenance_semirings": "theoretical_comparison_only_not_executed",
+    "memoria_candidate_exact_reference": "executed_native",
+    "memoria_candidate_indexed_factorized": "executed_native",
+    "memoria_unmodified_baseline": "executed_native_v0_6_1_f74255f",
+    "quit_store_external_implementation": "theoretical_comparison_only_not_executed",
+    "su_set_external_implementation": "theoretical_comparison_only_not_executed"
+  },
+  "reproduction_command": "cargo test --release --locked --test dl_res_007_qualification dl_res_007_export_native_qualification_and_benchmarks_346 -- --ignored --exact --nocapture",
+  "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+  "schema_version": "dl-res-007.native-benchmarks.v1",
+  "scope": "native Rust release-mode measurements over real Git stores",
+  "serial_chain_scaling": [
+    {
+      "digest_equal": true,
+      "indexed_dependency_wakeups": 15,
+      "indexed_eval_us": 351,
+      "indexed_root_withdrawal_edge_visits": 16,
+      "indexed_scope_edge_visits": 15,
+      "indexed_withdrawal_eval_us": 421,
+      "n": 16,
+      "reference_eval_us": 386,
+      "reference_readiness_checks": 136
+    },
+    {
+      "digest_equal": true,
+      "indexed_dependency_wakeups": 63,
+      "indexed_eval_us": 1362,
+      "indexed_root_withdrawal_edge_visits": 64,
+      "indexed_scope_edge_visits": 63,
+      "indexed_withdrawal_eval_us": 1277,
+      "n": 64,
+      "reference_eval_us": 1658,
+      "reference_readiness_checks": 2080
+    },
+    {
+      "digest_equal": true,
+      "indexed_dependency_wakeups": 255,
+      "indexed_eval_us": 6150,
+      "indexed_root_withdrawal_edge_visits": 256,
+      "indexed_scope_edge_visits": 255,
+      "indexed_withdrawal_eval_us": 5130,
+      "n": 256,
+      "reference_eval_us": 11214,
+      "reference_readiness_checks": 32896
+    },
+    {
+      "digest_equal": true,
+      "indexed_dependency_wakeups": 1023,
+      "indexed_eval_us": 28482,
+      "indexed_root_withdrawal_edge_visits": 1024,
+      "indexed_scope_edge_visits": 1023,
+      "indexed_withdrawal_eval_us": 25720,
+      "n": 1024,
+      "reference_eval_us": 112710,
+      "reference_readiness_checks": 524800
+    }
+  ],
+  "source_repository": "https://github.com/DecapodLabs/memoria"
+}

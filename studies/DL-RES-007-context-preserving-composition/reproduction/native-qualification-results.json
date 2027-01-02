@@ -1,0 +1,95 @@
+{
+  "accepted_base_commit_sha": "435176d30847ce8cb2a813a3d87c435e464ad626",
+  "baseline_binary_sha256": "36cdfbfbff2475efbaf9b550e6312ef45c01209cecec7e31bb1445b1cc21515c",
+  "baseline_commit_sha": "f74255f854c82d2aaf50688d4da945f6b75daab4",
+  "candidate_binary_sha256": "a3787a7abe95edf3b455a920424ffd280eab83d0e66e33c04e04196b75d00a5a",
+  "candidate_branch": "agent/agy-mem339/code_01mb9r8tnw3nwpzg-dl-res-007-program",
+  "candidate_commit_sha": "e42549f51475571ae35ffbf94e8a5e080ff9f557",
+  "candidate_version": "0.6.2",
+  "combinatorial_scope_controls": {
+    "flattened_false_positives": 50,
+    "four_world_ordered_pairs": 225,
+    "four_world_ordered_triples": 3375,
+    "marginal_only_false_positives": 18,
+    "native_exact_mismatches": 0,
+    "pairwise_only_false_positives": 132
+  },
+  "decapod_validation": {
+    "container_isolated": true,
+    "decapod_version": "0.208.0",
+    "required_proof_commands": [
+      "memoria-journey-fixture (cargo test --locked)",
+      "memoria-retrieval-fixture (cargo test --locked --test journey frozen_retrieval_corpus -- --exact)",
+      "memoria-schema-fixtures (cargo test --locked --test datagram --test metadata --test history)",
+      "memoria-cloud-dactyl-e2e (cargo test --locked --features cloud-dactyl --test dactyl_cloud_end_to_end --test cloud_routing_and_object_cli)"
+    ],
+    "scope": "publication_readiness",
+    "status": "ok"
+  },
+  "disagreement_controls_355": {
+    "disjoint_positive_and_negative_states": 12,
+    "global_suppression_loses_positive_only_states": 30,
+    "global_suppression_loses_positive_only_worlds": 36,
+    "ignore_conflict_states": 37,
+    "native_exact_mismatches": 0,
+    "tested_scope_pairs": 64
+  },
+  "embedded_store_354_controls": {
+    "product_repo_mutations": 0,
+    "silent_cas_lease_bypass_rejected": true,
+    "tests_failed": 0,
+    "tests_passed": 3,
+    "two_worktrees_two_clones_sidecar_parity_verified": true,
+    "unborn_repo_packed_refs_gc_verified": true
+  },
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "hardware": {
+    "arch": "arm64",
+    "cores": 10,
+    "cpu": "Apple M1 Max",
+    "os": "Darwin 27.0.0"
+  },
+  "memoria_core_invariants": {
+    "classification_dimensions_preserved": 14,
+    "crate_dependencies": [
+      "serde",
+      "serde_json"
+    ],
+    "decapod_runtime_dependencies": 0,
+    "forbid_unsafe_code": true,
+    "max_datagram_bytes": 256,
+    "mcp_compose_tools": [
+      "memoria_compose_query",
+      "memoria_compose_reconcile",
+      "memoria_compose_write",
+      "memoria_compose_rollup"
+    ],
+    "mcp_tools_total": 27
+  },
+  "prefix_trace_oracle_controls_345_351": {
+    "cli_embedded_mcp_cross_interface_digest_parity": true,
+    "native_git_embedded_354_invariance_verified": true,
+    "native_git_standalone_325_parity_verified": true,
+    "same_terminal_state_mutations_detected": 10,
+    "stale_conditional_control_detected": true
+  },
+  "proof_portfolio_controls_355": {
+    "full_19440_dual_eval_ms": 6457.345,
+    "marginal_false_supported_states": 700,
+    "marginal_invented_witness_states": 1918,
+    "marginal_invented_witness_tuples": 2304,
+    "oracle_mismatches": 0,
+    "reference_vs_indexed_mismatches": 0,
+    "states_executed_natively_both_evaluators": 19440
+  },
+  "reproduction_commands": [
+    "git checkout e42549f51475571ae35ffbf94e8a5e080ff9f557",
+    "cargo test --locked -p memoria-core --test embedded_git_store_354",
+    "cargo test --locked --test dl_res_007_qualification",
+    "cargo test --release --locked --test dl_res_007_qualification dl_res_007_export_native_qualification_and_benchmarks_346 -- --ignored --exact --nocapture"
+  ],
+  "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+  "schema_version": "dl-res-007.native-qualification.v1",
+  "scope": "native Rust memoria-core + real Git + compiled CLI + native stdio MCP (not synthetic Python)",
+  "source_repository": "https://github.com/DecapodLabs/memoria"
+}

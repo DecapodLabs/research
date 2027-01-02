@@ -1,0 +1,62 @@
+{
+  "study_id": "DL-RES-007",
+  "status": "draft",
+  "reference_model": {
+    "status": "executed_synthetic",
+    "command": "python3 reproduction/model.py",
+    "source": "reproduction/model.py",
+    "observations": "reproduction/results.json",
+    "scope_mask_pairs": 9,
+    "flattened_false_positive_pairs": 2,
+    "three_writer_schedules": 120,
+    "intermediate_prefix_checks": 600,
+    "equivocation_permutations": 6,
+    "transitive_scope_fixture": 1,
+    "limitations": "Finite synthetic reference. Oracle shares lifecycle evaluator. No production execution or independent replication."
+  },
+  "memoria_qualification": {
+    "status": "planned_not_executed",
+    "source_repository": "https://github.com/DecapodLabs/memoria",
+    "inspected_commit": "26c8d8c9412d484f88c287320ef2824a8946fd5d",
+    "source_symbols": [
+      "crates/memoria-core/src/lib.rs:RecordId::generate",
+      "crates/memoria-core/src/glacier_cli.rs:glacier_capture_v2_cas",
+      "crates/memoria-core/src/git_transport.rs:commit_files_to_writer_ref",
+      "crates/memoria-core/src/git_transport.rs:rollup_writer_refs_two_parent",
+      "crates/memoria-core/src/scale_store.rs:load_all_v2_writer_segments",
+      "crates/memoria-core/src/git_projection_glacier.rs:GlacierGraph::decode",
+      "src/sync.rs:reconcile_commits"
+    ],
+    "related_issues": [
+      60,
+      244,
+      270,
+      325
+    ],
+    "production_claims": []
+  },
+  "comparison_with_prior_work": {
+    "status": "planned_not_executed",
+    "baselines": [
+      "SU-Set",
+      "Quit Store",
+      "context-aware provenance",
+      "Memoria unmodified"
+    ]
+  },
+  "artifacts": {
+    "canonical_pdf": {
+      "path": "manuscript.pdf",
+      "bytes": 83514,
+      "sha256": "cc7bd5329222a319182b4bb0e633b83e836e1f81eec1d8a8817434cb8869fc92",
+      "pages": 8
+    }
+  },
+  "build": {
+    "compiler": "Tectonic 0.17.0",
+    "source_date_epoch": 1798675200,
+    "local_builds_compared": 2,
+    "local_byte_identity": true,
+    "independent_runner_reproduction": "planned_not_executed"
+  }
+}

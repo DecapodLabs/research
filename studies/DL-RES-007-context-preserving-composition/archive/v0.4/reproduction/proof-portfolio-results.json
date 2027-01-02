@@ -1,0 +1,29 @@
+{
+  "contradiction": {
+    "disjoint_positive_and_negative_states": 12,
+    "global_suppression_loses_positive_only_states": 30,
+    "global_suppression_loses_positive_only_worlds": 36,
+    "ignore_conflict_states": 37,
+    "tested_scope_pairs": 64
+  },
+  "portfolio": {
+    "indistinguishable_marginal_portfolio_pairs": 21,
+    "marginal_false_supported_states": 700,
+    "marginal_invented_witness_states": 1918,
+    "marginal_invented_witness_tuples": 2304,
+    "oracle_mismatches": 0,
+    "portfolios": 15,
+    "scope_assignments": 81,
+    "tested_states": 19440,
+    "withdrawal_counterexample": {
+      "diagonal_supported": false,
+      "off_diagonal_supported": true,
+      "withdrawn": [
+        "a",
+        "d"
+      ]
+    },
+    "withdrawal_sets": 16
+  },
+  "scope": "bounded synthetic controls; not Memoria runtime"
+}

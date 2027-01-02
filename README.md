@@ -49,6 +49,7 @@ Authoritative machine-readable metadata lives in [`registry/publications.json`](
 | `DL-RES-004` | Portfolio Formalization | *Spatial Intent, Externally Mediated Metacognition, and Autonomous Engineering Judgment* | `portfolio_formalized` | No |
 | `DL-RES-005` | Portfolio Formalization | *Compositional Correctness and Evidence-Bound Software Delivery* | `portfolio_formalized` | No |
 | `DL-RES-006` | Protocol / Planned Study | *Independent Authority, Scoped Custody, and Cross-Host Conformance (incl. OpenComputer Follow-On)* | `planned_not_executed` | No |
+| `DL-RES-007` | Formal Study | [*Context-Preserving Composition in Replicated Knowledge Graphs: Epistemic Integrity Beyond Convergence*](studies/DL-RES-007-context-preserving-composition/) | `draft` | No |
 | `DL-RES-008` | Formal study and executable controls | [*Governance Is All You Need*](studies/DL-RES-008-governance-is-all-you-need/) | `ready_for_author_review` | No (Preprint candidate) |
 
 ---
@@ -60,13 +61,13 @@ This repository is structured as a zero-dependency templated publication engine 
 ```bash
 # 1. Scaffold a new study package from templates/study-template/
 python3 scripts/new_study.py \
-  --id DL-RES-007 \
+  --id DL-RES-009 \
   --slug my-study-slug \
   --kind empirical_study \
   --title "Your Formal Study Title"
 
 # 2. Compile LaTeX manuscript via Tectonic and seal SHA-256 MANIFEST.json
-python3 scripts/build_study.py studies/DL-RES-007-my-study-slug --compile
+python3 scripts/build_study.py studies/DL-RES-009-my-study-slug --compile
 
 # 3. Validate the entire corpus and optionally export decapodlabs.ai site registry JSON
 python3 scripts/validate_corpus.py
