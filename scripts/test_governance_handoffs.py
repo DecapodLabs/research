@@ -13,7 +13,16 @@ class HandoffTests(unittest.TestCase):
     def test_replays(self):
         manifest = json.loads((STUDY / "REPRODUCIBILITY_MANIFEST.json").read_bytes())
         entries = {c["result"]: c for c in manifest["controls"]}
-        expected = ("monitor", "compression", "git_trial", "observations")
+        expected = (
+            "monitor",
+            "compression",
+            "git_trial",
+            "observations",
+            "estate",
+            "formal_extensions",
+            "scaling_model",
+            "decapod_lifecycle",
+        )
         self.assertEqual(set(entries), {f"reproduction/{key}.json" for key in expected})
         for key in expected:
             with self.subTest(control=key):

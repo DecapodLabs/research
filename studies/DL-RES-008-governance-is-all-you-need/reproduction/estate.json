@@ -1,0 +1,25 @@
+{
+  "groups": [
+    {
+      "estates": 2500,
+      "local_orders": 50,
+      "max_checks_per_repository": 4,
+      "minimal_states": 164836,
+      "mismatches": 0,
+      "reachable_states": 164836,
+      "repositories": 2,
+      "transitions": 1269968
+    },
+    {
+      "estates": 1000,
+      "local_orders": 10,
+      "max_checks_per_repository": 3,
+      "minimal_states": 117649,
+      "mismatches": 0,
+      "reachable_states": 117649,
+      "repositories": 3,
+      "transitions": 979608
+    }
+  ],
+  "scope": "Fixed independent tagged receipt inputs, vector verdict, no cross-store effects"
+}

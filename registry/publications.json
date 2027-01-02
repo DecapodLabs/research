@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "repository": "https://github.com/DecapodLabs/research",
-  "updated_at_utc": "2027-01-01T21:50:15Z",
+  "updated_at_utc": "2027-01-01T23:30:25Z",
   "notes": "Canonical Decapod Labs public research registry. Preprints and technical reports are not peer-reviewed acceptances unless peer_reviewed is explicitly true. No placeholder DOIs or unverified alphaXiv URLs are permitted.",
   "studies": [
     {
@@ -9,7 +9,9 @@
       "slug": "accountable-agentic-engineering",
       "kind": "foundational_position",
       "title": "Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "2.0.0-preprint-candidate",
       "status": "ready_for_author_review",
@@ -56,7 +58,9 @@
       "slug": "authority-is-not-intelligence",
       "kind": "empirical_companion",
       "title": "Authority Is Not Intelligence: Architectural Independence in Autonomous Computational Systems",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "1.0.0-preprint-candidate",
       "status": "ready_for_author_review",
@@ -94,7 +98,9 @@
       "slug": "epistemic-custody-temporal-knowledge",
       "kind": "portfolio_dossier",
       "title": "Epistemic Custody, Temporal Knowledge, and Collective Cognitive Coherence",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "0.1.0-formalized",
       "status": "portfolio_formalized",
@@ -132,7 +138,9 @@
       "slug": "spatial-intent-mediated-metacognition",
       "kind": "portfolio_dossier",
       "title": "Spatial Intent, Externally Mediated Metacognition, and Autonomous Engineering Judgment",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "0.1.0-formalized",
       "status": "portfolio_formalized",
@@ -170,7 +178,9 @@
       "slug": "compositional-correctness-delivery",
       "kind": "portfolio_dossier",
       "title": "Compositional Correctness and Evidence-Bound Software Delivery",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "0.1.0-formalized",
       "status": "portfolio_formalized",
@@ -208,7 +218,9 @@
       "slug": "independent-authority-host-conformance",
       "kind": "protocol",
       "title": "Independent Authority, Scoped Custody, and Cross-Host Conformance Protocol (Including OpenComputer Follow-On)",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "0.1.0-protocol",
       "status": "planned_not_executed",
@@ -246,7 +258,9 @@
       "slug": "governance-is-all-you-need",
       "kind": "formal_study",
       "title": "Governance Is All You Need",
-      "authors": ["Alex H. Raber"],
+      "authors": [
+        "Alex H. Raber"
+      ],
       "affiliation": "Decapod Labs",
       "version": "1.0.0-preprint-candidate",
       "status": "ready_for_author_review",
@@ -256,16 +270,16 @@
       "alphaxiv_url": null,
       "doi": null,
       "license": "MIT",
-      "abstract": "When a coding agent leaves a project, what must survive for its replacement to face the same release decisions? We study a repository that records evidence independently of the agent. A handoff is exact if every subsequent sequence of inputs produces the same decisions as uninterrupted execution. For required checks ordered by prerequisites, we prove that the minimum number of distinguishable progress states equals the number of order ideals. Twelve independent checks require 4,096 states. The same checks in a chain require 13. We give sharp bounds in terms of concurrency and derive the optimal conservative one-bit summary. Exhaustive minimization agrees with the prediction on 5,231 partial orders. In a separate Git experiment, both branches pass all 4,950 invoice cases, yet their clean merge fails 1,230. A commit alone recovers two of four interrupted work states. Adding the tracked patch recovers all four. These results specify what an independent repository must remember to preserve its decisions. They give no guarantee that a replacement will finish the work.",
+      "abstract": "Organizations lose operational control over software engineering whenever governing rules, task custody, and verification state reside inside a transient AI provider, coding harness, or individual session. We present Decapod (v0.208.0, Rust, MIT), an open-source, repository-native governance kernel, together with Memoria (v0.6.0, Rust, MIT), a companion knowledge substrate, that locate policy, custody, and revision-bound evidence with the repository rather than its executors. We separate judgment (human intent and policy), intelligence (proposal and execution), and authority (admission and protected effects), and formalize executor substitution as preservation of a declared observation vector under equivalent current authority and identical subsequent inputs. Under fixed-scope prerequisite-ordered checks, the minimum exact progress state equals the order-ideal lattice size |J(P)|: twelve independent checks require 4,096 distinguishable states whereas a serial chain requires 13. We establish sharp width bounds, prove a weighted conservative codebook objective generalizing uniform one-bit verdict optimality and exhibiting non-uniform workloads where verdict-only summaries are strictly suboptimal, and verify every theorem against independent exhaustive oracles across 5,231 partial orders and 4,140 set partitions. We formalize coupled repository estates, prove component factorization and noninterference alongside a minimal counterexample where naive products of locally minimized monitors fail congruence, and establish conditional soundness for dependency-sensitive evidence reuse, joint-scope intersection across contexts, multi-layer policy overrides, linearized epoch revocation, and partition indistinguishability for revocation-sensitive shared acceptance. Controlled Git experiments confirm that branch-local checks do not compose (two branches each satisfy 4,950 invoice cases while both clean merges fail 1,230) and that commit-only restoration misclassifies two of four dirty/clean snapshots. Executable local controls on released Decapod v0.208.0 and Memoria v0.6.0 verify Ed25519-signed organization overlays, CLI/JSON-RPC handoff fencing, host-mediated causal witnesses, and separation of advisory recall from validation readiness, alongside re-examined archived Omnigent 0.27.0 records. Every guarantee applies strictly to the specified mediated decision boundary, not to model competence, agent completion, or unmediated bypasses.",
       "corpus_path": "studies/DL-RES-008-governance-is-all-you-need/",
       "source_commit_sha": null,
       "alphaxiv_receipt_id": null,
       "companion_to": "DL-RES-002",
       "archival_predecessors": [],
-      "status_note": "Public preprint candidate. Author review remains open. No journal or conference acceptance is claimed.",
-      "evidence_scope": "Proofs and finite checks for exact and conservative admission, an offline Git composition and restart experiment, and a secondary analysis of three archived Omnigent records.",
-      "evidence_tier": "Formal results, exhaustive finite models, controlled Git replay and historical observations",
-      "limitations_summary": "The bounds concern fixed-scope logical progress. Uniform pair weights do not estimate deployment frequencies. The offline controls used no live models. Private transcripts and missing worktrees cannot be recovered.",
+      "status_note": "First public preprint candidate for author review. No external submission or peer review claimed.",
+      "evidence_scope": "Formal proofs and independent exhaustive oracles (F1-F6), deterministic enterprise scaling model, controlled Git composition and restoration, local released-binary controls on Decapod v0.208.0 and Memoria v0.6.0, and secondary extraction of archived Omnigent records.",
+      "evidence_tier": "Formal proofs, independent finite oracles, synthetic scaling, controlled Git replay, released-binary local controls, and archived observations",
+      "limitations_summary": "Progress bounds assume fixed scope and no early-receipt queuing. Weighted codebooks and synthetic scaling counts are analytical controls, not field deployment rates. Local released-binary controls qualified observed_host_mediated with zero live LLM trials; live LLM runs, remote GitHub protected-branch push, OCI container execution, and multi-host enterprise deployments remain not_run.",
       "bibtex": "@techreport{raber2027governance,\n  author = {Alex H. Raber},\n  title = {Governance Is All You Need},\n  institution = {Decapod Labs},\n  number = {DL-RES-008},\n  year = {2027},\n  note = {Preprint candidate, version 1.0.0},\n  url = {https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-008-governance-is-all-you-need}\n}",
       "artifacts": {
         "pdf_path": "studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.pdf",
@@ -275,8 +289,8 @@
         "reproducibility_manifest_path": "studies/DL-RES-008-governance-is-all-you-need/REPRODUCIBILITY_MANIFEST.json",
         "citation_cff_path": "studies/DL-RES-008-governance-is-all-you-need/CITATION.cff",
         "author_review_path": "studies/DL-RES-008-governance-is-all-you-need/AUTHOR_REVIEW_PACKAGE.md",
-        "pdf_sha256": "8a0966c05fb40283eb725fd7cb9a195f59080da4ca8353f211ae76ba9f85a2e8",
-        "pdf_pages": 11
+        "pdf_sha256": "067dd63671f438cc62698873445f8ba2f354a3586c8d97f12124cc908f6e3fec",
+        "pdf_pages": 18
       }
     }
   ]

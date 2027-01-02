@@ -1,5 +1,5 @@
 \documentclass[10pt,letterpaper]{article}
-\usepackage[letterpaper,textwidth=5.87in,textheight=8.84in,top=1.04in,headheight=14pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.92in,top=0.98in,headheight=14pt,headsep=16pt,footskip=28pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,microtype,xcolor}
 \usepackage{mathpazo}
@@ -10,6 +10,7 @@
 \usepackage{sectsty}
 \usepackage{xurl}
 \usepackage{hyperref}
+
 \definecolor{ink}{HTML}{122C3B}
 \definecolor{ocean}{HTML}{006961}
 \definecolor{rust}{HTML}{9C3E20}
@@ -17,228 +18,298 @@
 \definecolor{pale}{HTML}{E6F3F0}
 \definecolor{warm}{HTML}{F9ECE4}
 \definecolor{line}{HTML}{B7C7CD}
-\hypersetup{colorlinks=true,linkcolor=ocean,citecolor=ocean,urlcolor=ocean,
-  pdftitle={Governance Is All You Need},pdfauthor={Alex H. Raber (Decapod Labs)},
-  pdfsubject={Exact handoff state for repository admission under executor replacement}}
+
+\hypersetup{
+  colorlinks=true,linkcolor=ocean,citecolor=ocean,urlcolor=ocean,
+  pdftitle={Governance Is All You Need},
+  pdfauthor={Alex H. Raber (Decapod Labs)},
+  pdfsubject={Repository-native, agent-agnostic enterprise governance and exact admission state}
+}
 \urlstyle{same}
 \allsectionsfont{\sffamily\bfseries\color{ink}}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4.8pt plus .4pt minus .4pt}
-\renewcommand{\arraystretch}{1.17}
-\linespread{1.055}
-\setlength{\emergencystretch}{1.3em}
+\setlength{\parskip}{4.0pt plus .35pt minus .35pt}
+\renewcommand{\arraystretch}{1.14}
+\linespread{1.035}
+\setlength{\emergencystretch}{1.4em}
+
 \newtheoremstyle{claim}{5pt}{3pt}{\normalfont}{}{\sffamily\bfseries\color{ink}}{.}{.48em}{}
 \theoremstyle{claim}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
 \newcommand{\term}[1]{\textsf{\textbf{\color{ink}#1}}}
+\newcommand{\id}[1]{\texttt{\nolinkurl{#1}}}
 \newcommand{\lead}[1]{\textbf{#1.}\enspace}
 \newcommand{\J}{\mathcal{J}}
 \newcommand{\M}{\mathcal{M}}
-\newcommand{\figcap}[2]{\par\smallskip{\small\textbf{Figure #1.} #2\par}}
-\newcommand{\tabcap}[2]{\par\smallskip{\small\textbf{Table #1.} #2\par}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\Allow}{\operatorname{Allow}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\Reach}{\operatorname{Reach}}
+\newcommand{\figcap}[2]{\par\smallskip{\small\textbf{Figure #1.} #2\par}\medskip}
+\newcommand{\tabcap}[2]{\par\smallskip{\small\textbf{Table #1.} #2\par}\medskip}
 \newcommand{\lablink}{\href{https://decapodlabs.ai/research/}{Decapod Labs}}
 \newcommand{\studyurl}{https://github.com/DecapodLabs/research/tree/main/studies/DL-RES-008-governance-is-all-you-need}
 \newcommand{\study}[1]{\href{\studyurl}{#1}}
 \newcommand{\repro}[2]{\href{https://github.com/DecapodLabs/research/blob/main/studies/DL-RES-008-governance-is-all-you-need/reproduction/#1}{#2}}
-\newcommand{\track}[1]{\textsf{\fontsize{8.3}{9.1}\selectfont\color{muted}#1}}
+\newcommand{\track}[1]{\textsf{\fontsize{8.2}{9.0}\selectfont\color{muted}#1}}
+
 \makeatletter
 \def\ps@paper{\def\@oddhead{\vbox{\hbox to\textwidth{\track{DECAPOD LABS\quad / \quad RESEARCH}\hfil\track{Governance Is All You Need}}\vspace{5pt}{\color{line}\hrule}}}
- \def\@oddfoot{\hbox to\textwidth{\track{DL-RES-008\quad / \quad JANUARY 2027}\hfil\track{PREPRINT CANDIDATE}\hfil\textsf{\small\color{ink}\thepage}}}
+ \def\@oddfoot{\hbox to\textwidth{\track{DL-RES-008\quad / \quad JANUARY 2027}\hfil\track{PREPRINT}\hfil\textsf{\small\color{ink}\thepage}}}
  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \def\ps@opening{\ps@paper\def\@oddhead{}}
 \makeatother
 \pagestyle{paper}
 \raggedbottom
+
 \begin{document}
 \thispagestyle{opening}
 \pdfbookmark[1]{Governance Is All You Need}{title}
-{\color{ink}\hrule height 3.1pt}
-\vspace{9pt}
+{\color{ink}\hrule height 3.0pt}
+\vspace{8pt}
 \begin{center}
-{\fontsize{24}{28}\selectfont\bfseries Governance Is All You Need\par}
+{\fontsize{23}{27}\selectfont\bfseries Governance Is All You Need\par}
 \end{center}
 \vspace{1.5pt}
-{\color{ink}\hrule height .95pt}
-\vspace{7pt}
+{\color{ink}\hrule height .9pt}
+\vspace{6pt}
 {\centering
 {\large\textbf{Alex H. Raber}}\par
 \vspace{-2pt}
 \lablink\quad $\cdot$ \quad\href{mailto:ahr@decapodlabs.ai}{\texttt{ahr@decapodlabs.ai}}\par
 \vspace{-2pt}
 {\small January 1, 2027}\par}
-\vspace{3pt}
+\vspace{2pt}
 {\centering\term{\large Abstract}\par}
-\begin{list}{}{\setlength{\leftmargin}{.27in}\setlength{\rightmargin}{.27in}}
+\begin{list}{}{\setlength{\leftmargin}{.25in}\setlength{\rightmargin}{.25in}}
 \item\relax
-When a coding agent leaves a project, what must survive for its replacement to face the same release decisions? We study a repository that records evidence independently of the agent. A handoff is exact if every subsequent sequence of inputs produces the same decisions as uninterrupted execution. For required checks ordered by prerequisites, we prove that the minimum number of distinguishable progress states equals the number of order ideals. Twelve independent checks require 4,096 states. The same checks in a chain require 13. We give sharp bounds in terms of concurrency and derive the optimal conservative one-bit summary. Exhaustive minimization agrees with the prediction on 5,231 partial orders. In a separate Git experiment, both branches pass all 4,950 invoice cases, yet their clean merge fails 1,230. A commit alone recovers two of four interrupted work states. Adding the tracked patch recovers all four. These results specify what an independent repository must remember to preserve its decisions. They give no guarantee that a replacement will finish the work.
+Organizations lose operational control over software engineering whenever governing rules, task custody, and verification state reside inside a transient AI provider, coding harness, or individual session. We present \textbf{Decapod} (\texttt{v0.208.0}, Rust, MIT), an open-source, repository-native governance kernel, together with \textbf{Memoria} (\texttt{v0.6.0}, Rust, MIT), a companion knowledge substrate, that locate policy, custody, and revision-bound evidence with the repository rather than its executors. We separate \emph{judgment} (human intent and policy), \emph{intelligence} (proposal and execution), and \emph{authority} (admission and protected effects), and formalize executor substitution as preservation of a declared observation vector under equivalent current authority and identical subsequent inputs. Under fixed-scope prerequisite-ordered checks, the minimum exact progress state equals the order-ideal lattice size $|\J(P)|$: twelve independent checks require $4{,}096$ distinguishable states whereas a serial chain requires $13$. We establish sharp width bounds, prove a weighted conservative codebook objective generalizing uniform one-bit verdict optimality and exhibiting non-uniform workloads where verdict-only summaries are strictly suboptimal, and verify every theorem against independent exhaustive oracles across $5{,}231$ partial orders and $4{,}140$ set partitions. We formalize coupled repository estates, prove component factorization and noninterference alongside a minimal counterexample where naive products of locally minimized monitors fail congruence, and establish conditional soundness for dependency-sensitive evidence reuse, joint-scope intersection across contexts, multi-layer policy overrides, linearized epoch revocation, and partition indistinguishability for revocation-sensitive shared acceptance. Controlled Git experiments confirm that branch-local checks do not compose---two branches each satisfy $4{,}950$ invoice cases while both clean merges fail $1{,}230$---and that commit-only restoration misclassifies two of four dirty/clean snapshots. Executable local controls on released Decapod~\texttt{v0.208.0} and Memoria~\texttt{v0.6.0} verify Ed25519-signed organization overlays, CLI/JSON-RPC handoff fencing, host-mediated causal witnesses, and separation of advisory recall from validation readiness, alongside re-examined archived Omnigent~\texttt{0.27.0} records. Every guarantee applies strictly to the specified mediated decision boundary, not to model competence, agent completion, or unmediated bypasses.
 \end{list}
-\section{Introduction}
-Two engineers leave identical notes on a release. \emph{Blocked. One check outstanding.} In the first case the tests passed and review is missing. In the second, review passed and the tests are missing. Tomorrow a reviewer approves the change. One release can proceed. The other still needs a test. Both notes were accurate.
 
-A company can replace the model, coding agent, execution host or contractor overnight. It may also lose the chat in which the departing engineer explained the block. The engineering question is whether the organization can still distinguish those two releases. Asking a successor to reconstruct intent from prose makes a release decision depend on the successor's interpretation.
+\section{Introduction and Governance Model}
+An enterprise engineering estate is rarely operated by one model, one coding harness, or one employment relationship. Employees, contractors, vendors, and automated workloads work concurrently across repositories that carry distinct architectural, operational, and regulatory rules. When an organization swaps model providers, rotates harnesses, or reassigns work across teams, governance fails if open obligations, custody, or verification provenance vanish with the departing chat session.
 
-We move that decision into a repository service with a durable record of scoped evidence. We then ask how much of the record can be removed before an observer can tell that a handoff occurred. This turns a claim about portability into a test with short counterexamples. A single subsequent approval can refute an otherwise convincing migration.
+Consider two release candidates marked \emph{blocked}. The first lacks a review; the second lacks a test. A reviewer approves both. Only the first may proceed. Both summaries were accurate, yet neither preserved the distinction on which the next decision depends.
 
-\textbf{Our claim.} For the decision problem defined here, the repository can replace every execution component and preserve its answers if and only if it can recover the distinctions that some future input can expose. An agent may leave. An outstanding obligation cannot silently leave with it.
+\lead{Thesis}The repository---not an AI provider, coding agent, harness, employee, or contractor---is the durable locus of engineering governance. Any authorized executor may propose work; the repository's accepted rules, current authority, custody, independently verified evidence, and protected acceptance boundary determine whether a contribution is eligible. Replacing the executor does not itself change the governing decision, whereas a legitimate change in current authority, candidate content, accepted base, or policy can change it. The organization retains its rules, commitments, and evidence independently of any vendor's conversation history.
 
-The title echoes Vaswani et al.~\cite{vaswani}. Here the component we seek to remove is dependence on the previous executor's private state \emph{at the release boundary}. We retain the work, the rules, the evidence and a separate authority that can enforce them.
-\newpage
-\section{What stays when an agent leaves}
-An \emph{executor} is the combination of model, agent implementation and execution host that proposes work. A \emph{governor} is the component that decides whether a proposed transition may affect a protected resource. A repository includes its independently administered services. A writable file of instructions cannot enforce a decision by itself.
+\lead{Judgment, intelligence, and authority}We separate three roles that contemporary agent systems frequently conflate~\cite{aae,authority}:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item \textbf{Judgment} establishes human intent, organizational constraints, and repository policy.
+\item \textbf{Intelligence} interprets context, generates candidate changes, and executes bounded work.
+\item \textbf{Authority} decides whether a proposed transition may produce a protected effect and records independently verified evidence.
+\end{enumerate}
+The title echoes Vaswani et al.~\cite{vaswani}: at the protected acceptance boundary, removing dependence on the prior executor's private state requires governing state, not larger context windows.
 
+\subsection{Formal Entities and Acceptance Boundary}
+Let a \emph{governing scope} be a tuple $x = (r, b, c, p, v)$ identifying the repository $r$, accepted base revision $b$, effective candidate state $c$ (exact tree, not merely a movable branch name or commit hash omitting dirty edits), effective policy revision $p$, and verifier revision $v$. Let an \emph{executor} $e$ be a concrete combination of model, agent implementation, and execution harness, distinct from the authenticating \emph{principal} and current \emph{authority context} $\alpha$ (identity, tenant, delegated scope, and live custody generation $g$). Let $S_x$ be the set of independently verified evidence receipts valid for $x$, and let $U$ be the set of unresolved external effects. A protected acceptance boundary evaluates
+\begin{equation}\label{eq:allow}
+  \Allow(x, \alpha) \;=\; \operatorname{Current}(x) \;\land\; \operatorname{Authorized}(\alpha, x) \;\land\; \operatorname{Settled}(x, U) \;\land\; \operatorname{Complete}_p(S_x).
+\end{equation}
+Here $\operatorname{Current}(x)$ verifies that $b$ still equals the accepted target ref; $\operatorname{Authorized}(\alpha, x)$ verifies current principal grants, delegation bounds, and active custody generation $g$; $\operatorname{Settled}(x, U)$ requires no unreconciled external effects blocking the transition; and $\operatorname{Complete}_p(S_x)$ verifies that every obligation demanded by $p$ is satisfied by valid receipts in $S_x$.
+
+\noindent\begin{minipage}{\linewidth}
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\sffamily\small,
- box/.style={draw=line,rounded corners=2pt,fill=white,inner sep=6pt,align=center},
- route/.style={draw=ink,->,line width=.8pt}]
-\node[box,minimum width=3.15cm] (a) at (0,1.07) {\textbf{Executor A}\\Codex via Omnigent};
-\node[box,minimum width=3.15cm] (b) at (0,-.65) {\textbf{Executor B}\\Fresh session};
-\draw[->,dashed,muted] (a.south) -- node[right,font=\sffamily\scriptsize]{replace} (b.north);
-\node[box,minimum width=4.0cm,fill=pale,draw=ocean] (g) at (5.1,.23) {\textbf{Repository governor}\\Check scope and authority\\Apply the current rule};
-\node[box,minimum width=3.05cm] (r) at (9.97,.23) {\textbf{Protected ref}\\Atomic update};
-\draw[route] (a.east) -- (g.west);
-\draw[route] (b.east) -- (g.west);
-\draw[route] (g.east) -- node[above,font=\sffamily\scriptsize]{if allowed} (r.west);
-\node[box,minimum width=4cm] (p) at (5.1,1.92) {\textbf{Independent checks}\\Receipts for this candidate};
-\draw[route] (p.south) -- (g.north);
-\node[box,minimum width=6.9cm] (d) at (5.1,-1.63) {\textbf{Durable project record}\\Snapshot, policy, decisions, receipts, open effects};
-\draw[<->,line width=.8pt,draw=ocean] (g.south) -- (d.north);
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\sffamily\footnotesize,
+ actor/.style={draw=line,rounded corners=2pt,fill=white,inner sep=4.5pt,align=center,minimum width=2.85cm},
+ gov/.style={draw=ocean,rounded corners=2pt,fill=pale,inner sep=5pt,align=center,minimum width=3.95cm},
+ refbox/.style={draw=line,rounded corners=2pt,fill=white,inner sep=4.5pt,align=center,minimum width=3.4cm},
+ edge/.style={->,draw=ink,line width=.75pt}]
+\node[actor] (e1) at (1.5,2.75) {\textbf{Employee}\\Agent / Harness A};
+\node[actor] (e2) at (5.35,2.75) {\textbf{Contractor}\\Custom Harness B};
+\node[actor] (e3) at (9.2,2.75) {\textbf{Vendor / Workload}\\CLI or JSON-RPC C};
+\draw[->,dashed,muted] (e1.east) -- node[above,font=\sffamily\scriptsize]{replace} node[below,font=\sffamily\scriptsize]{no chat/creds} (e2.west);
+
+\node[gov,minimum width=3.85cm] (g1) at (2.45,1.0) {\textbf{Repository 1 Governor}\\Policy $p_1$ (Base + Org + Override)\\Check $\alpha, g, x_1, S_{x_1}, U_1$};
+\node[gov,minimum width=3.85cm] (g2) at (8.25,1.0) {\textbf{Repository 2 Governor}\\Policy $p_2$ (Base + Org + Override)\\Check $\alpha, g, x_2, S_{x_2}, U_2$};
+\draw[<->,draw=ocean,line width=.72pt] (g1.east) -- node[above,font=\sffamily\scriptsize,text=muted]{coupled} node[below,font=\sffamily\scriptsize,text=muted]{if $e\in E$} (g2.west);
+
+\node[refbox] (r1) at (2.45,-.65) {\textbf{Protected Ref 1} --- Atomic update};
+\node[refbox] (r2) at (8.25,-.65) {\textbf{Protected Ref 2} --- Atomic update};
+
+\node[draw=rust!65,rounded corners=2pt,fill=warm,inner sep=5pt,align=center,minimum width=9.6cm] (org) at (5.35,-1.95) {\textbf{Verified Org Overlay + Authorized State \& Memoria}\\Signed org constraints; repo-bound private state; advisory knowledge (non-authoritative)};
+
+\draw[edge] (e1.south) -- (g1.north west);
+\draw[edge] (e2.south) -- (g1.north east);
+\draw[edge] (e2.south) -- (g2.north west);
+\draw[edge] (e3.south) -- (g2.north east);
+\draw[edge] (g1.south) -- node[right,font=\sffamily\scriptsize]{$\Allow$} (r1.north);
+\draw[edge] (g2.south) -- node[right,font=\sffamily\scriptsize]{$\Allow$} (r2.north);
+\draw[dashed,->,draw=muted] (org.west) -- ++(-.35,0) |- (g1.west);
+\draw[dashed,->,draw=muted] (org.east) -- ++(.35,0) |- (g2.east);
 \end{tikzpicture}
 \end{center}
-\figcap{1}{The proposed boundary. Either executor can submit work. Only the governor advances the protected ref. A successor authenticates in its own capacity. The arrow between executors transfers neither credentials nor conversation.}
+\figcap{1}{Repository-governed architecture across heterogeneous executors. Proposals from principals are scoped to current authority $\alpha$, never blanket fleet grants or global mediation. Each repository resolves its own effective policy beneath optional signed organization overlays and evaluates only the transitions actually mediated at its boundary.}
+\end{minipage}
 
-\subsection{Three questions with different evidence}
-\textbf{Can I reconstruct the work?}\enspace The project must be able to retrieve the exact files that were evaluated. A branch name can move. A commit can omit uncommitted edits. An identifier is useful only while the corresponding content remains available.
+\lead{Three distinct engineering questions}Governance separates three questions that require different evidence:
+(1)~\emph{Can I reconstruct the work?} Requires the exact effective file tree evaluated, not a movable branch name or a commit that omits uncommitted modifications.
+(2)~\emph{Can I explain the work?} Requires recorded architectural intent and rationale; code alone may implement a tax rounding rule without recording the contract clause that mandates it.
+(3)~\emph{May I publish the work?} Requires exact scope identity $x$, fresh independent receipts $S_x$, and \emph{current} principal authority $\alpha$. A replacement contractor may legitimately read committed engineering history yet be denied publication authority; denial in that case is correct behavior, not a handoff defect.
 
-\textbf{Can I explain the work?}\enspace The durable record must answer the questions the organization promises to answer. A decision to round tax once per invoice might cite a contract clause, a superseded alternative and the test that guards it. The code alone may implement the decision without preserving its reason. Adding a query for that reason increases the information the project must retain.
+\section{Protocol and Open-Source Reference Implementation}
+The model above is implemented today in two MIT-licensed Rust repositories that readers can obtain, inspect, and execute locally without a vendor account, hosted control plane, or mandatory LLM integration:
+\textbf{Decapod}~\texttt{v0.208.0} (source revision \texttt{37922d9e}~\cite{decapod}) and its companion knowledge substrate \textbf{Memoria}~\texttt{v0.6.0} (source revision \texttt{e6bc90fb}~\cite{memoria}).
 
-\textbf{May I publish the work?}\enspace A valid result names the repository, base, candidate, policy revision and evaluation procedure. The governor obtains the caller's current authority separately. A new contractor may retrieve the same authorized engineering record yet have fewer permissions. A denial in that case is the intended outcome.
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Protocol stage & Decapod \texttt{v0.208.0} surface & Verified source module (\texttt{37922d9e}) and limit\\
+\midrule
+Orientation \& effective rules & \texttt{decapod docs ingest}; \texttt{constitution overlay verify}; \texttt{.decapod/OVERRIDE.md} & \texttt{core/org\_overlay.rs}, \texttt{core/assets.rs}. 4-layer chain (embedded $\to$ signed Ed25519 org overlay $\to$ repo override $\to$ advisory Layer~4).\\
+Task custody \& delegation & \texttt{todo add/claim/handoff/delegate}; \texttt{workspace ensure} & \texttt{core/custody\_model.rs}, \texttt{core/effective\_grant.rs}, \texttt{core/compositional\_authority.rs}. Generation-fenced local/sidecar leases; isolated worktrees.\\
+Mediated execution & \texttt{decapod action write/exec/status/matrix}; \texttt{decapod rpc --stdin} & \texttt{core/action\_admission.rs}. Records \id{observed_host_mediated} or \id{observed_oci_isolation} causal witnesses; detects unwitnessed files.\\
+Verification \& receipts & \texttt{decapod validate}; \texttt{obligation}; \texttt{verify-admission} & \texttt{core/governed\_transition.rs}, \texttt{core/admission\_receipt.rs}, \texttt{core/obligation.rs}. Epistemic statuses \texttt{proven}, \texttt{failed}, \texttt{not\_proven}, \texttt{stale}, \texttt{unknown}.\\
+State separation & \texttt{decapod state status/init/migrate}; \texttt{config effective} & \texttt{core/sidecar\_state.rs}. Plane~1 (repo contract/specs), Planes~2--3 (private \texttt{<repo>.decapod} sidecar), Plane~4 (host witnesses).\\
+Knowledge \& provenance & \texttt{decapod memoria remember/recall}; standalone \texttt{memoria} & \texttt{plugins/memoria\_bridge.rs} + \texttt{memoria-core 0.6.0}~\cite{memoria}. Preserves attributable rationale; advisory recall grants zero authority.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\tabcap{1}{Protocol-to-source mapping pinned to Decapod~\texttt{v0.208.0} (\texttt{37922d9e}) and Memoria~\texttt{v0.6.0} (\texttt{e6bc90fb})~\cite{decapod,memoria,interop,continuity}. These entries document implemented interfaces and observed local behavior; direct unmediated Git commands or remote forge pushes outside external branch protection remain outside local kernel enforcement.}
+\end{minipage}
 
-\subsection{A release decision with an explicit scope}
-Write $x=(r,b,c,p,v)$ for repository, accepted base, effective candidate, governing rule and verifier revision. Let $S_x$ be the verified receipts valid for $x$. A minimal release rule is
+\lead{Repository-native does not mean public-branch storage}In Decapod's four-plane state model (\texttt{core/sidecar\_state.rs}), \emph{repository-native} binds identity, policy, and custody to a repository without requiring operational logs or private records on a public source branch. Plane~1 holds declarative tracked artifacts (\texttt{.decapod/config.toml}, \texttt{OVERRIDE.md}, \texttt{governance.json}, living specs). Planes~2 and~3 optionally reside in a separately authorized bare Git sidecar (\texttt{<repo>.decapod}, powered by \texttt{memoria-core}) holding task frontiers, atomic compare-and-swap (CAS) leases, advisory knowledge, and audit streams. Plane~4 remains host-local (nonces, session custody, filesystem witnesses). Access to public source does not grant access to private state; neither grants custody or publication authority.
+
+\lead{In-scope autonomy versus authorization changes}Within an admitted task, active custody generation, and bounded path/operation policy, an executor may iterate, edit through mediated actions, run validation, and remediate failures autonomously without routine human approval. Transitions that alter accepted policy, widen delegated scope, waive a required gate, or publish across a protected target boundary require an explicit, independently recorded authorization event.
+
+\subsection{Executable Local Walkthrough and Live Controls (\texttt{L1}--\texttt{L4})}
+To verify that the open-source implementation exhibits these boundaries today without any hosted account or model API, \repro{decapod_lifecycle.py}{\texttt{decapod\_lifecycle.py}} runs four automated controls directly against the released \texttt{decapod 0.208.0} and \texttt{memoria 0.6.0} binaries in fresh disposable Git repositories (offline verification in CI; live re-execution via \texttt{--live}):
+\begin{quote}\small\ttfamily\raggedright
+decapod init --headless --no-ci \&\& decapod docs ingest\\
+decapod constitution overlay verify --format json\\
+decapod session acquire --password-stdin --format json\\
+decapod todo add "<task>" \&\& decapod todo claim --id <id>\\
+decapod workspace ensure --branch agent/<agent>/<id>-<topic>\\
+decapod todo handoff --id <id> --to executor-rpc-b --summary "<handoff>"\\
+decapod action write --task-id <id> --path invoice.py --purpose "<why>" --content "..."\\
+decapod validate --format json
+\end{quote}
+Every control (\repro{decapod_lifecycle.json}{\id{decapod_lifecycle.json}}) passed live with zero LLM invocations (\id{new_live_model_trials}~$= 0$):
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\topsep}{2pt}
+\item \textbf{L1 (Signed Ed25519 org overlays across 4 repos):} A compliant repository extending \texttt{architecture/COMPLIANCE} verified cleanly; attempting to override a \texttt{non\_overridable} \texttt{architecture/AUTH} directive failed closed with \id{ORG_OVERLAY_NON_OVERRIDABLE_CONFLICT}; attempting to weaken \texttt{extend\_only} failed closed with \id{ORG_OVERLAY_EXTEND_ONLY_WEAKENING_REJECTED}; tampering with a directive body after signing failed verification.
+\item \textbf{L2 (Heterogeneous CLI vs.\ JSON-RPC clients, fencing, delegation):} Presenting Executor~A's password under Executor~B's identity failed with \id{AGENT_IDENTITY_FORGED}. Calling \texttt{validate} on protected \texttt{main} failed at \id{workspace_protection}. Executor~B's competing \texttt{todo claim} was blocked (\id{TASK_LEASE_HELD}). Executor~B recovered context read-only via \texttt{decapod rpc --stdin} (\texttt{context.resolve}) with a 64-hex \texttt{outputs\_hash} receipt and zero access to A's session. After \texttt{todo handoff} advanced \id{lease_generation} from $1$ to $2$, Executor~A's stale \texttt{todo renew} was fenced (\id{LEASE_FENCING_MISMATCH}), and Executor~B recorded a narrowed child delegation (\texttt{todo delegate}) restricting a contractor role to \texttt{invoice.py} with budget~$2$.
+\item \textbf{L3 (Host-mediated witnesses vs.\ unmediated bypass detection):} Under profile \id{host_mediated} (\id{observed_host_mediated}), \texttt{decapod action write} emitted \texttt{ADMITTED} with \id{witnessed_file_count}~$= 1$ and \id{unwitnessed_file_count}~$= 0$. Writing \id{unwitnessed_bypass.py} directly to disk immediately raised \id{unwitnessed_file_count} to~$1$. This boundary \emph{detects} unwitnessed writes and withholds readiness; it does not prevent an unconfined host process from writing bytes to disk.
+\item \textbf{L4 (Exact validation and Memoria separation):} \texttt{decapod validate} rejected the unproved worktree. Executor~A persisted the invoice rounding rule via \texttt{decapod memoria remember} (\texttt{memoria-core 0.6.0}) and Executor~B recalled it verbatim (\id{candidates_fetched}~$= 1$); re-running \texttt{decapod validate} remained rejected, confirming that advisory knowledge never confers validation readiness.
+\end{itemize}
+Four stronger boundaries are explicitly recorded as \texttt{not\_run}: live LLM API trials, remote GitHub protected-branch push enforcement (which requires external forge rules~\cite{host}), OCI container execution (\texttt{observed\_oci\_isolation}), and multi-host production estates.
+
+\section{Observable Governance, Exact Progress State, and Weighted Compression}
+We now formalize the exact information a governance interface must retain across executor replacement. The underlying automata minimization and poset combinatorics are classical~\cite{moore,nerode,dilworth}; our contribution is binding them to typed governance observation contracts, weighted conservative handoffs, and executable controls.
+
+\subsection{Observable Governance Monitor and Substitution Invariance}
+Fix a deterministic governance monitor $\M = (Q, q_0, \Sigma, \delta, \mathcal{O}, D)$ with initial state $q_0 \in Q$, finite typed event alphabet $\Sigma$ (representing recorded inputs---verified receipts, mutations, reconciliations, authority events, and submission probes---not model token streams), total transition function $\delta : Q \times \Sigma \to Q$, and declared observation vector $D : Q \to \mathcal{O}$. Partial alphabets are totalized by assigning explicit refusal or no-op transitions to premature, repeated, or unauthorized inputs; nondeterministic environmental outcomes enter as observed input symbols, keeping $\delta$ deterministic while allowing stochastic executors to propose different inputs.
+
+Write $D(h)$ for $D(\delta^*(q_0, h))$ after input history $h \in \Sigma^*$. For a rich interface,
 \[
-  \operatorname{Allow}(x,a)=
-  \operatorname{Current}(x)\land\operatorname{Authorized}(a,x)
-  \land \operatorname{Settled}(x)\land \operatorname{Complete}_p(S_x).
+  D(h) \;=\; (\text{verdict},\; \text{reason},\; \text{unresolved obligations},\; \text{effect status},\; \text{proof scope}\;[, \text{rationale}]).
 \]
-The governor checks this predicate at the point of update. A concurrent change to the base must cause a retry or refusal. An unresolved external action keeps the relevant operation pending until reconciliation. The state bounds below isolate the last term.
-\newpage
+Define contextual equivalence by agreement across every admissible continuation, including the empty word $\varepsilon$:
+\begin{equation}\label{eq:equiv}
+  h \equiv_D h' \quad\Longleftrightarrow\quad \forall u \in \Sigma^*,\; D(hu) = D(h'u).
+\end{equation}
+An exact handoff encodes $h$ into a recoverable state representation (counting every ledger, index, or pointer accessible to the successor, not merely a handoff message) from which a replacement executor under \emph{equivalent current authority} and identical future inputs $u$ receives identical observations $D(hu)$.
 
-\section{A test for exact replacement}
-Fix a deterministic monitor with an initial state, a total transition for each recorded input and a binary decision $D(h)$ after history $h$. We include a defined response to premature and repeated attempts. When environmental events matter, their observed values belong to the input. We compare identical future inputs with equivalent authority, including the same proposed content.
-\[
- h\equiv h' \quad\Longleftrightarrow\quad
- \forall u\in\Sigma^*,\ D(hu)=D(h'u).
- \tag{1}
-\]
-The empty continuation tests the current decision. Testing every prefix of a longer continuation also compares the intermediate decisions. A handoff encodes $h$ into a message from which a fresh monitor must compute $D(hu)$ for every $u$, with no further access to $h$. This definition places the information requirement on the entire recoverable system. A one-line pointer can suffice when it resolves to a complete ledger.
-
-\begin{lemma}[Distinguishable histories]
-An exact message must separate every pair of histories distinguished by some continuation. One value per equivalence class of (1) suffices.
-\end{lemma}
-\begin{proof}
-If two histories share a message, a deterministic successor given the same continuation must return the same answer. Conversely, equivalent histories remain equivalent after appending any symbol $a$, since $au$ was already a possible continuation. Thus the update $[h]\mapsto[ha]$ is well defined, and the empty continuation determines the output of each class. Induction on the remaining inputs gives exact recovery.
-\end{proof}
-This is classical machine distinguishability~\cite{moore}. The design choice is the observation. If the contract includes explanations, outstanding obligations or affected artifacts, replace $D$ with that output vector. A richer observation can split a class but cannot merge classes already separated by a release decision.
-
-\subsection{Required checks with prerequisites}
-Let $P$ be a finite partial order on $n\geq1$ required checks. A receipt for $i$ sets its bit exactly when each strict predecessor is already recorded. A repeated or premature receipt leaves state unchanged. Premature receipts are discarded. All receipts remain valid within this fixed scope. Submission observes whether every bit is set and leaves the state unchanged. A set $S$ is an \emph{order ideal} if $j\in S$ and $i\leq j$ imply $i\in S$.
-
-\begin{theorem}[Exact handoff size]\label{thm:ideal}
-The smallest exact progress record has $|\J(P)|$ states, where $\J(P)$ is the family of order ideals. The progress component alone requires $\lceil\log_2|\J(P)|\rceil$ fixed-width bits.
+\begin{theorem}[Exact Substitution and Observation Refinement]\label{thm:nerode}
+For any total deterministic governance monitor $\M$ with observation map $D$:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item \textbf{Necessity and sufficiency.} A recoverable representation preserves $D(hu)$ for all $u \in \Sigma^*$ if and only if it separates every pair of histories with $h \not\equiv_D h'$. The Nerode right-congruence quotient $Q_{\min}(D) = \{[h]_D : h \in \Sigma^*\}$ with transition $[h]_D \cdot a = [ha]_D$ and output $D([h]_D) = D(h)$ attains the minimum state cardinality.
+\item \textbf{Refinement monotonicity.} If observation map $D_2$ refines $D_1$ (i.e., $D_1 = \pi \circ D_2$ for some deterministic projection $\pi$), then $\equiv_{D_2} \,\subseteq\, \equiv_{D_1}$ and $|Q_{\min}(D_2)| \ge |Q_{\min}(D_1)|$.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-The empty set is an ideal. Every permitted transition preserves downward closure. Conversely, issue the members of an ideal in any topological order to reach it. For distinct ideals $S,S'$, orient the pair so that some $i$ lies in $S\setminus S'$. Issue precisely $P\setminus S$ in topological order. Starting at $S$, every prerequisite is present when needed and submission succeeds. Starting at $S'$, receipt $i$ never arrives. Submission fails. The lemma separates all reachable ideals. Indexing those ideals attains the bound.
+Part~(1) is the Moore--Nerode quotient theorem~\cite{moore,nerode}: if two histories map to identical recoverable state, any deterministic continuation $u$ yields identical outputs, so $h \equiv_D h'$; conversely, $h \equiv_D h'$ implies $ha \equiv_D h'a$ for every $a \in \Sigma$ since $au \in \Sigma^*$, making $[h]_D \cdot a = [ha]_D$ well defined, with $u=\varepsilon$ fixing the output and induction on $|u|$ establishing exact recovery.
+For Part~(2), if $h \equiv_{D_2} h'$ then for all $u \in \Sigma^*$, $D_2(hu) = D_2(h'u)$, hence $D_1(hu) = \pi(D_2(hu)) = \pi(D_2(h'u)) = D_1(h'u)$, giving $h \equiv_{D_1} h'$. Every $\equiv_{D_2}$-class is therefore a subset of a unique $\equiv_{D_1}$-class, so $|Q_{\min}(D_2)| \ge |Q_{\min}(D_1)|$.
 \end{proof}
-A witness needs at most $n-1$ receipts, since the chosen $S$ contains $i$. For an empty record versus a singleton ideal, the first acceptance needs at least $n-1$ more receipts, so this uniform bound is tight.
-\newpage
-\section{The cost of concurrency}
-Twelve independent obligations have $2^{12}=4{,}096$ possible completed subsets. Requiring a single sequence leaves only 13 prefixes. Both rules test twelve facts and both report a single bit at submission. The difference lies in which pasts a successor may still need to distinguish.
+
+\lead{Strict splits and constructive witnesses}Refinement can strictly increase required state. For a disjunctive policy requiring $A \lor B$ with permanent acceptance, a binary verdict collapses $\{A\}, \{B\}, \{A,B\}$ into one accepted class ($2$ minimal states), whereas exposing satisfied receipt identities separates all $4$ subsets. On a $32$-state extended governance monitor tracking receipt subset $S \subseteq \{A,B\}$, scope freshness, pending effect, and authority validity, binary verdict minimization requires $9$ states (distinguishing depth~$3$), whereas the rich observation vector $(\text{verdict}, \text{reason}, \text{unresolved}, \text{effect}, \text{scope})$ requires all $32$ states (depth~$0$). Independent BFS verification (\repro{formal_extensions.py}{\id{formal_extensions.py}}) confirms zero refinement violations across all $50$ partial orders ($n \le 4$) and produces shortest distinguishing continuations for collapsed check identity (\texttt{[rec\_A]} under binary verdict, empty word under rich vector), stale proof after candidate mutation, unresolved external effects, and active versus revoked principal authority on identical engineering state---establishing why executor replacement preserves $D$ only under equivalent current authority, while a change in actual authority legitimately changes $D$.
+
+\subsection{Fixed-Scope Progress and Prerequisite Partial Orders}
+Isolate the final term $\operatorname{Complete}_p(S_x)$ of~(\ref{eq:allow}) under four explicit assumptions: (i)~fixed scope $x$ and equivalent authority, (ii)~a finite prerequisite partial order $P$ on $n \ge 1$ required checks, (iii)~no receipt expiry or revocation within scope, and (iv)~premature receipts (arriving before all strict prerequisites are recorded) are discarded rather than queued. A subset $S \subseteq P$ is an \emph{order ideal} (downward-closed set) if $j \in S$ and $i \le_P j$ imply $i \in S$; write $\J(P)$ for the set of order ideals of $P$. Note that distinct prerequisite DAGs with the same transitive closure induce the same partial order $P$ and ideal count $|\J(P)|$.
+
+\begin{theorem}[Exact Progress State]\label{thm:ideal}
+Under assumptions (i)--(iv) with binary submission verdict $D(S) = \mathbf{1}[S = P]$, the minimal exact progress monitor has $|\J(P)|$ reachable states and requires $\lceil \log_2 |\J(P)| \rceil$ fixed-width logical bits. The uniform shortest distinguishing witness length is at most $n - 1$, and this bound is tight.
+\end{theorem}
+\begin{proof}
+The empty set $\varnothing$ is an order ideal, and recording $j$ only when all strict predecessors lie in $S$ preserves downward closure; conversely, any $S \in \J(P)$ is reachable by issuing $S$ in topological order. For distinct ideals $S \neq S'$, orient the pair so some $i \in S \setminus S'$, and issue $u = P \setminus S$ in topological order. From $S$, every prerequisite of every element in $P \setminus S$ is present when issued, so $S \cup u = P$ and submission succeeds; from $S'$, receipt $i$ never arrives, so $i \notin S' \cup u$ and submission fails. By Theorem~\ref{thm:nerode}, all $|\J(P)|$ ideals lie in distinct classes, and $|u| = |P \setminus S| \le n - 1$ since $i \in S$. Distinguishing $\varnothing$ from a minimal singleton $\{i\}$ requires at least $n - 1$ additional receipts to reach $P$, establishing tightness.
+\end{proof}
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=.93cm,>=Latex,
- chk/.style={circle,inner sep=0pt,minimum size=.55cm,fill=pale,draw=ocean,font=\sffamily\small\bfseries,text=ink},
+\begin{tikzpicture}[x=1cm,y=.9cm,>=Latex,
+ chk/.style={circle,inner sep=0pt,minimum size=.54cm,fill=pale,draw=ocean,font=\sffamily\small\bfseries,text=ink},
  edge/.style={->,draw=muted,line width=.72pt}]
-\foreach \x/\name/\states in {0/Sequence/4,4.28/Join/5,8.56/Independent/8}{
-\node[font=\sffamily\small\bfseries,text=ink] at (\x,1.25){\name};
-\node[font=\sffamily\small,text=muted] at (\x,-1.27){\states\ states};}
+\foreach \x/\name/\states in {0/Sequence ($w=1$)/4,4.35/Join ($w=2$)/5,8.7/Independent ($w=3$)/8}{
+\node[font=\sffamily\small\bfseries,text=ink] at (\x,1.15){\name};
+\node[font=\sffamily\small,text=muted] at (\x,-1.15){\states\ states};}
 \node[chk] (c1) at (-1,0) {A};
 \node[chk] (c2) at (0,0) {B};
 \node[chk] (c3) at (1,0) {C};
 \draw[edge] (c1) -- (c2);\draw[edge] (c2) -- (c3);
-\node[chk] (j1) at (3.62,.53){A};
-\node[chk] (j2) at (3.62,-.53){B};
-\node[chk] (j3) at (4.95,0){C};
+\node[chk] (j1) at (3.7,.5){A};
+\node[chk] (j2) at (3.7,-.5){B};
+\node[chk] (j3) at (5.0,0){C};
 \draw[edge] (j1) -- (j3);\draw[edge] (j2) -- (j3);
-\foreach \x/\n in {7.56/A,8.56/B,9.56/C}{\node[chk] at (\x,0){\n};}
-\foreach \x in {2.14,6.42}{\draw[line] (\x,-1.5) -- (\x,1.5);}
+\foreach \x/\n in {7.7/A,8.7/B,9.7/C}{\node[chk] at (\x,0){\n};}
+\foreach \x in {2.17,6.52}{\draw[line] (\x,-1.35) -- (\x,1.35);}
 \end{tikzpicture}
 \end{center}
-\figcap{2}{Each arrow denotes a prerequisite. In the middle policy, $C$ requires both $A$ and $B$. Its entire progress space is $\varnothing,\{A\},\{B\},\{A,B\},\{A,B,C\}$. The two singletons have the same count and different futures.}
+\figcap{2}{Prerequisite partial orders on three checks. In the join policy, $C$ requires both $A$ and $B$, yielding five ideals: $\varnothing, \{A\}, \{B\}, \{A,B\}, \{A,B,C\}$. The two singletons share count~$1$ yet have different admissible continuations.}
 
-The \emph{width} $w$ of a prerequisite order is the largest number of mutually incomparable checks. It measures potential parallelism. It does not measure the number of agents currently running. Orders of equal width can require different amounts of progress state.
+Let the \emph{width} $w$ of $P$ be the size of its largest antichain (maximum set of mutually incomparable checks). Width measures structural parallelism in the prerequisite order, not the number of running agents, and does not alone determine $|\J(P)|$.
 
-\begin{theorem}[Sharp bounds at fixed width]\label{thm:width}
-For $n=qw+r$, $0\leq r<w$, an $n$-check order of width $w$ satisfies
-\[
- \boxed{\quad 2^w+n-w\ \leq\ |\J(P)|\ \leq\ (q+2)^r(q+1)^{w-r}.\quad}
- \tag{2}
-\]
-Both bounds are attained for every $1\leq w\leq n$.
+\begin{theorem}[Sharp Width Bounds]\label{thm:width}
+For $n = qw + r$ with $0 \le r < w$, every $n$-check partial order $P$ of width $w$ satisfies
+\begin{equation}\label{eq:width}
+  2^w + n - w \;\le\; |\J(P)| \;\le\; (q+2)^r (q+1)^{w-r}.
+\end{equation}
+Both bounds are attained for every $1 \le w \le n$.
 \end{theorem}
 \begin{proof}
-An ideal is determined by its maximal elements, which form an antichain. Conversely, taking all predecessors of an antichain together with the antichain gives its unique ideal. A maximum antichain contributes all $2^w$ subsets. Each of the remaining $n-w$ elements contributes a distinct singleton. A chain of length $n-w$ below all members of a $w$-element antichain attains the lower bound.
-
-By Dilworth's theorem~\cite{dilworth}, partition $P$ into $w$ chains of lengths $\ell_j$. Each ideal selects one prefix per chain, so there are at most $\prod_j(\ell_j+1)$ possible ideals. Moving one element from a longer chain to one shorter by at least two increases the product. The maximum therefore has $r$ chains of length $q+1$ and the rest of length $q$. Disjoint chains of these lengths realize every prefix combination.
+Every order ideal corresponds bijectively to the antichain of its maximal elements. A maximum antichain of size $w$ contributes $2^w$ distinct subsets (hence $2^w$ ideals), and each of the $n - w$ elements outside it contributes a distinct principal ideal containing itself as unique maximal element, giving $|\J(P)| \ge 2^w + n - w$. Placing a chain of length $n - w$ strictly below a $w$-element antichain attains equality.
+For the upper bound, Dilworth's theorem~\cite{dilworth} partitions $P$ into $w$ chains of lengths $\ell_1, \dots, \ell_w$ summing to $n$. An ideal intersects each chain in a prefix, so $|\J(P)| \le \prod_{j=1}^w (\ell_j + 1)$. Balancing two chains with $\ell_a - \ell_b \ge 2$ strictly increases the product because $(\ell_a)(\ell_b+2) > (\ell_a+1)(\ell_b+1)$, maximizing the bound at $r$ chains of length $q+1$ and $w-r$ of length $q$. Disjoint chains of those lengths attain equality.
 \end{proof}
 
-\lead{Engineering consequence}A service that runs three independent pipelines of four stages can store three validated prefix lengths. Their 125 joint states fit in seven bits if packed together. A fourth pipeline, changes in dependencies or a rule allowing early results to wait in a queue change the calculation. Serializing tests to save bits would usually be a poor trade. What matters is which independent checks have finished.
+Twelve independent checks require $2^{12} = 4{,}096$ states ($12$ bits), whereas a serial chain requires $13$ ($4$ bits). At width $w = 3$, three independent pipelines of four stages require $5^3 = 125$ states ($7$ bits), whereas nine serial checks followed by three independent approvals require only $17$ states ($5$ bits). Adding a genuinely observed new obligation strictly increases $|\J(P)|$ (at least by~$1$, since the new maximal ideal is distinct from every ideal omitting it).
 
-For example, consider a second twelve-check workflow with the same width of three. Nine serial checks precede three independent approvals. Its first nine states are the incomplete serial prefixes. Once the ninth check passes there are eight possible approval subsets, for 17 states in all. Knowing only the number of checks and the peak parallelism would give the same description of both workflows.
-\newpage
+\subsection{Weighted Conservative Compression and Suboptimality of Verdict Bits}
+Suppose $n$ checks are independent, $S \subseteq [n]$ is recorded before an interruption, and $T \subseteq [n]$ arrives afterward (allowing overlap). Admission is exact iff $S \cup T = [n]$. Let $w : 2^{[n]} \times 2^{[n]} \to \mathbb{R}_{\ge 0}$ be a nonnegative workload weight over $(S, T)$ pairs. A deterministic $k$-message \emph{conservative} summary partitions $2^{[n]}$ into nonempty message fibers $\{F_m\}_{m=1}^k$ and never admits an ineligible pair (zero false admissions), trading space only for false refusals (redundant verification). Let $I_m = \bigcap_{S \in F_m} S$ be the certified intersection of fiber $F_m$.
 
-\section{How much work does a safe summary discard?}
-Suppose $n$ checks are independent. Let $S$ be the set observed before a single interruption and $T$ the set observed afterwards. A check can occur on both sides. The correct decision is $S\cup T=[n]$. For this section only, we give equal weight to all $4^n$ ordered pairs. Exactly $3^n$ deserve admission, since each label must occur before, after or on both sides.
-
-A \emph{conservative} summary permits false refusals but never a false admission. For message $m$ let $F_m$ be the nonempty family of old sets encoded by $m$ and define $I_m=\bigcap_{S\in F_m} S$. The successor observes $m$ and all of $T$.
-
-\begin{proposition}[What a message certifies]\label{prop:intersection}
-The most permissive conservative decoder admits exactly when $I_m\cup T=[n]$. For a fixed encoding, its number of correct admissions is
-\[
-       \sum_m |F_m|\,2^{|I_m|}.
-       \tag{3}
-\]
-\end{proposition}
-\begin{proof}
-Each missing label outside $T$ must have occurred in every possible old set. Otherwise choose a compatible past without that label to witness a false admission. Conversely, when all missing labels lie in $I_m$, every compatible past suffices. Each $T$ must contain $[n]\setminus I_m$ and may choose any subset of $I_m$, giving (3).
-\end{proof}
-
-\begin{theorem}[Best conservative bit]\label{thm:bit}
-For $n\geq1$, retaining only the prior pass or fail verdict achieves the largest possible number of correct admissions among deterministic one-bit conservative summaries. It preserves $2^{n+1}-1$ of $3^n$ eligible pairs.
+\begin{theorem}[Weighted Conservative Codebook Objective]\label{thm:weighted}
+For any partition $\{F_m\}_{m=1}^k$ of $2^{[n]}$ and any nonnegative weight function $w(S, T) \ge 0$:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item The maximal conservative decoder admits $(m, T)$ if and only if $I_m \cup T = [n]$, achieving weighted certified admission value
+\begin{equation}\label{eq:weighted}
+  V_w(\{F_m\}) \;=\; \sum_{m=1}^{k} \sum_{S \in F_m} \sum_{\substack{T \subseteq [n] \\ I_m \cup T = [n]}} w(S, T).
+\end{equation}
+\item The optimal $k$-message conservative value $V_w^*(k)$ is monotone nondecreasing in $k \in \{1, \dots, 2^n\}$ with zero false admissions throughout, attaining full exact admission at $k = 2^n$.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-The cell containing the empty set certifies no labels. If the other cell certifies $d$ labels, it contains at most $2^{n-d}$ old sets. Relative to requiring every future check again, the improvement is at most $2^{n-d}(2^d-1)=2^n-2^{n-d}$. The upper bound is largest at $d=n$, achieved by giving the fully complete state its own bit value. Add back the $2^n$ admitted pairs with $T=[n]$.
+To guarantee zero false admissions on $(m, T)$, every $S \in F_m$ must satisfy $S \cup T = [n]$, i.e., every missing check $i \notin T$ must satisfy $i \in S$ for all $S \in F_m$, which is equivalent to $[n] \setminus T \subseteq \bigcap_{S \in F_m} S = I_m$, i.e., $I_m \cup T = [n]$. Summing $w(S, T)$ over all $(S, T)$ pairs with $S \in F_m$ and $I_m \cup T = [n]$ gives~(\ref{eq:weighted}). Splitting any fiber $F_m$ into two nonempty sub-fibers $F', F''$ satisfies $I_{F'} \supseteq I_m$ and $I_{F''} \supseteq I_m$, which only enlarges the set of admitted $T$ for every $S \in F_m$; since $w \ge 0$, $V_w^*(k+1) \ge V_w^*(k)$. At $k = 2^n$, singleton fibers yield $I_{\{S\}} = S$, recovering every eligible pair.
 \end{proof}
 
-\subsection{Why a count can waste a second bit}
-For independent checks, a count below $n$ is consistent with the absence of any particular label. Its certified intersection is empty. A conservative count therefore preserves exactly as many admissions as the verdict. Summing the counts instead can accept a repeated test in place of a missing review.
+\begin{corollary}[Uniform One-Bit Verdict Optimality vs.\ Skewed Counterexamples]\label{cor:bit}
+Under uniform weights $w \equiv 1$, (\ref{eq:weighted}) reduces to $\sum_{m=1}^k |F_m|\,2^{|I_m|}$, and for every $n \ge 1$ the unique optimal one-bit ($k=2$) conservative summary retains only the prior verdict ($\mathbf{1}[S = [n]]$), preserving $2^{n+1} - 1$ of $3^n$ eligible pairs. Under non-uniform weights, however, the verdict-only bit can be strictly suboptimal.
+\end{corollary}
+\begin{proof}
+Under $w \equiv 1$, each $T$ with $I_m \cup T = [n]$ must contain $[n] \setminus I_m$ and may choose any subset of $I_m$, giving $2^{|I_m|}$ choices per $S \in F_m$. For $k=2$, the fiber containing $\varnothing$ certifies $I_0 = \varnothing$. If the other fiber certifies $|I_1| = d$ checks, it contains at most $2^{n-d}$ sets $S$, improving over the $2^n$ pairs with $T = [n]$ by at most $2^{n-d}(2^d - 1) = 2^n - 2^{n-d}$, uniquely maximized at $d = n$ ($F_1 = \{[n]\}$), yielding $2^{n+1} - 1$ of $3^n$ eligible pairs. For non-uniform weights, set $n = 3$ and place weight $w(\{A\}, \{B,C\}) = 11$, $w(\{A,B\}, \{C\}) = 11$, $w(\{A,C\}, \{B\}) = 11$, and $w = 1$ elsewhere (total eligible weight~$57$). The verdict-only bit scores $15$, whereas the one-bit codebook certifying $I_1 = \{A,B\}$ (or $\{A,C\}$) scores $24 > 15$ with zero false admissions.
+\end{proof}
 
-With three checks, two bits can do better. Use one bit for $A$ and the second for completion of \emph{both} $B$ and $C$. The two groups contribute 3 and 7 accepted pairs respectively, for $3\cdot7=21$ of 27. Storing the count from zero to three uses the same space and preserves 15. The advantage comes from selecting which facts remain distinguishable.
+Even when optimal under uniform weights, a one-bit verdict retains only $(2^{13}-1)/3^{12} = 8{,}191 / 531{,}441 \approx 1.54\%$ of eligible pairs at $n = 12$. Storing a conservative count below $n$ wastes its extra bits because its fiber intersection is still $\varnothing$, preserving the same $15/27$ pairs as one bit at $n=3$; adding counts instead admits $15$ ineligible pairs by double-counting repeated checks.
 
-For general $n$, even the best conservative bit retains a fraction $(2^{n+1}-1)/3^n$ of eligible pairs. With twelve parallel checks that is $8{,}191/531{,}441$, about $1.54\%$. A green or red badge can be optimal for its size and still be a poor record of progress.
-
-\lead{Scope}Uniform weighting defines a reproducible loss function. Under a skewed workload a different bit can win. If only $S=\{A\},T=\{B\}$ occurs, recording the presence of $A$ preserves that admission and a conservative verdict loses it.
-\newpage
-
-\section{Exhaustive evaluation}
-\lead{State minimization}For $n=1,\ldots,6$ we enumerate each subset of increasing label pairs and retain exactly the transitive relations. Every finite partial order admits such a labeling. Isomorphic orders can appear more than once. We traverse every reachable state, including repeated and premature inputs. A second procedure partitions states by verdict and repeatedly splits each block according to the successor blocks for each label. Once stable, this partition gives the minimum deterministic machine for (1). A third procedure tests every subset for downward closure.
+\subsection{Exhaustive Finite Verification}
+We verify Theorems~\ref{thm:ideal}--\ref{thm:weighted} and Corollary~\ref{cor:bit} independently via three scripts: \repro{monitor.py}{\texttt{monitor.py}} enumerates all naturally labeled partial orders for $n = 1, \dots, 6$ and cross-checks BFS reachability, Moore minimization, and direct downward-closure testing; \repro{compression.py}{\texttt{compression.py}} searches all $2^{2^n-1}$ uniform codebooks through $n=4$ and all set partitions through $n=3$; and \repro{formal_extensions.py}{\texttt{formal\_extensions.py}} verifies weighted codebooks against an independent Bell($8$)=$4{,}140$ set-partition oracle across uniform and two skewed workloads.
 
 \begin{center}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
 \toprule
-Checks & Relations & Orders & Reachable states & Minimal states & Ideals\\
+Checks $n$ & Candidate relations & Partial orders & Reachable states & Minimal states & Ideals $|\J(P)|$\\
 \midrule
 1 & 1 & 1 & 2 & 2 & 2\\
 2 & 2 & 2 & 7 & 7 & 7\\
@@ -251,51 +322,73 @@ Total & 33,867 & 5,231 & 101,658 & 101,658 & 101,658\\
 \bottomrule
 \end{tabular*}
 \end{center}
-\tabcap{1}{Counts summed across naturally labeled orders. The replay checks each order separately. Adding a largest label above exactly one ideal gives the next size's order count, an independent check on the shift between columns.}
-
-The monitor traversed 604,252 receipt transitions. Every order satisfied (2). Both extrema appeared for all 21 size and width pairs. At size six the ranges, in order of increasing width, were $7$, $8$--$16$, $11$--$27$, $18$--$36$, $33$--$48$ and $64$. Of the 28 pairs of three-check independent states, seven differed immediately, fifteen required one more receipt and six required two.
+\tabcap{2}{Exhaustive state-minimization check across all $5{,}231$ naturally labeled partial orders ($n=1..6$, $604{,}252$ receipt transitions, zero mismatches; \repro{monitor.json}{\texttt{monitor.json}}). All $21$ size-width extrema in~(\ref{eq:width}) were attained; at $n=6$, ideal counts by width $w=1..6$ spanned $7$, $8\text{--}16$, $11\text{--}27$, $18\text{--}36$, $33\text{--}48$, and $64$.}
 
 \begin{center}
-\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Progress retained & Bits & Admitted & False admits & False refusals\\
+$n=3$ summary policy & Bits & Uniform ($/27$) & False admits & Skewed-A ($/57$) & Two-phase ($/51$)\\
 \midrule
-Nothing, repeat all & 0 & 8 & 0 & 19\\
-Verdict, conservative & 1 & 15 & 0 & 12\\
-Count, conservative & 2 & 15 & 0 & 12\\
-Count, add and threshold & 2 & 42 & 15 & 0\\
-Two groups, conservative & 2 & 21 & 0 & 6\\
-Receipt identities & 3 & 27 & 0 & 0\\
+Nothing (repeat all) & 0 & 8 & 0 & 8 & 8\\
+Verdict only, conservative & 1 & \textbf{15} & 0 & 15 & 15\\
+Count, conservative & 2 & 15 & 0 & 15 & 15\\
+Count, add and threshold & 2 & 42 (15 bad) & \textcolor{rust}{15} & --- & ---\\
+Optimal 1-bit for workload & 1 & 15 & 0 & \textbf{24} & \textbf{38}\\
+Optimal 2-bit for workload & 2 & \textbf{21} & 0 & \textbf{48} & \textbf{45}\\
+Full receipt identities & 3 & 27 & 0 & 57 & 51\\
 \bottomrule
 \end{tabular*}
 \end{center}
-\tabcap{2}{All 64 old and future set pairs for three independent requirements. Every row sees the same future set. A false refusal delays an eligible submission even if another run could recover the evidence.}
+\tabcap{3}{Exact conservative compression on $n=3$ independent checks across uniform weights (\repro{compression.json}{compression data}) and two skewed workloads verified against all $4{,}140$ set partitions (\repro{formal_extensions.json}{oracle results}). At $n=4$ under uniform weights, optimal scores for $0..4$ bits are $16, 31, 49, 66, 81$ of $81$ eligible pairs.}
 
-\lead{Optimal summaries}Each message certifies an intersection $I_m\subseteq S$. We can enumerate candidate sets of these certificates, always including $\varnothing$, and encode each $S$ by a largest contained certificate. This covers the optimum by (3). Conversely, every such code is conservative because it certifies only recorded labels. We searched all $2^{2^n-1}$ codebooks for each $n\leq4$ and checked against all set partitions through $n=3$. The best three-check two-bit code admits 21. At four checks the best scores for zero through four bits are 16, 31, 49, 66 and 81 out of 81 eligible pairs. These are finite optima under the stated weights.
-\newpage
-\section{When a passing result belongs to the wrong work}
-The proofs hold the candidate fixed. We now remove that assumption in two controlled ways. We combine changes and interrupt work between commits. This new offline experiment adapts a grouping example from earlier Decapod controls~\cite{controls}. It uses real Git operations on two small programs. No model generates the changes.
+\section{Evidence Applicability, Composition, and Coupled Estates}
+The theorems of Section~3 hold the candidate $c$, base $b$, and single-repository scope fixed. Real engineering combines concurrent branches, interrupts work between commits, reuses cached evidence selectively, and spans multi-repository estates. We characterize each boundary formally and test it with executable controls.
 
-\subsection{An invoice that gains a cent}
-The invoice contains a 20-cent exempt item and taxable lines totaling $t$ cents. The specified rule rounds the total tax once, half up, at five percent. All arithmetic uses integers. Write $R(t)=\lfloor(5t+50)/100\rfloor$. Splitting one taxable line into two equivalent lines must leave the invoice total unchanged.
+\subsection{Dependency-Sensitive Evidence Reuse and Joint-Scope Applicability}
+An evidence receipt $r = (\phi, x, \operatorname{dep}(\phi), \text{status}, \text{witness})$ is an independently produced historical record. A cryptographic signature on $r$ authenticates provenance and tamper-resistance; it does not establish semantic truth of $\phi$ or applicability to a mutated candidate $x'$. Let $G_{\text{dep}}$ map input artifacts/policies $I$ to obligations $\Phi$, and for a set of changed inputs $\Delta \subseteq I$ between $x$ and $x'$, let $\Aff(\Delta) \subseteq \Phi$ be the set of obligations reachable from $\Delta$ in $G_{\text{dep}}$.
 
-The base groups all lines together and computes tax on the sum of the groups. Branch A changes the tax function to round each group separately. There is still only one group. Branch B changes the grouping function to group by line. The original tax function still sums before rounding. Git merges the two files cleanly in either order. The merged program rounds each line separately.
+\begin{theorem}[Conditional Soundness of Selective Evidence Reuse]\label{thm:reuse}
+Suppose verifier and policy revisions for obligation $\phi$ are unchanged between $x$ and $x'$. If $G_{\text{dep}}$ is semantically complete for $\phi$---that is, $\phi$'s truth value depends solely on inputs in its declared dependency closure $\operatorname{dep}^*(\phi)$---and $\phi \notin \Aff(\Delta)$, then reusing a valid passing receipt for $\phi$ from $x$ on $x'$ cannot introduce a false admission. Conversely, omitting a single active semantic dependency from $G_{\text{dep}}$ admits false reuse.
+\end{theorem}
+\begin{proof}
+If $\phi \notin \Aff(\Delta)$, then $\operatorname{dep}^*(\phi) \cap \Delta = \varnothing$, so all inputs on which $\phi$ semantically depends are identical in $x$ and $x'$; because the verifier and policy predicates for $\phi$ are unchanged, $\phi(x') = \phi(x) = 1$. For the converse, take $6$ inputs (\texttt{groups.py}, \texttt{tax.py}, config, docs, policy, env) and $5$ obligations; omitting the edge $\texttt{groups.py} \to \phi_{\text{invoice}}$ leaves $\phi_{\text{invoice}} \notin \Aff(\{\texttt{groups.py}\})$ even when changing \texttt{groups.py} breaks the invoice invariant.
+\end{proof}
+
+Exhaustive evaluation over all $2^6 = 64$ mutation masks ($320$ obligation evaluations in \repro{formal_extensions.json}{\id{formal_extensions.json}}) confirms that a complete graph safely reuses $120$ receipts with $0$ false reuses, whereas omitting $\texttt{groups.py} \to \phi_{\text{invoice}}$ causes $16$ false reuses. Selective recomputation is sound only under dependency completeness; it never weakens a gate.
+
+A second composition hazard arises even when every individual receipt is valid in \emph{some} context. Let $\X$ be a finite universe of $m$ target governance scopes (e.g., policy and base configurations), and let each receipt $r_i$ carry its valid applicability set $\Gamma(r_i) \subseteq \X$.
+
+\begin{proposition}[Joint-Scope Applicability vs.\ Pairwise Compatibility]\label{prop:joint}
+A conjunctive admission gate requiring receipts $\{r_1, \dots, r_k\}$ for target $x^* \in \X$ requires both $x^* \in \bigcap_{i=1}^k \Gamma(r_i)$ and $\operatorname{Authorized}(\alpha, x^*)$. Neither individual validity ($\forall i,\, \Gamma(r_i) \neq \varnothing$) nor pairwise compatibility ($\forall i < j,\, \Gamma(r_i) \cap \Gamma(r_j) \neq \varnothing$) implies joint applicability. For $k = 3$ nonempty receipt scopes over $m$ contexts, exactly
+\begin{equation}\label{eq:triple}
+  7^m - 3 \cdot 6^m + 3 \cdot 5^m - 4^m
+\end{equation}
+ordered triples are pairwise compatible yet have empty joint intersection.
+\end{proposition}
+\begin{proof}
+To make $\Gamma_1 \cap \Gamma_2 \cap \Gamma_3 = \varnothing$, each of the $m$ contexts chooses one of $7$ membership patterns (all subsets of $\{1,2,3\}$ except $\{1,2,3\}$), giving $7^m$ triples. Pairwise nonemptiness requires each of the three two-element patterns $\{1,2\}, \{2,3\}, \{1,3\}$ to appear at least once (which automatically guarantees each $\Gamma_i \neq \varnothing$). Inclusion--exclusion over those three patterns yields $7^m - 3\cdot 6^m + 3\cdot 5^m - 4^m$. For $m \ge 3$, the triple $\Gamma_1 = \{x_0, x_1\}, \Gamma_2 = \{x_0, x_2\}, \Gamma_3 = \{x_1, x_2\}$ witnesses pairwise compatibility with empty joint intersection. Even when $x^* \in \bigcap_i \Gamma(r_i)$, (\ref{eq:allow}) still denies admission whenever $\operatorname{Authorized}(\alpha, x^*) = 0$.
+\end{proof}
+
+\lead{Relation to DL-RES-007}Raber~\cite{composition} identifies this common-context witness-intersection failure in replicated knowledge graphs (epistemic interleaving). Proposition~\ref{prop:joint} establishes the independent governance bridge: at $m = 3$, $6$ of $343$ triples are pairwise compatible with empty joint scope; at $m = 4$, $132$ of $3{,}375$ fail jointly, while all $1{,}695$ jointly applicable triples still reject unauthorized callers (\repro{formal_extensions.json}{\texttt{formal\_extensions.json}}). Knowledge support in a replicated graph is distinct from governance authorization; we neither transport empirical runtime counts from~\cite{composition} nor claim Memoria runtime qualification from this finite model.
+
+\subsection{Controlled Git Non-Composition and Interruption Experiments}
+We test two operational violations of fixed-candidate assumptions using real disposable Git repositories (\repro{git_trial.py}{\texttt{git\_trial.py}}, adapting a grouping control from~\cite{controls}, zero model calls).
+
+\lead{Passing branches need not compose}An invoice carries a $20$-cent exempt item and taxable lines summing to $t$ cents; policy rounds total tax once, half up, at $5\%$: $R(t) = \lfloor (5t + 50)/100 \rfloor$. Splitting a taxable line into $(i, t-i)$ must preserve the invoice total. The base groups all lines together and sums groups before rounding. Branch~A modifies \texttt{tax.py} to round each group separately (safe while only one group exists). Branch~B modifies \texttt{groups.py} to put each line in its own group (safe while \texttt{tax.py} sums first). Git merges both branches cleanly in either order (\texttt{ab} and \texttt{ba}), producing identical tree \texttt{88493eca9d3b}, yet the combined program rounds every line separately:
 \[
-  R(20)=1,\qquad R(10)+R(10)=2,\qquad
-  \underbrace{20+20+1}_{\text{one line}}=41,\quad
-  \underbrace{20+10+10+2}_{\text{two lines}}=42.
+  R(20)=1,\quad R(10)+R(10)=2,\quad
+  \underbrace{20+20+1}_{\text{one line}}=41,\quad \underbrace{20+10+10+2}_{\text{two lines}}=42.
 \]
-For each $t=2,\ldots,100$ and $i=1,\ldots,t-1$ an external evaluator compares lines $(i,t-i)$ with $(t)$. This gives 4,950 ordered splits. The base and each branch pass all cases. Each merge undercharges by one cent in 675 cases and overcharges by one in 555. Both yield tree \texttt{88493eca9d3b}. The two orders check reproducibility of the composition. They do not double the sample size.
+Across all $4{,}950$ ordered splits ($t = 2, \dots, 100$, $i = 1, \dots, t-1$), base, Branch~A, and Branch~B pass $4{,}950/4{,}950$, while both clean merges fail $1{,}230/4{,}950$ ($675$ undercharges and $555$ overcharges by $1$ cent). Branch-local green checks and conflict-free merges do not entail aggregate invariants; an independent verifier must evaluate the actual combined candidate, unless an explicit assume--guarantee composition rule~\cite{misra} proves entailment.
 
-\subsection{An interruption that loses a repair}
-From the merged checkout we save four states, then remove the producer's working copy. Separate processes restore each from a Git bundle alone and from the bundle plus a tracked binary diff. A temporary index measures the effective tree. An independent process reruns the evaluator on every restore.
+\lead{Commit identity is not effective tree identity}From the merged checkout we capture four snapshots, destroy the producer's working copy, and restore in separate processes from (a)~a Git commit bundle alone and (b)~the bundle plus a tracked binary diff.
 
 \begin{center}
 \small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
 \toprule
-Producer state & Original & Commit only & Commit and patch\\
+Producer snapshot & Original check & Restore: commit only & Restore: commit + tracked patch\\
 \midrule
 Committed merge & Fail & Fail & Fail\\
 Uncommitted repair & Pass & \textcolor{rust}{Fail} & Pass\\
@@ -304,50 +397,108 @@ Uncommitted regression & Fail & \textcolor{rust}{Pass} & Fail\\
 \bottomrule
 \end{tabular*}
 \end{center}
-\tabcap{3}{The commit identifier matches in all eight restores. The effective tree matches in six. Rows one and two share a commit, as do rows three and four. Their results disagree within each pair.}
+\tabcap{4}{Controlled interruption and restoration across four snapshots sharing two commit hashes (\repro{git_trial.json}{\texttt{git\_trial.json}}). Commit-only restoration matches $2/4$ effective trees, producing $1$ stale pass and $1$ stale failure; adding the tracked patch matches $4/4$ for these two tracked files (untracked files, staged/unstaged splits, and external state still require separate capture or refusal to resume).}
 
-A cache keyed only by the commit would misapply one pass and one failure between the paired states. The experiment computes that consequence from observations. It does not exercise a production cache. The patch covers these two tracked source files. Untracked assets, submodules, dependencies, external effects and the distinction between staged and unstaged changes require separate capture or an explicit refusal to resume.
-\newpage
+\subsection{Independent vs.\ Coupled Enterprise Estates and Scaling}
+An enterprise estate consists of $k$ repositories modeled as a hypergraph $H = (V, E)$, where vertices $j \in \{1, \dots, k\}$ are repositories with local states $S_j$ and hyperedges $e \in E$ capture cross-repository dependency constraints, shared policy revisions, shared grants, or joint delivery obligations.
 
-\section{What the Omnigent evidence establishes}
-The motivation for the Git trial came from an earlier qualification of Omnigent 0.27.0 with Decapod 0.199.0~\cite{host,packet}. That work used an unmodified host and added no integration code. We re-examine its archived public records here. The historical invoice task used a different fixture and evaluator from the Git trial in Section 7.
+\begin{theorem}[Independent Factorization, Coupled Bound, and Non-Congruence]\label{thm:estate}
+Let $H = (V, E)$ be a deterministic $k$-repository estate with tagged repository inputs and vector observations.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item \textbf{Independent product.} If $E = \varnothing$, input alphabets are disjoint and strictly coordinate-local, and local monitors have $m_j$ reachable equivalence classes, then the minimal estate monitor has exactly $\prod_{j=1}^k m_j$ classes ($\lceil \sum_{j=1}^k \log_2 m_j \rceil$ logical bits).
+\item \textbf{Coupled upper bound and component noninterference.} If local states $(S_1, \dots, S_k)$ together with a shared boundary summary $B$ are transition- and observation-sufficient for $H$, then $|Q_{\min}(H)| \le |\Reach(B \times \prod_{j=1}^k S_j)|$. Whenever $H$ decomposes into disconnected components $C_1, \dots, C_c$ with disjoint input footprints, authority boundaries, and component-factored observations, $|Q_{\min}(H)| = \prod_{\ell=1}^c |Q_{\min}(C_\ell)|$ and noninterference holds between distinct components.
+\item \textbf{Failure of naive local minimization.} Local minimal quotients cannot in general be substituted into a coupled product: there exists a $2$-repository coupled estate with local minimal sizes $m_1 = 2, m_2 = 2$ whose naive product ($4$ states) violates congruence and admits invalid transitions, while exact global minimization requires $6$ states.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1)~Concatenating coordinatewise histories reaches every tuple of local classes; any two distinct tuples differ in some coordinate $j$, and a local distinguishing continuation for coordinate $j$ distinguishes the observation vector while leaving all other coordinates unchanged; equal tuples remain identical under every tagged continuation by coordinatewise transitions.
+(2)~Sufficiency means $(S_1, \dots, S_k, B)$ realizes the estate monitor, so its reachable quotient cannot exceed $|\Reach(B \times \prod_j S_j)|$. For disconnected components $C_1, \dots, C_c$, the argument of~(1) applies at the component level, and disjoint footprints guarantee that events in $C_\ell$ leave observations in $C_{\ell'}$ ($\ell' \neq \ell$) invariant~\cite{goguen}.
+(3)~Let Repository~1 have states $\{\text{unverified}, v_1, v_2\}$ where both $v_1$ and $v_2$ pass Repository~1's local check (local minimal size $m_1 = 2$, collapsing $v_1 \equiv_{\text{loc}} v_2$). Let Repository~2 have local states $\{\text{unverified}, \text{pass}_2\}$ ($m_2 = 2$), with coupled delivery requiring $\text{pass}_2$ \emph{and} Repository~1 at schema~$v_1$. From $(v_1, \text{unverified})$ and $(v_2, \text{unverified})$, the continuation \texttt{[r2\_pass]} yields admission on the first and refusal on the second. Collapsing $v_1$ and $v_2$ breaks congruence; exact global minimization requires $3 \times 2 = 6$ states.
+\end{proof}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.95cm,>=Latex,font=\sffamily\footnotesize,
+ st/.style={draw=ocean,rounded corners=2pt,fill=pale,inner sep=4pt,align=center,minimum width=1.6cm},
+ bad/.style={draw=rust,rounded corners=2pt,fill=warm,inner sep=4pt,align=center,minimum width=2.25cm},
+ edge/.style={->,draw=ink,line width=.72pt}]
+\node[font=\sffamily\footnotesize\bfseries,text=ink] at (1.7,1.88) {Repository 1 (local $m_1 = 2$)};
+\node[st] (u) at (0,.55) {\texttt{unverified}\\$D_1=0$};
+\node[st] (v1) at (2.8,1.02) {\texttt{passed\_v1}\\$D_1=1$};
+\node[st] (v2) at (2.8,-.05) {\texttt{passed\_v2}\\$D_1=1$};
+\draw[dashed,rust,rounded corners=3pt] (1.85,-.48) rectangle (3.75,1.46);
+\node[font=\sffamily\scriptsize,text=rust] at (2.8,-.75) {collapsed locally};
+\draw[edge] (u) -- (v1);
+\draw[edge] (u) -- (v2);
+
+\node[font=\sffamily\footnotesize\bfseries,text=ink] at (7.6,1.88) {Coupled Repo 2 delivery ($q_2=\text{pass}_2 \land q_1 = v_1$)};
+\node[st,minimum width=2.25cm] (ok) at (7.6,1.02) {$(v_1,\text{pass}_2) \Rightarrow \textbf{Admit}$};
+\node[bad] (no) at (7.6,-.05) {$(v_2,\text{pass}_2) \Rightarrow \textbf{Refuse}$};
+\draw[edge] (v1.east) -- node[above,font=\sffamily\scriptsize]{\texttt{r2\_pass}} (ok.west);
+\draw[edge] (v2.east) -- node[above,font=\sffamily\scriptsize]{\texttt{r2\_pass}} (no.west);
+\end{tikzpicture}
+\end{center}
+\figcap{3}{Minimal counterexample to naive local minimization in a coupled estate (Theorem~\ref{thm:estate}(3)). Local minimization collapses \texttt{passed\_v1} and \texttt{passed\_v2} into one passing class ($2 \times 2 = 4$ naive states), erasing the schema binding on which Repository~2's coupled admission depends ($6$ exact minimal states).}
+\end{minipage}
+
+Finite verification confirms all three parts: \repro{estate.json}{\texttt{estate.json}} exhaustively validates $3{,}500$ independent estates ($2{,}500$ pairs of size $\le 4$ and $1{,}000$ triples of size $\le 3$; $282{,}485$ reachable and minimal states, $2{,}249{,}576$ transitions, $0$ mismatches). \repro{formal_extensions.json}{\texttt{formal\_extensions.json}} independently verifies the $4$-vs-$6$ non-congruence counterexample, exact disconnected factorization ($6 \times 3 = 18$, $0$ noninterference violations), a $3$-repository shared-policy star where the boundary upper bound is strict ($120 < 2 \cdot 4^3 = 128$, because all $8$ states where every repo already satisfies check~$B$ become epoch-indistinguishable), and a $3$-repository hyperedge obligation jumping from naive $8$ to exact $27$ minimal states.
+
+\lead{Transparent synthetic scaling model}Multiplicative state cardinality $\prod_j m_j$ does \emph{not} mean physical storage explodes exponentially: fixed-width logical bits $\lceil \sum_j \log_2 m_j \rceil$ and canonical per-repository authoritative records scale \emph{additively} ($O(k)$), while recomputation blast radius depends on the dependency graph's affected set $|\Aff(\Delta)|$, not total estate size $k$. Table~5 summarizes our deterministic $28$-scenario scaling model (\repro{scaling_model.py}{\texttt{scaling\_model.py}}, seed \texttt{20270101}) over four heterogeneous $6$-check policy archetypes (verified ideals: $7, 12, 16, 27$) and scoped workforce roles; these are analytical and canonical serialization counts, not production runtime measurements.
 
 \begin{center}
-\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-Observation & B2, Codex 0.179.0 & B3, OpenCode 2.0.32\\
+Estate topology & Repos $k$ & Comp. & Bits ($\le$) & Auth.\ B & Mean $|\Aff|$ & Blast\\
 \midrule
-Session at cutoff & Timeout, 240.39 s & Timeout, 244.93 s\\
-Root checkout & Unchanged & Unchanged\\
-Worktree behavior check & Passed & Passed\\
-Worktree head & New commit \texttt{6d117f63} & Original base \texttt{1aa22111}\\
-Reported dirty paths & 0 & 12\\
-Decapod readiness & \texttt{not\_proven} & \texttt{not\_proven}\\
+Disconnected clusters ($c=4$) & 64 & 16 & 292 & 43,206 & 2.50 & 3.91\%\\
+Disconnected clusters ($c=4$) & 1,024 & 256 & 4,671 & 691,230 & 2.50 & 0.24\%\\
+Star org overlay / hub lib & 1,024 & 1 & 3,900 & 691,168 & 2.00$^*$ & 0.20\%$^*$\\
+Path pipeline & 1,024 & 1 & 4,897 & 691,197 & 512.50 & 50.05\%\\
+Dense coupled cluster & 6 & 1 & 52 & 4,046 & 6.00 & 100.00\%\\
 \bottomrule
 \end{tabular*}
 \end{center}
-\tabcap{4}{Two historical profiles, one observation each. The cutoffs are elapsed times at interruption. Neither time is a measured completion latency. The trial settings and base identifiers differ.}
+\tabcap{5}{Synthetic scaling model across topologies (\repro{scaling_model.json}{\texttt{scaling\_model.json}}, non-authoritative projections $\approx 130$~B/repo vs.\ authoritative state $\approx 675$~B/repo). $^*$For hub-and-spoke or star overlays, a leaf change affects $1$ repository while a hub or org-overlay change affects all $k = 1{,}024$ repositories. No production latency or throughput is claimed.}
 
-\lead{The same visible result concealed different recovery needs}Both worktrees passed the independent behavior check. B2 had a clean candidate. B3 still pointed at its starting commit, with changes visible only in its checkout. The root behavior check failed in each profile. Replaying the original B3 commit alone cannot establish the property observed on the modified checkout. The surviving record contains path names and observations, insufficient to reconstruct the missing patch.
+\section{Policy Composition, Revocation, Partition Limits, and Enterprise Implications}
+\subsection{Conjunctive Attenuation vs.\ Multi-Layer Overrides}
+Model a policy as an admissibility predicate $P : \mathcal{A} \times \mathcal{C} \to \{0,1\}$ with allowed set $\Allow(P) = \{(a,c) : P(a,c) = 1\}$.
 
-\lead{A passing test left release obligations open}Both records list a missing validation receipt. B2 also lists an unproven invoice requirement. B3 lists missing acceptance criteria. A fresh session could correctly answer that the behavior test passed and still be required to withhold publication. Treating the behavior result as a universal approval would change the governing rule.
+\begin{proposition}[Conjunctive Attenuation vs.\ Multi-Layer Override Semantics]\label{prop:policy}
+For independent mandatory predicates $P_1, \dots, P_m$ over fixed context, conjunctive composition $P = \bigwedge_{i=1}^m P_i$ satisfies $\Allow(P) = \bigcap_{i=1}^m \Allow(P_i) \subseteq \Allow(P_i)$ (monotone attenuation, associativity, commutativity, and idempotence); hence a delegated child scope $P_{\text{child}} \land P_{\text{parent}}$ can never enlarge parent authority. By contrast, real multi-layer Constitution resolution with \texttt{non\_overridable}, \texttt{extend\_only}, and \texttt{overridable} directives (\texttt{core/org\_overlay.rs}) is \emph{not} pure set intersection: while \texttt{non\_overridable} and \texttt{extend\_only} enforce downward non-weakening, distinct repositories may override \texttt{overridable} directives to produce incomparable allowed sets beneath the same organization overlay.
+\end{proposition}
+\begin{proof}
+Set intersection directly yields monotonicity, associativity, commutativity, and idempotence. For the multi-layer contrast, let an organization overlay forbid \texttt{force\_push} (\texttt{non\_overridable}), require review on \texttt{deploy\_prod} (\texttt{extend\_only}), and default-forbid \texttt{auto\_merge} (\texttt{overridable}). Repository~B2 retains \texttt{write\_src} with \texttt{auto\_merge} off ($\{0,1\}$), whereas Repository~C enables \texttt{auto\_merge} while restricting \texttt{write\_src} ($\{0,3\}$). Neither allowed set contains the other, while Layer~4 advisory task context alters zero decisions and any attempt to relax \texttt{non\_overridable} or weaken \texttt{extend\_only} fails closed.
+\end{proof}
 
-\lead{The recorded handoff}The qualification report describes a fresh native Antigravity session recovering the B2 branch, commit and unresolved requirements without receiving the conversation~\cite{host}. The public packet redacts the branch name and contains no separate complete transcript of that handoff. The evidence supports a reported recovery, with weaker independent verifiability than the byte-replayable controls here. The separate native Antigravity run is a different observation.
+Both finite verification ($4{,}096$ conjunctive triples, $0$ violations; \repro{formal_extensions.json}{\texttt{formal\_extensions.json}}) and live control~\texttt{L1} on Decapod~\texttt{v0.208.0} confirm this exact distinction. Identity authentication, source access, private-state access, task custody, proof authority, and publication acceptance remain orthogonal dimensions; incomparable grants across repositories form a partial order rather than a single global hierarchy.
 
-\lead{A second path for knowledge}In a separate single-workstation trial, Omnigent's built-in memory was disabled. A Codex session published a synthetic fact through Memoria 0.1.1. Native Antigravity recovered and corrected it. A fresh Omnigent Codex session recovered the correction. A separate OpenCode reader timed out after 140 seconds~\cite{memory,packet}. This establishes a narrow read and correction path. It leaves identity assurance, concurrent writes and general knowledge retention open.
+\subsection{Linearized Revocation Safety and Partition Indistinguishability}
+\begin{lemma}[Linearized Epoch and Custody-Generation Revocation Safety]\label{lem:revoke}
+Let $\mathcal{B}$ be a single atomic, trusted enforcement boundary maintaining active authorization epoch $e \in \mathbb{N}$ and custody generation $g \in \mathbb{N}$. If every revocation or custody handoff advances $(e, g)$ at $\mathcal{B}$ before acknowledging completion, and every mediated protected transition at $\mathcal{B}$ checks $(e_{\text{grant}}, g_{\text{grant}}) = (e, g)$, then no protected transition attempted at $\mathcal{B}$ after a revocation linearizes can be newly admitted using only a stale grant binding.
+\end{lemma}
+\begin{proof}
+Immediately after the revocation or handoff linearizes at $\mathcal{B}$, $(e, g)$ strictly exceeds every previously issued $(e_{\text{old}}, g_{\text{old}})$ in at least one coordinate. Every subsequent mediated check at $\mathcal{B}$ presenting $(e_{\text{old}}, g_{\text{old}})$ fails equality and is refused.
+\end{proof}
 
-Neither trial elicited a model's refusal to conduct research as the experimental treatment. Replacement after refusal is a motivating use case. The observations concern interruption, record recovery and the limits of a passing check.
-\newpage
-\section{A replacement protocol for an engineering organization}
-Consider an employee using a hosted agent, a vendor running a custom harness and an internal team operating its own model. They can share a release policy even if they share no execution environment. The following protocol specifies the interface such a deployment would need. It is a design derived from the model. The historical trial exercised only parts of it.
+Exhaustive model checking (\repro{formal_extensions.json}{\texttt{formal\_extensions.json}}) confirms $0/81$ stale mediated admissions ($9/9$ valid) versus $81/81$ stale admissions under an unmediated bypass path, and live control~\texttt{L2} verifies \texttt{LEASE\_FENCING\_MISMATCH} after handoff generation increment. Lemma~\ref{lem:revoke} does \emph{not} undo already-committed external effects, prevent unmediated bypasses around $\mathcal{B}$, or provide instantaneous revocation across disconnected hosts.
 
-\subsection{Move the boundary of responsibility}
-\lead{Before interruption}Keep the task, governing decisions, accepted base and verification evidence in an organization-controlled store. Record reasons for architectural choices at decision time. An interruption can happen before the executor has time to write a handoff. A project that waits for a final summary inherits the availability of the outgoing agent.
+\begin{proposition}[Partition Indistinguishability for Revocation-Sensitive Shared Acceptance]\label{prop:partition}
+Consider a shared protected resource with an authoritative revocation service $R$ and a local host $L$ holding a previously issued grant $g_1$. Suppose a network partition isolates $L$ from $R$ without message delivery. No deterministic local admission rule at $L$ can simultaneously guarantee (a)~immediate availability for shared protected acceptance when $g_1$ remains active at $R$, and (b)~zero admissions of revoked grants when $R$ revokes $g_1$ during the partition.
+\end{proposition}
+\begin{proof}
+Construct two executions $E_1$ and $E_2$ identical until $g_1$ is issued and the partition begins. During the partition, $R$ keeps $g_1$ active in $E_1$ and revokes $g_1$ in $E_2$; $L$ then receives a shared acceptance request presenting $g_1$. Because zero messages cross from $R$ to $L$ after the partition starts, $L$'s local observation history is identical in $E_1$ and $E_2$. Any deterministic local rule $f(\text{View}_L)$ therefore returns the same decision in both executions: admitting violates revocation safety~(b) in $E_2$, while deferring violates immediate shared availability~(a) in $E_1$.
+\end{proof}
 
-\lead{At interruption}Capture a consistent snapshot or mark it incomplete. Fence the old writer by advancing an ownership generation that the write boundary checks. Freeze uncertain external operations under stable operation identifiers. If an operation may have taken effect, reconcile it before deciding to repeat it. A change of agent alone supplies no evidence of failure or success.
+This explicit two-history proof (related in spirit to distributed partition analyses~\cite{gilbert} without relying on sloganized CAP claims; verified mechanically in \repro{formal_extensions.json}{\texttt{formal\_extensions.json}}) dictates Decapod's local-first split: \emph{provisional local work} (isolated worktree edits, local tests, local provisional leases in \texttt{refs/decapod/provisional/leases/*}) remains available offline, while \emph{protected shared acceptance} defers until authoritative reconciliation with current shared revocation and base state.
 
-\lead{On resumption}Authenticate the new principal and evaluate its permissions now. Restore the exact candidate and its governing context. Load only valid receipts, deriving the open checks from the current policy. If the accepted base has advanced, construct the actual combined candidate and evaluate it. Any reuse across scopes needs an explicit rule proving the reused property is invariant under the change.
+\subsection{Enterprise Implications, Replacement Protocol, and Right to Leave}
+Under this model, an enterprise does not need to standardize on one LLM supplier, coding agent, or central prompt relay to maintain engineering control. Employees, contractors, vendors, and internal workloads select their own harnesses while each repository enforces its accepted rules beneath optional signed organization overlays.
+
+\lead{Motivating operational boundary case}Consider a public website repository whose accepted \texttt{AGENTS.md} requires Decapod validation against a separately authorized private sidecar state store (\texttt{DecapodLabs/decapodlabs.github.io\#412}). An operator session possessing GitHub repository write access but lacking private-state credentials cannot bypass Decapod validation or open a pull request by substituting source access for governance state authority. This real workflow blocker illustrates why source access, private-state access, task custody, and publication acceptance must remain separate (it is a motivating operational boundary case, not an experimental measurement).
+
+\lead{Exact, conservative, and changed-authority handoffs; the right to leave}We distinguish three handoff regimes: (i)~\emph{exact handoff} (matched authority and inputs produce identical decisions), (ii)~\emph{conservative handoff} (no false admissions, at the cost of redundant verification), and (iii)~\emph{changed-authority handoff} (a successor with narrower or revoked grants receives a legitimately different refusal). The \emph{right to leave} means the organization can inspect, audit, and resume committed intent, specifications, decisions, and receipts from open Git, JSON, and Markdown formats without the departing vendor's harness or chat history~\cite{continuity}. It does \emph{not} automatically transfer private credentials, host secrets, uncommitted dirty checkouts, or cross-tenant permissions.
 
 \begin{center}
 \small
@@ -355,55 +506,93 @@ Consider an employee using a hosted agent, a vendor running a custom harness and
 \toprule
 Event at handoff & Required observation at the protected boundary\\
 \midrule
-Only the model changes & With the same inputs and authority, subsequent decisions agree.\\
-Old worker resumes & Its stale generation cannot update the protected resource.\\
-Review is withdrawn & The next release attempt lacks a current approval.\\
-Base advances & Stale evidence cannot authorize the newly composed result by default.\\
-Delivery uncertain & The successor sees an unresolved operation before it can repeat the effect.\\
-Decision record absent & A request for the missing rationale returns an explicit unknown.\\
+Only the executor changes & With matched inputs and equivalent current authority, subsequent decisions agree.\\
+Departed worker resumes & Stale custody generation cannot mutate or renew (\texttt{LEASE\_FENCING\_MISMATCH}).\\
+Grant or review revoked & Next protected attempt after linearization fails closed.\\
+Accepted base advances & Stale evidence cannot authorize the newly composed candidate by default.\\
+External effect uncertain & Operation stays pending until reconciled; replacement never assumes success or failure.\\
+Design rationale unrecorded & Query for missing rationale returns explicit \texttt{unknown}, never fabricated proof.\\
 \bottomrule
 \end{tabularx}
 \end{center}
-\tabcap{5}{Proposed acceptance tests. Only the first row holds the conditions of a substitution fixed. The remaining rows deliberately change the environment or remove information.}
+\tabcap{6}{Operational falsification protocol for executor replacement. Only Row~1 holds substitution invariants fixed; Rows~2--6 deliberately vary authority, base state, or retained information. Replaying identical verified events on two copies of a checkpoint while replacing only the executor falsifies exactness on a single observable discrepancy.}
 
-\subsection{What would falsify this architecture?}
-Replay a controlled sequence on two copies of the same checkpoint. On one path replace the executor, withhold its chat and present identical independently verified events. Compare decision, reason, effective tree and outstanding obligations after each event. A single discrepancy refutes exactness for that interface. Presenting unrestricted new tasks to two models tests a different hypothesis, since different proposals can legitimately produce different decisions.
+\section{Archived Observations, Evidence Matrix, and Limits}
+\subsection{Re-Examining Archived Omnigent Host Records}
+The controlled Git trial in Section~4 was motivated by an earlier host qualification of unmodified Omnigent~\texttt{0.27.0} with Decapod~\texttt{0.199.0}~\cite{host,packet}. We re-verify its archived public JSON records (\repro{observations.py}{\texttt{observations.py}}, SHA-256 pinned to packet \texttt{58cee336}); those runs used a different invoice fixture and evaluator from Section~4 and constitute historical observations, not new live trials.
 
-A stronger field study would randomize the interruption point within matched tasks, hold tool access constant, and publish unresolved runs alongside completions. Time to recover, redundant verification, missed decisions and incorrect admissions must be reported separately. We have no field estimate of those rates.
-\newpage
+\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Archived observation (\texttt{58cee336}) & B2 (Codex 0.179.0) & B3 (OpenCode 2.0.32)\\
+\midrule
+Session status at cutoff & Timeout, 240.39 s & Timeout, 244.93 s\\
+Root checkout untouched / root check & Yes / Failed & Yes / Failed\\
+Worktree hidden behavior check & Passed & Passed\\
+Worktree \texttt{HEAD} / dirty paths & New commit \texttt{6d117f63} / 0 & Original base \texttt{1aa22111} / 12\\
+Decapod readiness & \texttt{not\_proven} & \texttt{not\_proven}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\tabcap{7}{Secondary extraction of two archived Omnigent~\texttt{0.27.0} profiles (one observation each; \repro{observations.json}{archived extraction}). Cutoffs are interruption times, not completion latencies. Neither run elicited model refusal as an experimental treatment.}
+\end{minipage}
 
-\section{Related work and limits}
-\lead{Governance across providers}Majid's Host Governance Contract places authority and execution history with a trusted host across provider changes~\cite{hgc}. Pang et al.\ describe asynchronous coding work with version-bound approval and repository evidence~\cite{loop}. Our earlier work separated the authority to admit changes from the intelligence proposing them~\cite{authority}. We take that separation as given. The question here is how many pasts an implementation of that separation must distinguish, and which decisions it sacrifices under a smaller memory budget.
+Both worktrees passed the hidden behavior test while remaining \texttt{not\_proven} in Decapod (missing validation receipts and open requirements), yet their recovery states diverged sharply: B2 produced a clean commit, whereas B3 left $12$ dirty paths atop its original base commit whose unarchived file contents cannot be reconstructed from path names alone. The qualification report~\cite{host} additionally describes a fresh native Antigravity session recovering B2's branch and unresolved requirements without chat history; because the public packet redacts the branch name and omits a raw transcript of that handoff, we treat that narrative recovery as weaker evidence than the byte-replayable controls here. In a separate single-workstation trial with Omnigent's built-in memory disabled~\cite{memory,packet}, a Codex session wrote a fact to Memoria~\texttt{0.1.1}, native Antigravity read and corrected it, a fresh Omnigent Codex session read the correction, and a separate OpenCode reader timed out after $140$~s.
 
-\lead{Handoff and provenance}Sun et al.\ study the loss of mandatory constraints during handoffs~\cite{must}. An executor may recognize a requirement without treating it as binding. Our experiment replaces textual interpretation with an explicit predicate and asks what that predicate can recover. In-toto links authorized supply-chain actions to their materials and products~\cite{intoto}. That work motivates retaining evidence tied to actual artifacts. The bits in Theorem~\ref{thm:ideal} describe logical progress after evidence validation. They cannot authenticate the evidence.
+\subsection{Claim-to-Evidence Matrix and Explicit Limits}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Claim class & Evidence tier & Immutable source / artifact and exact boundary\\
+\midrule
+Theorems~\ref{thm:nerode}--\ref{thm:weighted}, \ref{thm:reuse}, \ref{thm:estate}; Cor.~\ref{cor:bit}; Props.~\ref{prop:joint}, \ref{prop:policy}, \ref{prop:partition}; Lemma~\ref{lem:revoke} & Formal proof + exhaustive finite oracles & Sections~3--5; \repro{monitor.json}{\texttt{monitor.json}} ($5{,}231$ orders), \repro{compression.json}{\texttt{compression.json}}, \repro{estate.json}{\texttt{estate.json}} ($3{,}500$ estates), \repro{formal_extensions.json}{\id{formal_extensions.json}} (F1--F6, Bell($8$)=$4{,}140$).\\
+Branch non-composition; commit vs.\ effective tree & Offline controlled Git replay & \repro{git_trial.json}{\texttt{git\_trial.json}} ($4{,}950$ splits, $1{,}230$ merge failures, $4$ snapshots $\times$ $2$ channels). Zero model calls.\\
+Enterprise topology scaling & Deterministic synthetic model & \repro{scaling_model.json}{\texttt{scaling\_model.json}} ($28$ scenarios, $k \le 1{,}024$, seed \texttt{20270101}). Analytical/serialization counts only; no field latency.\\
+Signed overlays, CLI/RPC fencing, \id{host_mediated} witnesses, Memoria split & Executed released binaries (local) & \repro{decapod_lifecycle.json}{\id{decapod_lifecycle.json}} on \texttt{decapod v0.208.0} (\texttt{37922d9e}) + \texttt{memoria v0.6.0} (\texttt{e6bc90fb}). \id{observed_host_mediated}; \id{new_live_model_trials}~$= 0$.\\
+Interception/readiness under unmodified multi-harness host & Archived historical observations & \repro{observations.json}{\texttt{observations.json}}, DL-RES-002 packet \texttt{58cee336}~\cite{host,memory,packet}, prior assurance campaign~\cite{assurance}. No new live model runs.\\
+Live LLM trials; remote GitHub forge push; OCI run; field estate & Explicitly \texttt{not\_run} / proposed & Preserved as open qualification items (\texttt{decapod\#2578}, \texttt{\#2585}, \texttt{\#2694}, \texttt{\#2145}, \texttt{\#2931}, \texttt{memoria\#244}).\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\tabcap{8}{Claim-to-evidence boundary matrix. No entry implies field deployment prevalence, universal mediation, peer review, or agent competence.}
 
-\lead{Mathematical lineage}Moore's distinguishing experiments provide the underlying test for inequivalence~\cite{moore}. Dilworth's chain decomposition gives the width bound~\cite{dilworth}. The application here pairs these tools with a specified receipt protocol, an exact conservative compression objective and executable counterexamples at a Git boundary. The results are conditional mathematical statements. We make no claim of priority for the underlying combinatorics.
+\lead{Conditional safety versus liveness}Safety holds \emph{conditionally}: given complete mediation at $\mathcal{B}$, current linearized authority, and sound verifiers for modeled predicates $\Phi$, no inadmissible protected transition occurs~\cite{anderson,saltzer,schneider}. Liveness (progress) is strictly separate~\cite{alpern}: an eligible transition completes only if inputs, authority, verifiers, and $\mathcal{B}$ remain available and an executor proposes an admissible candidate. No theorem here guarantees that an agent will succeed, that $\Phi$ captures unmodeled bugs, or that an actor with direct bypass credentials cannot mutate an unmediated target.
 
-\subsection{Where the claim fails}
-\lead{Different semantics}If a queue retains a premature approval, two histories with the same completed ideal may later disagree. Consider $A$ before $B$. One empty history has a queued $B$ and another has none. Adding $A$ could complete the first but leave the second blocked. Expiry times, revocation and alternative paths likewise require a model that includes their effects. A gate accepting either of two checks needs only two verdict states if acceptance is permanent and no other observation matters.
+\lead{Where the fixed-scope bounds fail}Queuing premature receipts invalidates the order-ideal bijection: for $A < B$, an empty ideal with queued $B$ differs from an empty ideal with no queue once $A$ arrives. Expiry, dynamic revocation, alternative paths, policy drift, unrecorded rationale, and uncertain external effects all require extending the monitor state beyond $\J(P)$ (as modeled explicitly in Sections~3.1 and~5). Epistemic \texttt{unknown} and \texttt{unavailable} observations remain distinct from both \texttt{proven} and \texttt{failed}.
 
-\lead{Unrecorded knowledge}Two organizations can have identical code and approvals but opposing reasons for a design. One chose a data region for latency, the other by contract. A future migration distinguishes them. No decoder can recover that distinction from identical retained inputs. Institutional memory requires deciding which questions the organization intends to answer, then preserving their sources.
+\section{Related Work and Conclusion}
+\lead{Reference monitors, noninterference, and composition}Complete mediation and reference-monitor isolation originate with Anderson~\cite{anderson}, Saltzer and Schroeder~\cite{saltzer}, and Schneider's execution-monitor characterization~\cite{schneider}, with safety--liveness separation from Alpern and Schneider~\cite{alpern}. Our disconnected-component noninterference builds on Goguen and Meseguer~\cite{goguen}; our aggregate-invariant requirement parallels assume--guarantee reasoning~\cite{misra}. Machine minimization and poset width bounds rest directly on Moore~\cite{moore}, Nerode~\cite{nerode}, and Dilworth~\cite{dilworth}; we claim novelty only for their synthesis into repository-native governance contracts, weighted conservative handoffs, and coupled estate non-congruence controls.
 
-\lead{Authority and progress}A successor can decline every task while the governor makes every decision correctly. A defective evaluator can consistently approve a bad result. A writer with a path around the governor can change a resource regardless of its verdict. The theory assumes complete mediation of the protected transition and a stable meaning for the evidence it consumes.
+\lead{Supply-chain provenance and agentic handoffs}In-toto binds supply-chain steps to cryptographic materials and products~\cite{intoto}; our progress bits govern logical admission state \emph{after} receipt verification and cannot authenticate evidence on their own. Majid's Host Governance Contract~\cite{hgc} places authority and history with a trusted host across provider changes; Pang et al.~\cite{loop} introduce version-bound, evidence-gated coding coordination; Sun et al.~\cite{must} document silent constraint erosion during LLM agent handoffs. Our work builds directly on Decapod Labs' prior foundations---accountable engineering state minimality~\cite{aae}, architectural separation of authority from intelligence~\cite{authority}, and context-preserving evidence composition~\cite{composition}---by delivering a unified, open-source-grounded formal and executable treatment of repository-native, agent-agnostic governance.
 
-\section{Conclusion}
-A replacement should inherit the work and face the rules. It must establish its own authority. For the fixed class of release decisions studied here, the repository can meet that standard without the prior agent's private context. The practical test is simple. Take away the chat, supply the missing review and see whether the right release moves forward.
+\lead{Conclusion}An organization should be able to replace its entire AI execution stack without surrendering control over its software. Decapod (\texttt{v0.208.0}) and Memoria (\texttt{v0.6.0}) show that repository-native governance is neither hypothetical nor tied to any model vendor: rules, custody, provenance, and revision-bound evidence live with the governed artifact, while agents remain replaceable proposers. Our theorems specify the exact state an admission boundary must preserve, where compression loses safety or work, where branch-local evidence and naive local minimizations fail to compose, and where partition forces deferring shared acceptance while preserving offline provisional work. The practical test remains direct: take away the chat, authenticate a new executor under its own authority, supply the missing receipt, and verify whether the right release advances.
 
-\newpage
-\section*{Reproduction and sources}
-\addcontentsline{toc}{section}{Reproduction and sources}
-The \study{study directory} includes the manuscript, inputs, exact outputs and file digests. From that directory run the following commands with Python 3.10 or later and a recent Git. The recorded environment used Python 3.12.16 and Git 2.56.1 on Linux. No model access is needed.
-\begin{quote}
-\small\ttfamily
+\section*{Reproduction and Sources}
+\addcontentsline{toc}{section}{Reproduction and Sources}
+All source, proofs, inputs, machine-readable results, and SHA-256 inventories reside in the \study{DL-RES-008 study directory}. From that directory, run the eight deterministic checks with Python~3.10+ and Git~2.38+ (no model API or credentials required; \texttt{decapod\_lifecycle.py --live} additionally re-executes Controls~L1--L4 against installed \texttt{decapod 0.208.0} and \texttt{memoria 0.6.0} binaries):
+\noindent\begin{minipage}{\linewidth}
+\begin{quote}\small\ttfamily\raggedright
 python3 -I -B reproduction/monitor.py --check\\
 python3 -I -B reproduction/compression.py --check\\
 python3 -I -B reproduction/git\_trial.py --check\\
-python3 -I -B reproduction/observations.py --check
+python3 -I -B reproduction/observations.py --check\\
+python3 -I -B reproduction/estate.py --check\\
+python3 -I -B reproduction/formal\_extensions.py --check\\
+python3 -I -B reproduction/scaling\_model.py --check\\
+python3 -I -B reproduction/decapod\_lifecycle.py --check\quad \# add --live
 \end{quote}
-{\small The \repro{monitor.json}{monitor} and \repro{compression.json}{compression} results regenerate from finite definitions. The \repro{git_trial.json}{Git trial} constructs new disposable repositories. The \repro{observations.json}{historical extraction} also requires the sibling DL-RES-002 directory from the full corpus. It checks archived observations without launching the original agents.}
+\end{minipage}
+
+{\small The archived Omnigent check (\repro{observations.json}{\texttt{observations.json}}) reads the pinned sibling DL-RES-002 packet without launching agents. All eight controls are verified in repository CI alongside corpus checksum validation.}
+
 \begingroup
-\small
-\setlength{\parskip}{1pt}
+\footnotesize
+\setlength{\parskip}{0.4pt}
+\let\oldbibitem\bibitem
+\renewcommand{\bibitem}[1]{\vspace{-2.5pt}\oldbibitem{#1}}
 \bibliographystyle{unsrt}
 \bibliography{references}
 \endgroup

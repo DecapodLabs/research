@@ -13,7 +13,7 @@ Canonical public research corpus, formal manuscripts, empirical qualification st
 
 [Read the paper](studies/DL-RES-008-governance-is-all-you-need/Governance_Is_All_You_Need.pdf) · [Study and replication instructions](studies/DL-RES-008-governance-is-all-you-need/) · [Machine-readable results](studies/DL-RES-008-governance-is-all-you-need/reproduction/)
 
-Two releases can be blocked today and respond differently to the same approval tomorrow. DL-RES-008 asks what a repository must retain when it replaces the agent. The paper proves a bound on the progress record, checks 5,231 prerequisite orders and replays two clean Git merges and eight interrupted checkouts.
+DL-RES-008 presents Decapod (`v0.208.0`, Rust, MIT) and Memoria (`v0.6.0`, Rust, MIT) as an existing repository-native, agent-agnostic governance architecture. The paper formalizes observable substitution, prerequisite order-ideal progress, weighted conservative compression, coupled repository estates, dependency-sensitive evidence reuse, joint-scope applicability, multi-layer policy overrides, linearized revocation, and partition indistinguishability, verified across eight reproducible controls (5,231 partial orders, 4,140 set partitions, 3,500 independent estates, 28 synthetic scaling scenarios, Git merge/restore controls, released-binary local controls, and archived Omnigent observations).
 
 ## Reproduce the Omnigent observations
 
